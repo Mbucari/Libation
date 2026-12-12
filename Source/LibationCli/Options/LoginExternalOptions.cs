@@ -165,6 +165,12 @@ internal class LoginExternalOptions : OptionsBase
 		}
 
 		var forceLogin = requirement is LoginRequiredReason.Forced or LoginRequiredReason.MissingRequiredTokens or LoginRequiredReason.RequiresReRegistration or LoginRequiredReason.ObsoleteDeviceRegistration;
+		string? expectedAmazonAccountId;
+		using (var persister = AudibleApiStorage.GetAccountsSettingsPersister())
+		{
+			var existing = persister.AccountsSettings.GetAccount(accountId, locale.Name);
+			expectedAmazonAccountId = existing?.LastAmazonAccountId ?? existing?.IdentityTokens?.AmazonAccountId;
+		}
 		var loginExternal = new CliLoginExternal(presetResponse);
 		try
 		{
@@ -177,10 +183,12 @@ internal class LoginExternalOptions : OptionsBase
 				forceLogin: forceLogin,
 				requiredAuthMethods: requiredAuth);
 
-			using var persister = AudibleApiStorage.GetAccountsSettingsPersister();
-			var account = persister.AccountsSettings.GetAccount(accountId, locale.Name);
+			Account? account;
+			using (var persister = AudibleApiStorage.GetAccountsSettingsPersister())
+				account = persister.AccountsSettings.GetAccount(accountId, locale.Name);
+
 			if (account is not null)
-				account.RequiresReRegistration = false;
+				ApiExtended.SyncAccountFromDiskAfterLogin(account, expectedAmazonAccountId: expectedAmazonAccountId);
 
 			if (forceLogin)
 				DownloadAttemptFailureStore.ClearForAccount(accountId, DataLayer.DownloadFailureKind.LicenseDenied);
