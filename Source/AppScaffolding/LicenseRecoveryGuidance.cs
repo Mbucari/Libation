@@ -10,8 +10,8 @@ namespace AppScaffolding;
 /// <summary>Shared, offline recovery instructions for Audible license refusals.</summary>
 public static class LicenseRecoveryGuidance
 {
-	public const string ReleasesUrl = "https://github.com/rmcrackan/Libation/releases/latest";
-	public const string DocumentationUrl = "https://getlibation.com/docs/advanced/device-registration#how-to-register-an-account-again";
+	public const string ReleasesUrl = LibationScaffolding.RepositoryUrl + "/releases/latest";
+	public const string DocumentationUrl = LibationScaffolding.WebsiteUrl + "/docs/advanced/device-registration#how-to-register-an-account-again";
 	public const string Explanation = "Audible changed something in early September 2026. This is our recommended workaround; we cannot be certain every step is necessary.";
 	public const string Fallback = "If it still fails, wait 24 to 48 hours (sometimes a few days): Audible also imposes temporary rate limits and has outages. You may still be able to play the title in Audible's app or website. If problems persist after several days, report an issue on Libation's GitHub with logs.";
 

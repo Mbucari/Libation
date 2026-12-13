@@ -475,14 +475,14 @@ public partial class DownloadOptions
 	}
 
 	/*
-	https://github.com/rmcrackan/Libation/pull/127#issuecomment-939088489
+	https://github.com/LibationOrg/Libation/pull/127#issuecomment-939088489
 
 	If the chapter truly is empty, that is, 0 audio frames in length, then yes it is ignored.
 	If the chapter is shorter than minChapterLength but still has some audio frames, those
 	frames are combined with the following chapter and not split into a new file.
 
 	When 2 or more consecutive chapters are combined, chapter titles are concatenated
-	with a apace in between. For example, given an audiobook with the following chapters:
+	with a space in between. For example, given an audiobook with the following chapters:
 
 	00:00:00 - 00:00:02 | Part 1
 	00:00:02 - 00:35:00 | Chapter 1

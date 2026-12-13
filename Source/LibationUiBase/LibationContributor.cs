@@ -27,10 +27,10 @@ public class LibationContributor
 		= new ReadOnlyCollection<LibationContributor>([
 			GitHubUser("rmcrackan", LibationContributorType.Creator),
 			GitHubUser("Mbucari", LibationContributorType.Collaborator),
+			GitHubUser("wtanksleyjr", LibationContributorType.Collaborator),
 			GitHubUser("pixil98"),
 			GitHubUser("hutattedonmyarm"),
 			GitHubUser("seanke"),
-			GitHubUser("wtanksleyjr"),
 			GitHubUser("Dr.Blank"),
 			GitHubUser("CharlieRussel"),
 			GitHubUser("cbordeman"),

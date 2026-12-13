@@ -31,7 +31,7 @@ public partial class MessageBoxAlertAdminDialog : DialogWindow
 
 	private async void GoToGithub_Tapped(object sender, Avalonia.Input.TappedEventArgs e)
 	{
-		var url = "https://github.com/rmcrackan/Libation/issues";
+		var url = "https://github.com/LibationOrg/Libation/issues";
 		try
 		{
 			Go.To.Url(url);
