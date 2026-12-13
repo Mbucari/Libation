@@ -23,10 +23,6 @@ public partial class DownloadOptions
 {
 	private const int LicenseRequestMaxRetries = 2;
 
-	private static readonly HttpClient MpdHttpClient = new(new SocketsHttpHandler
-	{
-		PooledConnectionLifetime = TimeSpan.FromMinutes(2)
-	});
 	/// <summary>
 	/// Requests a download license from the Api using the Configuration settings to choose the appropriate content.
 	/// </summary>
@@ -198,9 +194,8 @@ public partial class DownloadOptions
 			using var mpdResponse = await ExecuteWithTransientRetryAsync(
 				async () =>
 				{
-					var resp = await MpdHttpClient.GetAsync(contentLic.LicenseResponse, token);
-					resp.EnsureSuccessStatusCode();
-					return resp;
+					var resp = await api.Client.GetAsync(contentLic.LicenseResponse, token);
+					return resp.EnsureSuccessStatusCode();
 				},
 				libraryBook.Book.AudibleProductId,
 				"MPEG-DASH manifest fetch",
