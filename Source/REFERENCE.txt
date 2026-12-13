@@ -1,5 +1,5 @@
 -- begin VERSIONING ---------------------------------------------------------------------------------------------------------------------
-https://github.com/rmcrackan/Libation/releases
+https://github.com/LibationOrg/Libation/releases
 
 pre-github versions:
 v3.1.1 : Check if upgrade available on github

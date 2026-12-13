@@ -36,7 +36,7 @@ public partial class MessageBoxAlertAdminDialog : Form
 
 	private void githubLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		var url = "https://github.com/rmcrackan/Libation/issues";
+		var url = "https://github.com/LibationOrg/Libation/issues";
 		try
 		{
 			Go.To.Url(url);

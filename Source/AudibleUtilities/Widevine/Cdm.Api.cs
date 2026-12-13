@@ -98,7 +98,7 @@ public partial class Cdm
 	/// <returns>If successful, an array of URIs to try. Otherwise null</returns>
 	private static async Task<Uri[]?> GetCdmUris(HttpClient httpClient)
 	{
-		const string CdmUrlListFile = "https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/.cdmurls.json";
+		const string CdmUrlListFile = "https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/.cdmurls.json";
 
 		try
 		{

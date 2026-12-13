@@ -49,6 +49,6 @@ BEING NOTIFIED OF CHANGES
 
 If you're interested in being notified of changes, I recommend subscribing to the github rss feeds:
 
-https://github.com/rmcrackan/Dinah.Core/commits/master.atom
-https://github.com/rmcrackan/AudibleApi/commits/master.atom
-https://github.com/rmcrackan/Libation/commits/master.atom
+https://github.com/LibationOrg/Dinah.Core/commits/master.atom
+https://github.com/LibationOrg/AudibleApi/commits/master.atom
+https://github.com/LibationOrg/Libation/commits/master.atom

@@ -10,7 +10,7 @@
   <developer id="com.getlibation">
     <name>rmcrackan</name>
   </developer>
-  <update_contact>rmcrackan@gmail.com</update_contact>
+  <update_contact>mbucari1@gmail.com</update_contact>
   <description>
     <p>Free and open source app to manage your Audible books.</p>
     <ul>
@@ -25,37 +25,37 @@
     </ul>
   </description>
   <launchable type="desktop-id">com.getlibation.Libation.desktop</launchable>
-  <url type="bugtracker">https://github.com/rmcrackan/Libation/issues</url>
+  <url type="bugtracker">https://github.com/LibationOrg/Libation/issues</url>
   <url type="donation">https://getlibation.com/donate</url>
   <url type="homepage">https://getlibation.com</url>
-  <url type="vcs-browser">https://github.com/rmcrackan/Libation</url>
+  <url type="vcs-browser">https://github.com/LibationOrg/Libation</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/main-page-light.png</image>
+      <image>https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/main-page-light.png</image>
       <caption>Listing of audiobooks</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/main-page-dark.png</image>
+      <image>https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/main-page-dark.png</image>
       <caption>Listing of audiobooks</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/filter.png</image>
+      <image>https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/filter.png</image>
       <caption>Filtered listing of audiobooks</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/important-settings.png</image>
+      <image>https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/important-settings.png</image>
       <caption>Settings page with basic settings</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/audio-file-settings.png</image>
+      <image>https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/audio-file-settings.png</image>
       <caption>Settings for audio file format and conversion</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/download-decrypt-settings.png</image>
+      <image>https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/download-decrypt-settings.png</image>
       <caption>Download and decrypt settings</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/rmcrackan/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/accounts.png</image>
+      <image>https://raw.githubusercontent.com/LibationOrg/Libation/refs/heads/master/Source/LoadByOS/LinuxConfigApp/screenshots/accounts.png</image>
       <caption>Account list</caption>
     </screenshot>
   </screenshots>
