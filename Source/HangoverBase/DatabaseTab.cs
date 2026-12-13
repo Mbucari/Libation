@@ -8,14 +8,14 @@ namespace HangoverBase;
 
 public class DatabaseTabCommands
 {
-	public Func<string> SqlInput { get; }
+	public Func<string?> SqlInput { get; }
 	public Action<string> SqlOutputAppend { get; }
 	public Action<string> SqlOutputOverwrite { get; }
 	public Action<string> DuplicateOutputOverwrite { get; }
 
-	public DatabaseTabCommands() { }
+	public DatabaseTabCommands() : this(() => null, _ => { }, _ => { }, _ => { }) { }
 	public DatabaseTabCommands(
-		Func<string> sqlInput,
+		Func<string?> sqlInput,
 		Action<string> sqlDisplayAppend,
 		Action<string> sqlDisplayOverwrite,
 		Action<string> duplicateOutputOverwrite)
@@ -30,7 +30,7 @@ public class DatabaseTabCommands
 public class DatabaseTab
 {
 	private DatabaseTabCommands _commands { get; }
-	public string DbFile { get; private set; }
+	public string? DbFile { get; private set; }
 
 	public DatabaseTab(DatabaseTabCommands commands)
 	{
@@ -44,11 +44,11 @@ public class DatabaseTab
 
 	public void LoadDatabaseFile() => DbFile = UNSAFE_MigrationHelper.DatabaseFile;
 
-	private string dbBackup;
+	private string? dbBackup;
 	private DateTime dbFileLastModified;
 	public void EnsureBackup()
 	{
-		if (dbBackup is not null)
+		if (dbBackup is not null || DbFile is null)
 			return;
 
 		dbFileLastModified = File.GetLastWriteTimeUtc(DbFile);
@@ -97,6 +97,9 @@ public class DatabaseTab
 
 	public void DeleteUnneededBackups()
 	{
+		if (DbFile is null || dbBackup is null)
+			return;
+
 		var newLastModified = File.GetLastWriteTimeUtc(DbFile);
 		if (dbFileLastModified == newLastModified)
 		{

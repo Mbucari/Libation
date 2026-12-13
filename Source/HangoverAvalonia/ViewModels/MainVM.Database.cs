@@ -7,22 +7,22 @@ namespace HangoverAvalonia.ViewModels;
 
 public partial class MainVM
 {
-	private DatabaseTab _tab;
+	private DatabaseTab? _tab;
 
-	private string _databaseFileText;
+	private string? _databaseFileText;
 	private bool _databaseFound;
-	private string _sqlResults;
-	private string _duplicateResults;
-	private string _duplicateAsinStatusText;
+	private string? _sqlResults;
+	private string? _duplicateResults;
+	private string? _duplicateAsinStatusText;
 	private bool _canRemoveDuplicateAsins;
 	private bool _confirmRemoveDuplicateAsins;
 
-	public string DatabaseFileText { get => _databaseFileText; set => this.RaiseAndSetIfChanged(ref _databaseFileText, value); }
-	public string SqlQuery { get; set; }
+	public string? DatabaseFileText { get => _databaseFileText; set => this.RaiseAndSetIfChanged(ref _databaseFileText, value); }
+	public string? SqlQuery { get; set; }
 	public bool DatabaseFound { get => _databaseFound; set => this.RaiseAndSetIfChanged(ref _databaseFound, value); }
-	public string SqlResults { get => _sqlResults; set => this.RaiseAndSetIfChanged(ref _sqlResults, value); }
-	public string DuplicateResults { get => _duplicateResults; set => this.RaiseAndSetIfChanged(ref _duplicateResults, value); }
-	public string DuplicateAsinStatusText { get => _duplicateAsinStatusText; set => this.RaiseAndSetIfChanged(ref _duplicateAsinStatusText, value); }
+	public string? SqlResults { get => _sqlResults; set => this.RaiseAndSetIfChanged(ref _sqlResults, value); }
+	public string? DuplicateResults { get => _duplicateResults; set => this.RaiseAndSetIfChanged(ref _duplicateResults, value); }
+	public string? DuplicateAsinStatusText { get => _duplicateAsinStatusText; set => this.RaiseAndSetIfChanged(ref _duplicateAsinStatusText, value); }
 	public bool CanRemoveDuplicateAsins { get => _canRemoveDuplicateAsins; set => this.RaiseAndSetIfChanged(ref _canRemoveDuplicateAsins, value); }
 	public bool ConfirmRemoveDuplicateAsins
 	{
@@ -51,25 +51,25 @@ public partial class MainVM
 
 	public async Task ExecuteQueryAsync()
 	{
-		if (HangoverDbMutation.IsMutatingSql(SqlQuery)
+		if (HangoverDbMutation.IsMutatingSql(SqlQuery ?? "")
 			&& ConfirmDbMutationAsync is not null
 			&& !await ConfirmDbMutationAsync(HangoverDbMutation.SqlMutatingDescription))
 			return;
 
-		_tab.ExecuteQuery();
+		_tab?.ExecuteQuery();
 	}
 
 	public void RefreshDuplicateAsinStatus()
 	{
-		DuplicateAsinStatusText = _tab.GetDuplicateAsinStatusText();
-		CanRemoveDuplicateAsins = _tab.CanRemoveDuplicateAsins();
+		DuplicateAsinStatusText = _tab?.GetDuplicateAsinStatusText();
+		CanRemoveDuplicateAsins = _tab?.CanRemoveDuplicateAsins() ?? false;
 		if (!CanRemoveDuplicateAsins)
 			ConfirmRemoveDuplicateAsins = false;
 	}
 
 	public void ScanDuplicateAsins()
 	{
-		_tab.ScanDuplicateAsins();
+		_tab?.ScanDuplicateAsins();
 		RefreshDuplicateAsinStatus();
 	}
 
@@ -82,7 +82,7 @@ public partial class MainVM
 			&& !await ConfirmDbMutationAsync(HangoverDbMutation.RemoveDuplicateAsinsDescription))
 			return;
 
-		_tab.RemoveDuplicateAsins();
+		_tab?.RemoveDuplicateAsins();
 		ConfirmRemoveDuplicateAsins = false;
 		RefreshDuplicateAsinStatus();
 	}
