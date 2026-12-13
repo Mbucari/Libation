@@ -24,15 +24,8 @@
 	</ItemGroup>
 
 	<PropertyGroup>
+		<OutputPath>..\bin\Avalonia\$(Configuration)</OutputPath>
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-		<OutputPath>..\bin\Avalonia\Debug</OutputPath>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-		<OutputPath>..\bin\Avalonia\Release</OutputPath>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -74,13 +67,5 @@
 	<ItemGroup>
 		<ProjectReference Include="..\HangoverBase\HangoverBase.csproj" />
 	</ItemGroup>
-
-
-	<Target Name="SpicNSpan" AfterTargets="Clean">
-		<!-- Remove obj folder -->
-		<RemoveDir Directories="$(BaseIntermediateOutputPath)" />
-		<!-- Remove bin folder -->
-		<RemoveDir Directories="$(BaseOutputPath)" />
-	</Target>
 
 </Project>
