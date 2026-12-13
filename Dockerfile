@@ -4,7 +4,7 @@ ARG TARGETARCH
 
 COPY Source /Source
 COPY Directory.Build.props .
-COPY LibationOrg.pk .
+COPY LibationOrg_public.snk .
 RUN dotnet publish \
     /Source/LibationCli/LibationCli.csproj \
     --os linux \
