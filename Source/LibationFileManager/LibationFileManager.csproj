@@ -1,10 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="AudibleApi" Version="14.2.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
@@ -25,15 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+    <InternalsVisibleTo Include="AppScaffolding" Key="$(LibationOrgStrongNamePublicKey)"/>
+    <InternalsVisibleTo Include="LibationUiBase.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
+    <InternalsVisibleTo Include="LibationFileManager.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
   </ItemGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-
 </Project>

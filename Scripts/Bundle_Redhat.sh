@@ -35,7 +35,6 @@ BASEDIR=$(pwd)
 PKG_VERSION="${VERSION//-/\~}"
 FILE_VERSION="${VERSION//\~/-}"
 
-delfiles=('LinuxConfigApp' 'LinuxConfigApp.deps.json' 'LinuxConfigApp.runtimeconfig.json')
 if [[ "$ARCH" == "x64" ]]
 then
   ARCH_RPM="x86_64"
@@ -122,9 +121,7 @@ fi
 cd "$BIN_DIR"
 
 for f in *; do
-  if [[ " ${delfiles[*]} " =~ " ${f} " ]]; then
-    echo "Deleting $f"
-  elif [[ ! " ${notinstalled[*]} " =~ " ${f} " ]]; then
+  if [[ ! " ${notinstalled[*]} " =~ " ${f} " ]]; then
     echo "%{_libdir}/%{name}/${f}" >> ~/rpmbuild/SPECS/libation.spec
     cp $f ~/rpmbuild/BUILD/
   else

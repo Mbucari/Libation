@@ -24,8 +24,8 @@ jobs:
       - name: Get version
         id: get_version
         run: |
-          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Source/AppScaffolding/AppScaffolding.csproj"
-          version="$(grep -Eio -m 1 '<Version>.*</Version>' ./AppScaffolding.csproj | sed -r 's/<\/?Version>//g')"
+          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Directory.Build.props"
+          version="$(grep -Eio -m 1 '<Version>.*</Version>' ./Directory.Build.props | sed -r 's/<\/?Version>//g')"
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
   build:
     needs: [get_version]

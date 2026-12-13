@@ -49,15 +49,6 @@ if [ $? -ne 0 ]
  exit
 fi
 
-
-delfiles=('LinuxConfigApp' 'LinuxConfigApp.deps.json' 'LinuxConfigApp.runtimeconfig.json')
-
-for n in "${delfiles[@]}"
-do
-  echo "Deleting $n"
-  rm $FOLDER_EXEC/$n
-done
-
 FOLDER_ICON=$DEB_DIR/usr/share/icons/hicolor/scalable/apps/
 echo "Icon dir: $FOLDER_ICON"
 

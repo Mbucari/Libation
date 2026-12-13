@@ -6,10 +6,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("AppScaffolding")]
-[assembly: InternalsVisibleTo("LibationUiBase.Tests")]
-[assembly: InternalsVisibleTo("LibationFileManager.Tests")]
-
 namespace LibationFileManager;
 
 /// <summary>

@@ -85,12 +85,6 @@ jobs:
         id: zip
         working-directory: ./bin
         run: |
-          $delfiles = @(
-            "WindowsConfigApp.exe",
-            "WindowsConfigApp.runtimeconfig.json",
-            "WindowsConfigApp.deps.json")
-          
-          foreach ($file in $delfiles){ if (test-path $file){ Remove-Item $file } }
           
           # Both UIs publish as Libation.exe. upload-artifact's if-no-files-found only proves the zip exists,
           # which it does whether or not the app is inside it, so say outright that it has to be.

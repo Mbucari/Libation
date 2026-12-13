@@ -134,13 +134,6 @@ sed -i.bak "s/VERSION_NUM/$VERSION_NUM/" $BUNDLE_CONTENTS/Info.plist && rm -f $B
 echo "Set CFBundleShortVersionString to $VERSION"
 sed -i.bak "s/VERSION_STRING/$VERSION/" $BUNDLE_CONTENTS/Info.plist && rm -f $BUNDLE_CONTENTS/Info.plist.bak
 
-delfiles=('MacOSConfigApp' 'MacOSConfigApp.deps.json' 'MacOSConfigApp.runtimeconfig.json')
-for n in "${delfiles[@]}"
-do
-  echo "Deleting $n"
-  rm $BUNDLE_MACOS/$n
-done
-
 DMG_FILE="Libation.${VERSION}-macOS-chardonnay-${ARCH}.dmg"
 
 all_identities=$(security find-identity -v -p codesigning)
