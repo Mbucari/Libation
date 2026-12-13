@@ -23,8 +23,4 @@
     <ProjectReference Include="..\CrossPlatformClientExe\CrossPlatformClientExe.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.100" />
-  </ItemGroup>
-
 </Project>

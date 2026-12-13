@@ -2,7 +2,6 @@
 
   <ItemGroup>
     <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
-    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.100" />
   </ItemGroup>
 
 </Project>
