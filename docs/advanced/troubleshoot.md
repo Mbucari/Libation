@@ -304,7 +304,7 @@ These errors come from Audible refusing to grant a download license. Depending o
 - **Libation 14.2.5:** A message explaining how to refresh your device registration by hand.
 - **Libation 14.3.0 and newer:** Automatic detection and guided re-registration (preserving all accounts, marketplaces, and history).
 
-**Recommended fix — upgrade to Libation 14.3.0 or newer:**
+**Recommended fix — upgrade to the latest release (14.3.0 or newer):**
 - **If you are on `14.2.5` or earlier:** Upgrade to the latest stable release (`14.3.0+`) via **About... -> Check for Upgrade** (or manually from [GitHub Releases](https://github.com/LibationOrg/Libation/releases); Docker users can pull `:latest`).
 - **If you are on `14.3.0` and want a newer pre-release:** Enable **Include pre-releases when checking for Libation updates** in **Settings -> Important**, save, and click **About... -> Check for Upgrade** (note: this opts into all future pre-releases until you uncheck it).
 - **If you are on `14.3.1` or newer (including `14.4`+) and want a one-off pre-release:** Open **About...**, check **Include pre-releases**, and click **Check for Upgrade** (where in-app upgrades are supported).
