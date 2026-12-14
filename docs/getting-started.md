@@ -39,23 +39,26 @@ Requires 64-bit Windows 10 or later. Older versions of Windows are not supported
 
 ## Pre-release updates (alphas, betas, and release candidates) {#pre-release-updates}
 
-By default, Libation only checks for stable releases. Starting in **14.3.0-rc.1**, you can opt into pre-release builds (alphas, betas, and release candidates) from inside the app.
+By default, Libation only checks for stable releases. Starting in **14.3.0**, you can opt into pre-release builds (alphas, betas, and release candidates) from inside the app.
 
 ### Why pre-releases exist
 Pre-releases let you get urgent fixes—such as responses to Audible API or DRM changes—before a full stable release has finished testing. Because they are still being tested, they are off by default.
 
 > [!NOTE]
-> **Upgrading from 14.2.5 or earlier:** The pre-release checkbox does not exist in `14.2.5` or older versions. To move from `14.2.5` to a release candidate, [download and install it manually](https://github.com/rmcrackan/Libation/releases/tag/v14.3.0-rc.2) first (or check the [Releases page](https://github.com/rmcrackan/Libation/releases) for the latest `Pre-release` tag). Once you are on `14.3.0-rc.1` or newer, the checkbox is available for future pre-releases.
+> **Which version are you on?**
+> - **`14.2.5` or earlier:** Neither pre-release option exists. Upgrade to `14.3.0` or newer first (in-app via **About... -> Check for Upgrade**, or manually from [GitHub Releases](https://github.com/LibationOrg/Libation/releases)).
+> - **`14.3.0`:** Has the ongoing **Settings -> Important** pre-release setting (which checks for all future pre-releases), but not the one-off **About...** checkbox.
+> - **`14.3.1` or newer (including `14.4`+):** Supports both the one-off **About...** checkbox and the ongoing **Settings -> Important** setting.
 
 ### How to check for pre-releases
 
-- **One-off check (stay on stable afterward):** Open **About...**, check **Include pre-releases**, and click **Check for Upgrade**. This checks for the latest pre-release once without changing your Settings, so you will automatically move to the next stable release when it ships without continuing on future alphas/betas.
-- **Ongoing pre-release updates:** Open **Settings -> Important**, check **Include pre-releases when checking for Libation updates**, and save. Libation will then include pre-releases in startup checks (if **Check for new Libation versions at startup** is enabled) and in **About... -> Check for Upgrade**.
+- **One-off check (`14.3.1` or newer, stay on stable afterward):** Open **About...**, check **Include pre-releases**, and click **Check for Upgrade** (where in-app upgrades are supported by your OS). This checks for the latest pre-release once without changing your Settings, so you will move back to stable when the next stable release ships without continuing on future alphas/betas.
+- **Ongoing pre-release updates (`14.3.0` or newer):** Open **Settings -> Important**, check **Include pre-releases when checking for Libation updates**, and save. Libation will then include pre-releases in startup checks (if **Check for new Libation versions at startup** is enabled) and in **About... -> Check for Upgrade**.
 
 If an in-app upgrade fails on Windows or is unavailable on Linux, see [Windows `Program Files` upgrades](/docs/advanced/troubleshoot#windows-program-files-upgrade) or [Linux in-app upgrades](/docs/advanced/troubleshoot#linux-in-app-upgrade).
 
-### What's new in 14.3.0 release candidates
-Upgrading from `14.2.5` (or earlier) to `14.3.0-rc.*` enables:
+### What's new in 14.3.0
+Upgrading from `14.2.5` (or earlier) to `14.3.0`+ enables:
 - **Automatic recovery from Audible `CustomerThrottled` / obsolete device registration errors:** Instead of failing downloads or requiring you to delete and re-add accounts, Libation detects obsolete registration throttling, switches your profile to Android + Widevine, preserves all accounts and marketplaces, prompts for a fresh sign-in, and clears stalled download deferrals automatically.
 - **Updated Audible authentication:** Adds support for Audible's newer Bearer token authentication with automatic fallback to legacy tokens when needed.
 - **Pre-release update channel:** Adds **Include pre-releases when checking for Libation updates** (including `libationcli version --check-for-upgrade` support).

@@ -302,11 +302,14 @@ Symptoms include a crash on startup that mentions `LibationContext.db` under a p
 These errors come from Audible refusing to grant a download license. Depending on your Libation version, you may see:
 - **Libation 14.2.4 and earlier:** A generic "Content license denied" / "DRM license response not OK" error or a raw `CustomerThrottled` exception in the log, with no guidance on how to fix it.
 - **Libation 14.2.5:** A message explaining how to refresh your device registration by hand.
-- **Libation 14.3.0-rc.1 and newer:** Automatic detection and guided re-registration (preserving all accounts, marketplaces, and history).
+- **Libation 14.3.0 and newer:** Automatic detection and guided re-registration (preserving all accounts, marketplaces, and history).
 
-**Recommended fix — upgrade to the 14.3.0 release candidate:**
-- **If you are on `14.2.5` or earlier (manual upgrade):** The pre-release checkbox is not in `14.2.5`, so download and install the release candidate manually from [GitHub Releases (`v14.3.0-rc.2`)](https://github.com/rmcrackan/Libation/releases/tag/v14.3.0-rc.2) (or check the [Releases page](https://github.com/rmcrackan/Libation/releases) for the newest `Pre-release` tag). Docker users should pull the explicit release-candidate tag rather than `:latest`.
-- **If you are already on `14.3.0-rc.1` or newer (automatic upgrade):** Open **About...**, check **Include pre-releases** (in `14.3.0-rc.3+`), and click **Check for Upgrade**—or enable **Include pre-releases when checking for Libation updates** in **Settings -> Important** and save before checking **About... -> Check for Upgrade**. If the in-app upgrade fails, see [Windows `Program Files` upgrades](#windows-program-files-upgrade) or [Linux in-app upgrades](#linux-in-app-upgrade).
+**Recommended fix — upgrade to Libation 14.3.0 or newer:**
+- **If you are on `14.2.5` or earlier:** Upgrade to the latest stable release (`14.3.0+`) via **About... -> Check for Upgrade** (or manually from [GitHub Releases](https://github.com/LibationOrg/Libation/releases); Docker users can pull `:latest`).
+- **If you are on `14.3.0` and want a newer pre-release:** Enable **Include pre-releases when checking for Libation updates** in **Settings -> Important**, save, and click **About... -> Check for Upgrade** (note: this opts into all future pre-releases until you uncheck it).
+- **If you are on `14.3.1` or newer (including `14.4`+) and want a one-off pre-release:** Open **About...**, check **Include pre-releases**, and click **Check for Upgrade** (where in-app upgrades are supported).
+
+If the in-app upgrade fails or is unavailable on your OS, see [Windows `Program Files` upgrades](#windows-program-files-upgrade) or [Linux in-app upgrades](#linux-in-app-upgrade).
 
 For details on what the pre-release channel includes, see [Pre-release updates](/docs/getting-started#pre-release-updates).
 
