@@ -83,8 +83,11 @@ jobs:
         run: |
           version_tag="v${{ steps.get_version.outputs.build-version }}"
           echo "version-tag=${version_tag}" >> "${GITHUB_OUTPUT}"
-          if (gh api repos/MBucari/Libation/git/ref/tags/$version_tag --silent); then
-            echo ":x: The $version_tag release tag [already exists](https://github.com/${{ github.repository }}/releases/tag/$version_tag)" >> $GITHUB_STEP_SUMMARY
+          if (gh api repos/MBucari/Libation/git/ref/tags/$version_tag --silent); then            
+            PROPS_FILE="Directory.Build.props"
+            PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ inputs.release-branch }}/Directory.Build.props"
+            echo ":x: The $version_tag release tag [already exists](https://github.com/${{ github.repository }}/releases/tag/$version_tag). " \
+                 "Try editing the \`<Version number>\` in [$PROPS_FILE]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
             exit 1
           else
             echo ":white_check_mark: Building ${{ github.repository }} release with tag \`$version_tag"\` >> $GITHUB_STEP_SUMMARY
