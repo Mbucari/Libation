@@ -3,18 +3,16 @@
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net11.0-windows7.0</TargetFramework>
+		<TargetFramework>$(TargetFramework)-windows7.0</TargetFramework>
 		<EnableWindowsTargeting>true</EnableWindowsTargeting>
 		<ApplicationIcon>libation.ico</ApplicationIcon>
 		<AssemblyName>Libation</AssemblyName>
 		<UseWindowsForms>true</UseWindowsForms>
-		<Nullable>enable</Nullable>
 		<PublishReadyToRun>true</PublishReadyToRun>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 		<IsPublishable>true</IsPublishable>
 		<NoWarn>$(NoWarn);WFO1000;MSB3277</NoWarn>
-		<!-- Version is now in AppScaffolding.csproj -->
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -22,26 +20,15 @@
 	</ItemGroup>
 
 	<PropertyGroup>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<OutputPath>..\bin\$(Configuration)</OutputPath>
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-		<OutputPath>..\bin\Debug</OutputPath>
-		<DebugType>embedded</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-		<OutputPath>..\bin\Release</OutputPath>
-		<DebugType>embedded</DebugType>
-	</PropertyGroup>
-
 	<ItemGroup>
-		<None Remove=".gitignore" />
-	</ItemGroup>
-
-
-	<ItemGroup>
-		<PackageReference Include="Dinah.Core.WindowsDesktop" Version="11.1.0" />
+		<PackageReference Include="Dinah.Core.WindowsDesktop" Version="11.1.2" />
 		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
 	</ItemGroup>
 
@@ -52,15 +39,9 @@
 		<Compile Update="Form1.*.cs">
 			<DependentUpon>Form1.cs</DependentUpon>
 		</Compile>
-	</ItemGroup>
-
-	<ItemGroup>
 		<Compile Update="Dialogs\SettingsDialog.*.cs">
 			<DependentUpon>SettingsDialog.cs</DependentUpon>
 		</Compile>
-	</ItemGroup>
-
-	<ItemGroup>
 		<Compile Update="Properties\Resources.Designer.cs">
 			<DesignTime>True</DesignTime>
 			<AutoGen>True</AutoGen>
@@ -74,16 +55,5 @@
 			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
 		</EmbeddedResource>
 	</ItemGroup>
-
-	<ItemGroup>
-	  <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.100" />
-	</ItemGroup>
-
-	<Target Name="SpicNSpan" AfterTargets="Clean">
-		<!-- Remove obj folder -->
-		<RemoveDir Directories="$(BaseIntermediateOutputPath)" />
-		<!-- Remove bin folder -->
-		<RemoveDir Directories="$(BaseOutputPath)" />
-	</Target>
 
 </Project>

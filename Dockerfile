@@ -1,8 +1,10 @@
 # Dockerfile
-FROM --platform=${BUILDPLATFORM} mcr.microsoft.com/dotnet/sdk:11.0 AS build
+FROM --platform=${BUILDPLATFORM} mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG TARGETARCH
 
 COPY Source /Source
+COPY Directory.Build.props .
+COPY LibationOrg_public.snk .
 RUN dotnet publish \
     /Source/LibationCli/LibationCli.csproj \
     --os linux \
@@ -13,7 +15,7 @@ RUN dotnet publish \
     -p:PublishReadyToRun=true \
     -p:SelfContained=true
 
-FROM mcr.microsoft.com/dotnet/runtime:11.0
+FROM mcr.microsoft.com/dotnet/runtime:10.0
 ARG USER_UID=1001
 ARG USER_GID=1001
 

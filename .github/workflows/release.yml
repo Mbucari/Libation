@@ -11,10 +11,14 @@ jobs:
     runs-on: ubuntu-slim
     outputs:
       version: ${{ steps.get_version.outputs.version }}
+      dotnet-version: ${{ steps.get_version.outputs.dotnet_version }}
     steps:
       - name: Get tag version
         id: get_version
         run: |
+          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Directory.Build.props"
+          dotnet_version="$(sed -En 's/.*<TargetFramework>net(.*)<\/TargetFramework>.*/\1.x/p' ./Directory.Build.props)"
+          echo "dotnet_version=${dotnet_version}" >> "${GITHUB_OUTPUT}"
           export TAG="${{ github.ref_name }}"
           echo "version=${TAG#v}" >> "${GITHUB_OUTPUT}"
 
@@ -34,6 +38,7 @@ jobs:
     secrets: inherit
     with:
       libation-version: ${{ needs.prerelease.outputs.version }}
+      dotnet-version: ${{ needs.prerelease.outputs.dotnet-version }}
       publish-r2r: true
       release: true
 

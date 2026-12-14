@@ -4,7 +4,7 @@ public partial class Form1
 {
 	private void Load_fixDuplicatesTab()
 	{
-		if (_tab.DbFile is null)
+		if (_tab?.DbFile is null)
 		{
 			duplicateAsinStatusLbl.Text = "Duplicate ASIN cleanup unavailable (database not found).";
 			scanDuplicateAsinsBtn.Enabled = false;
@@ -17,32 +17,32 @@ public partial class Form1
 
 	private void refreshDuplicateAsinStatus()
 	{
-		duplicateAsinStatusLbl.Text = _tab.GetDuplicateAsinStatusText();
+		duplicateAsinStatusLbl.Text = _tab?.GetDuplicateAsinStatusText() ?? string.Empty;
 		scanDuplicateAsinsBtn.Enabled = true;
-		removeDuplicateAsinsBtn.Enabled = _tab.CanRemoveDuplicateAsins();
+		removeDuplicateAsinsBtn.Enabled = _tab?.CanRemoveDuplicateAsins() ?? false;
 	}
 
-	private void fixDuplicatesTab_VisibleChanged(object sender, EventArgs e)
+	private void fixDuplicatesTab_VisibleChanged(object? sender, EventArgs e)
 	{
 		if (!fixDuplicatesTab.Visible)
 			return;
 
-		if (_tab.DbFile is not null)
+		if (_tab?.DbFile is not null)
 			refreshDuplicateAsinStatus();
 	}
 
-	private void scanDuplicateAsinsBtn_Click(object sender, EventArgs e)
+	private void scanDuplicateAsinsBtn_Click(object? sender, EventArgs e)
 	{
-		_tab.ScanDuplicateAsins();
+		_tab?.ScanDuplicateAsins();
 		refreshDuplicateAsinStatus();
 	}
 
-	private void removeDuplicateAsinsBtn_Click(object sender, EventArgs e)
+	private void removeDuplicateAsinsBtn_Click(object? sender, EventArgs e)
 	{
 		if (!HangoverMutationConfirm.Confirm(this, HangoverBase.HangoverDbMutation.RemoveDuplicateAsinsDescription))
 			return;
 
-		_tab.RemoveDuplicateAsins();
+		_tab?.RemoveDuplicateAsins();
 		refreshDuplicateAsinStatus();
 	}
 }

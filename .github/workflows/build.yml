@@ -12,8 +12,8 @@ on:
         required: true
       dotnet-version:
         type: string
-        default: "10.x"
         description: ".NET version to target"
+        required: true
       run-unit-tests:
         type: boolean
         description: "Whether to run unit tests prior to publishing."

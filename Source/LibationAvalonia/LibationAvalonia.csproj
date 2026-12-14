@@ -3,7 +3,6 @@
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net11.0</TargetFramework>
 		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
 		<ApplicationIcon>Assets/libation.ico</ApplicationIcon>
 		<AssemblyName>Libation</AssemblyName>
@@ -11,7 +10,6 @@
 		<PublishReadyToRun>true</PublishReadyToRun>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	
 	<ItemGroup>
@@ -19,18 +17,9 @@
 	</ItemGroup>
 
 	<PropertyGroup>
+		<OutputPath>..\bin\Avalonia\$(Configuration)</OutputPath>
 		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-		<OutputPath>..\bin\Avalonia\Debug</OutputPath>
-		<DebugType>embedded</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-		<OutputPath>..\bin\Avalonia\Release</OutputPath>
-		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -84,16 +73,5 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\LibationUiBase\LibationUiBase.csproj" />
 	</ItemGroup>
-
-	<ItemGroup>
-	  <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.100" />
-	</ItemGroup>
-
-	<Target Name="SpicNSpan" AfterTargets="Clean">
-		<!-- Remove obj folder -->
-		<RemoveDir Directories="$(BaseIntermediateOutputPath)" />
-		<!-- Remove bin folder -->
-		<RemoveDir Directories="$(BaseOutputPath)" />
-	</Target>
 
 </Project>

@@ -5,7 +5,7 @@ namespace WindowsConfigApp;
 class Program : OSConfigBase
 {
 	public override Type InteropFunctionsType => typeof(WinInterop);
-	public override Type[] ReferencedTypes => new Type[]
+	public override Type[] ReferencedTypes => field ??= new Type[]
 	{
 		typeof(Form1),
 		typeof(Bitmap),

@@ -5,14 +5,14 @@ namespace HangoverWinForms;
 
 public partial class Form1
 {
-	private string deletedCheckedTemplate;
+	private string? deletedCheckedTemplate;
 
 	private void Load_deletedTab()
 	{
 		deletedCheckedTemplate = deletedCheckedLbl.Text;
 	}
 
-	private void deletedTab_VisibleChanged(object sender, EventArgs e)
+	private void deletedTab_VisibleChanged(object? sender, EventArgs e)
 	{
 		if (!deletedTab.Visible)
 			return;
@@ -21,25 +21,25 @@ public partial class Form1
 			reload();
 	}
 
-	private void deletedCbl_ItemCheck(object sender, ItemCheckEventArgs e)
+	private void deletedCbl_ItemCheck(object? sender, ItemCheckEventArgs e)
 	{
 		// CheckedItems.Count is not updated until after the event fires
 		setLabel(e.NewValue);
 	}
 
-	private void checkAllBtn_Click(object sender, EventArgs e)
+	private void checkAllBtn_Click(object? sender, EventArgs e)
 	{
 		for (var i = 0; i < deletedCbl.Items.Count; i++)
 			deletedCbl.SetItemChecked(i, true);
 	}
 
-	private void uncheckAllBtn_Click(object sender, EventArgs e)
+	private void uncheckAllBtn_Click(object? sender, EventArgs e)
 	{
 		for (var i = 0; i < deletedCbl.Items.Count; i++)
 			deletedCbl.SetItemChecked(i, false);
 	}
 
-	private async void saveBtn_Click(object sender, EventArgs e)
+	private async void saveBtn_Click(object? sender, EventArgs e)
 	{
 		var libraryBooksToRestore = deletedCbl.CheckedItems.Cast<LibraryBook>().ToList();
 		if (libraryBooksToRestore.Count == 0)
@@ -76,6 +76,6 @@ public partial class Form1
 			_ => pre,
 		};
 
-		deletedCheckedLbl.Text = string.Format(deletedCheckedTemplate, count, deletedCbl.Items.Count);
+		deletedCheckedLbl.Text = string.Format(deletedCheckedTemplate ?? string.Empty, count, deletedCbl.Items.Count);
 	}
 }

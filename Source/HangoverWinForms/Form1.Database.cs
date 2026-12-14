@@ -10,7 +10,7 @@ public partial class Form1
 
 {
 
-	private DatabaseTab _tab;
+	private DatabaseTab? _tab;
 
 
 
@@ -52,7 +52,7 @@ public partial class Form1
 			&& !HangoverMutationConfirm.Confirm(this, HangoverBase.HangoverDbMutation.SqlMutatingDescription))
 			return;
 
-		_tab.ExecuteQuery();
+		_tab?.ExecuteQuery();
 	}
 
 }

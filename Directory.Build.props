@@ -1,5 +1,20 @@
 <Project>
   <PropertyGroup>
+	<Version>14.3.0</Version>
+	<TargetFramework>net10.0</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+    <DebugType>embedded</DebugType>
+	<Nullable>enable</Nullable>
     <EnableMSTestRunner>true</EnableMSTestRunner>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)LibationOrg_public.snk</AssemblyOriginatorKeyFile>
+    <LibationOrgStrongNamePublicKey>0024000004800000940000000602000000240000525341310004000001000100ad8c2a243b79c0076a298243c048aba419041b02b7765d529184121e4bf5ac5215a55043076f3ee4985e0bcb25442bb5a2bb0177f4c47326581952b536b3fdf7a0ef4603961c2cd922f11a5cd1d699f4dde3737dba2948a13419661dafcfbadac76982c3f97106899f81062d5ecf88e51a3cd53d55549dab7c62dfcb6b01feb6</LibationOrgStrongNamePublicKey>
   </PropertyGroup>
+
+  <Target Name="SpicNSpan" AfterTargets="Clean">
+	<!-- Remove the obj and bin directories when cleaning -->
+    <RemoveDir Directories="$(BaseIntermediateOutputPath)" />
+    <RemoveDir Directories="$(OutputPath)" />
+  </Target>
 </Project>

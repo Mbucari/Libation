@@ -3,21 +3,15 @@
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<TargetFramework>net11.0</TargetFramework>
 		<PublishReadyToRun>true</PublishReadyToRun>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 		<IsPublishable>True</IsPublishable>
-		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.Net.DisableIPv6" Value="true" />
 	</ItemGroup>
-
-	<PropertyGroup>
-		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-	</PropertyGroup>
 
 	<!--
   When LibationWinForms and LibationCli output to the same dir, LibationCli must build before LibationWinForms
@@ -29,26 +23,14 @@
 
   edit debug and release output paths
   -->
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-		<OutputPath>..\bin\Debug</OutputPath>
-		<DebugType>embedded</DebugType>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-		<OutputPath>..\bin\Release</OutputPath>
-		<DebugType>embedded</DebugType>
+	<PropertyGroup>
+		<OutputPath>..\bin\$(Configuration)</OutputPath>
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="CommandLineParser" Version="2.9.1" />
 	</ItemGroup>
-
-	<Target Name="SpicNSpan" AfterTargets="Clean">
-		<!-- Remove obj folder -->
-		<RemoveDir Directories="$(BaseIntermediateOutputPath)" />
-		<!-- Remove bin folder -->
-		<RemoveDir Directories="$(BaseOutputPath)" />
-	</Target>
 
 	<ItemGroup>
 		<ProjectReference Include="..\ApplicationServices\ApplicationServices.csproj" />
@@ -56,8 +38,8 @@
 		<ProjectReference Include="..\FileLiberator\FileLiberator.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.100" />
-	</ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LibationCli.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
+  </ItemGroup>
 
 </Project>

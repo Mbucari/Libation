@@ -20,19 +20,23 @@ jobs:
     runs-on: ubuntu-slim
     outputs:
       version: ${{ steps.get_version.outputs.version }}
+      dotnet-version: ${{ steps.get_version.outputs.dotnet_version }}
     steps:
       - name: Get version
         id: get_version
         run: |
-          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Source/AppScaffolding/AppScaffolding.csproj"
-          version="$(grep -Eio -m 1 '<Version>.*</Version>' ./AppScaffolding.csproj | sed -r 's/<\/?Version>//g')"
+          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Directory.Build.props"
+          version="$(grep -Eio -m 1 '<Version>.*</Version>' ./Directory.Build.props | sed -r 's/<\/?Version>//g')"
+          dotnet_version="$(sed -En 's/.*<TargetFramework>net(.*)<\/TargetFramework>.*/\1.x/p' ./Directory.Build.props)"
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "dotnet_version=${dotnet_version}" >> "${GITHUB_OUTPUT}"
   build:
     needs: [get_version]
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
       libation-version: ${{ needs.get_version.outputs.version }}
+      dotnet-version: ${{ needs.get_version.outputs.dotnet-version }}
       retention-days: 14
       run-unit-tests: true
       
