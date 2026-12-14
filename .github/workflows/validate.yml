@@ -27,7 +27,6 @@ jobs:
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
-      ref: ${{ github.ref }}
       libation-version: ${{ needs.prebuild.outputs.build-version }}
       dotnet-version: ${{ needs.prebuild.outputs.dotnet-version }}
       retention-days: 14
