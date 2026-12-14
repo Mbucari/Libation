@@ -106,7 +106,7 @@ For an example of binding ItemsControl.Items to an ObservableCollection<T>, see 
 Putting the above into practice
 ===============================
 
-See [ https://github.com/rmcrackan/Libation/pull/356 ] which added a new setting. This setting is a bool which required:
+See [ https://github.com/LibationOrg/Libation/pull/356 ] which added a new setting. This setting is a bool which required:
 
 * checkbox
 * description

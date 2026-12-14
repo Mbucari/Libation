@@ -85,12 +85,6 @@ jobs:
         id: zip
         working-directory: ./bin
         run: |
-          $delfiles = @(
-            "WindowsConfigApp.exe",
-            "WindowsConfigApp.runtimeconfig.json",
-            "WindowsConfigApp.deps.json")
-          
-          foreach ($file in $delfiles){ if (test-path $file){ Remove-Item $file } }
           
           # Both UIs publish as Libation.exe. upload-artifact's if-no-files-found only proves the zip exists,
           # which it does whether or not the app is inside it, so say outright that it has to be.
@@ -98,12 +92,12 @@ jobs:
           
           $artifact="${{ matrix.artifact_stem }}.${{ inputs.libation-version }}-windows-${{ matrix.release_name }}-${{ matrix.architecture }}.zip"
           "artifact=$artifact" >> $env:GITHUB_OUTPUT
-          Compress-Archive -Path * -DestinationPath "$artifact"
+          Compress-Archive -Path * -DestinationPath "../$artifact"
 
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.zip.outputs.artifact }}
-          path: ./bin/${{ steps.zip.outputs.artifact }}
+          path: ./${{ steps.zip.outputs.artifact }}
           if-no-files-found: error
           retention-days: ${{ inputs.retention-days }}
 

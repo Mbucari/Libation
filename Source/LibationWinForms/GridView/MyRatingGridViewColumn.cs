@@ -25,7 +25,7 @@ public class MyRatingGridViewColumn : DataGridViewColumn
 
 internal class MyRatingGridViewCell : AccessibleDataGridViewTextBoxCell
 {
-	private static Rating DefaultRating => new Rating(0, 0, 0);
+	private static Rating DefaultRating => field ??= new Rating(0, 0, 0);
 	public override object DefaultNewRowValue => DefaultRating;
 	public override Type EditType => typeof(MyRatingCellEditor);
 	public override Type ValueType => typeof(Rating);

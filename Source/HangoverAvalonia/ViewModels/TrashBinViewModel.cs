@@ -77,7 +77,7 @@ public class TrashBinViewModel : ViewModelBase, IDisposable
 			item.IsChecked = false;
 	}
 
-	public Func<string, Task<bool>> ConfirmDbMutationAsync { get; set; }
+	public Func<string, Task<bool>>? ConfirmDbMutationAsync { get; set; }
 
 	public async Task RestoreCheckedAsync()
 	{
@@ -123,7 +123,7 @@ public class TrashBinViewModel : ViewModelBase, IDisposable
 	}
 
 	private readonly IDisposable tracker;
-	private void CheckboxPropertyChanged(Tuple<object, PropertyChangedEventArgs> e)
+	private void CheckboxPropertyChanged(Tuple<object?, PropertyChangedEventArgs> e)
 	{
 		if (e.Item2.PropertyName == nameof(CheckBoxViewModel.IsChecked))
 			CheckedBooksCount = DeletedBooks.Count(b => b.IsChecked);

@@ -6,7 +6,7 @@ namespace HangoverAvalonia.Views;
 
 public partial class MainWindow : Window
 {
-	MainVM _viewModel => DataContext as MainVM;
+	MainVM _viewModel => DataContext as MainVM ?? throw new InvalidOperationException("DataContext is not of type MainVM");
 	public MainWindow()
 	{
 		InitializeComponent();

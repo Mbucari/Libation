@@ -3,6 +3,8 @@ FROM --platform=${BUILDPLATFORM} mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG TARGETARCH
 
 COPY Source /Source
+COPY Directory.Build.props .
+COPY LibationOrg_public.snk .
 RUN dotnet publish \
     /Source/LibationCli/LibationCli.csproj \
     --os linux \

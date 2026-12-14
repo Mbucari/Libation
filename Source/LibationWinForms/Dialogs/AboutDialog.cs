@@ -1,9 +1,7 @@
-﻿using AppScaffolding;
-using LibationFileManager;
+﻿using LibationFileManager;
 using LibationUiBase;
 using NuGet.Versioning;
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -16,19 +14,30 @@ public partial class AboutDialog : Form
 		InitializeComponent();
 		this.SetLibationIcon();
 		releaseNotesLbl.Text = $"Libation {AppScaffolding.LibationScaffolding.Variety} v{AppScaffolding.LibationScaffolding.BuildVersion}";
-		pictureBox1.Image = Application.IsDarkModeEnabled ? Properties.Resources.cheers_dark : Properties.Resources.cheers;
-		rmcrackanLbl.Tag = LibationContributor.PrimaryContributors.Single(c => c.Name == rmcrackanLbl.Text);
-		MBucariLbl.Tag = LibationContributor.PrimaryContributors.Single(c => c.Name == MBucariLbl.Text);
+
+		foreach (var contributor in LibationContributor.PrimaryContributors)
+		{
+			var label = new LinkLabel { Tag = contributor, Text = contributor.Name, AutoSize = true };
+			label.LinkClicked += ContributorLabel_LinkClicked;
+			label.SetLinkLabelColors();
+			label.Font = new System.Drawing.Font(label.Font, System.Drawing.FontStyle.Bold);
+			var type = new Label { AutoSize = true, Text = $" ({contributor.Type})" };
+			additionalPeopleFlow.Controls.Add(label);
+			additionalPeopleFlow.Controls.Add(type);
+			additionalPeopleFlow.SetFlowBreak(type, true);
+		}
+
+		var additionalLbl = new Label { AutoSize = true, Text = "Additional Contributions by:", Margin = new Padding(3, 8, 0, 3) };
+		additionalPeopleFlow.Controls.Add(additionalLbl);
+		additionalPeopleFlow.SetFlowBreak(additionalLbl, true);
 
 		foreach (var contributor in LibationContributor.AdditionalContributors)
 		{
 			var label = new LinkLabel { Tag = contributor, Text = contributor.Name, AutoSize = true };
 			label.LinkClicked += ContributorLabel_LinkClicked;
 			label.SetLinkLabelColors();
-			flowLayoutPanel1.Controls.Add(label);
+			additionalPeopleFlow.Controls.Add(label);
 		}
-		rmcrackanLbl.SetLinkLabelColors();
-		MBucariLbl.SetLinkLabelColors();
 		releaseNotesLbl.SetLinkLabelColors();
 		getLibationLbl.SetLinkLabelColors();
 		donateLbl.SetLinkLabelColors();
@@ -68,9 +77,9 @@ public partial class AboutDialog : Form
 		includePreReleaseCbox.Enabled = true;
 		checkForUpgradeBtn.Text = result.Outcome switch
 		{
-			VersionCheckOutcome.UpToDate => "Libation is up to date. Check Again.",
-			VersionCheckOutcome.UnableToDetermine => "Unable to check for updates. Try again later.",
-			VersionCheckOutcome.UpdateAvailable when result.UpgradeProperties is { } p => $"Version {p.LatestRelease:3} is available",
+			AppScaffolding.VersionCheckOutcome.UpToDate => "Libation is up to date. Check Again.",
+			AppScaffolding.VersionCheckOutcome.UnableToDetermine => "Unable to check for updates. Try again later.",
+			AppScaffolding.VersionCheckOutcome.UpdateAvailable when result.UpgradeProperties is { } p => $"Version {p.LatestRelease:3} is available",
 			_ => "Check for Upgrade"
 		};
 

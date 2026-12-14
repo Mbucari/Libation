@@ -40,10 +40,10 @@ public enum Variety
 
 public static class LibationScaffolding
 {
-	public const string RepositoryUrl = "ht" + "tps://github.com/rmcrackan/Libation";
+	public const string RepositoryUrl = "ht" + "tps://github.com/LibationOrg/Libation";
 	public const string WebsiteUrl = "ht" + "tps://getlibation.com";
 	public const string DonateUrl = WebsiteUrl + "/donate";
-	public const string RepositoryLatestUrl = "ht" + "tps://github.com/rmcrackan/Libation/releases/latest";
+	public const string RepositoryLatestUrl = "ht" + "tps://github.com/LibationOrg/Libation/releases/latest";
 	/// <summary>Documentation for naming template syntax</summary>
 	public const string NamingTemplatesDocUrl = WebsiteUrl + "/docs/features/naming-templates";
 	public static ReleaseIdentifier ReleaseIdentifier { get; private set; }
@@ -484,7 +484,7 @@ public static class LibationScaffolding
 	}
 	private static async System.Threading.Tasks.Task<GitHubReleaseResult?> getLatestReleaseAsync(bool includePreRelease)
 	{
-		const string ownerAccount = "rmcrackan";
+		const string ownerAccount = "LibationOrg";
 		const string repoName = "Libation";
 
 		var gitHubClient = new Octokit.GitHubClient(new Octokit.ProductHeaderValue(repoName));
