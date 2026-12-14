@@ -31,6 +31,7 @@
 			pictureBox1 = new System.Windows.Forms.PictureBox();
 			releaseNotesLbl = new System.Windows.Forms.LinkLabel();
 			checkForUpgradeBtn = new System.Windows.Forms.Button();
+			includePreReleaseCbox = new System.Windows.Forms.CheckBox();
 			getLibationLbl = new System.Windows.Forms.LinkLabel();
 			donateLbl = new System.Windows.Forms.LinkLabel();
 			groupBox1 = new System.Windows.Forms.GroupBox();
@@ -77,6 +78,16 @@
 			checkForUpgradeBtn.Text = "Check for Upgrade";
 			checkForUpgradeBtn.UseVisualStyleBackColor = true;
 			checkForUpgradeBtn.Click += checkForUpgradeBtn_Click;
+			// 
+			// includePreReleaseCbox
+			// 
+			includePreReleaseCbox.AutoSize = true;
+			includePreReleaseCbox.Location = new System.Drawing.Point(12, 91);
+			includePreReleaseCbox.Name = "includePreReleaseCbox";
+			includePreReleaseCbox.Size = new System.Drawing.Size(134, 19);
+			includePreReleaseCbox.TabIndex = 11;
+			includePreReleaseCbox.Text = "Include pre-releases";
+			includePreReleaseCbox.UseVisualStyleBackColor = true;
 			// 
 			// getLibationLbl
 			// 
@@ -149,6 +160,7 @@
 			Controls.Add(donateLbl);
 			Controls.Add(getLibationLbl);
 			Controls.Add(checkForUpgradeBtn);
+			Controls.Add(includePreReleaseCbox);
 			Controls.Add(releaseNotesLbl);
 			Controls.Add(pictureBox1);
 			Margin = new System.Windows.Forms.Padding(4);
@@ -167,6 +179,7 @@
 		private System.Windows.Forms.PictureBox pictureBox1;
 		private System.Windows.Forms.LinkLabel releaseNotesLbl;
 		private System.Windows.Forms.Button checkForUpgradeBtn;
+		private System.Windows.Forms.CheckBox includePreReleaseCbox;
 		private System.Windows.Forms.LinkLabel getLibationLbl;
 		private System.Windows.Forms.LinkLabel donateLbl;
 		private System.Windows.Forms.GroupBox groupBox1;
