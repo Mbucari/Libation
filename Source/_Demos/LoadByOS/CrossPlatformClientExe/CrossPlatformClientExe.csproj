@@ -20,7 +20,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dinah.Core" Version="11.1.0" />
+    <PackageReference Include="Dinah.Core" Version="11.1.2" />
   </ItemGroup>
 
 </Project>

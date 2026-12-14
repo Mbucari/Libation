@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <PackageReference Include="AudibleApi" Version="14.2.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+    <PackageReference Include="AudibleApi" Version="14.2.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
     <PackageReference Include="NameParserSharp" Version="1.5.0" />
     <PackageReference Include="NuGet.Versioning" Version="8.0.1" />
     <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
