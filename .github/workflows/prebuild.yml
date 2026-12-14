@@ -43,7 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if commit_sha=$(gh api repos/${{ github.repository }}/commits/${{ inputs.release-branch }} --jq '.sha'); then
+          if commit_sha=$(gh api repos/${{ github.repository }}/branches/${{ inputs.release-branch }} --jq '.commit.sha'); then
             echo "Latest commit from [${{ inputs.release-branch }}](https://github.com/${{ github.repository }}/tree/${{ inputs.release-branch }}) is " \
                "[$commit_sha](https://github.com/${{ github.repository }}/commit/$commit_sha)" >> $GITHUB_STEP_SUMMARY
             echo "commit-sha=${commit_sha}" >> "${GITHUB_OUTPUT}"
@@ -87,7 +87,7 @@ jobs:
             PROPS_FILE="Directory.Build.props"
             PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ inputs.release-branch }}/Directory.Build.props"
             echo ":x: The $version_tag release tag [already exists](https://github.com/${{ github.repository }}/releases/tag/$version_tag). " \
-                 "Try editing the \`<Version number>\` in [$PROPS_FILE]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
+                 "Try editing the \`<Version>\` number in [$PROPS_FILE]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
             exit 1
           else
             echo ":white_check_mark: Building ${{ github.repository }} release with tag \`$version_tag"\` >> $GITHUB_STEP_SUMMARY
