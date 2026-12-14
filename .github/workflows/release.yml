@@ -43,6 +43,19 @@ jobs:
     needs: [prebuild, build]
     runs-on: ubuntu-slim
     steps:
+      - name: Download Chardonnay, Linux, and Mac artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          pattern: "Libation.*"
+          merge-multiple: true
+
+      - name: Download Classic Windows artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          pattern: "Libation-Classic.*"
+          merge-multiple: true
 
       - name: Release
         id: release
@@ -54,6 +67,6 @@ jobs:
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true
-          prebuild: false
+          prerelease: false
           files: |
             artifacts/*
