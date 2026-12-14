@@ -3,71 +3,57 @@
 ---
 name: release
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      release-branch:
+        description: 'The repository branch to build from'
+        required: true
+        type: string
 jobs:
-  prerelease:
-    runs-on: ubuntu-slim
-    outputs:
-      version: ${{ steps.get_version.outputs.version }}
-      dotnet-version: ${{ steps.get_version.outputs.dotnet_version }}
-    steps:
-      - name: Get tag version
-        id: get_version
-        run: |
-          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Directory.Build.props"
-          dotnet_version="$(sed -En 's/.*<TargetFramework>net(.*)<\/TargetFramework>.*/\1.x/p' ./Directory.Build.props)"
-          echo "dotnet_version=${dotnet_version}" >> "${GITHUB_OUTPUT}"
-          export TAG="${{ github.ref_name }}"
-          echo "version=${TAG#v}" >> "${GITHUB_OUTPUT}"
-
+  prebuild:
+    uses: ./.github/workflows/prebuild.yml
+    secrets: inherit
+    with:
+      release-branch: ${{ inputs.release-branch }}
+      validate-version-tag: true
+      
   docker:
-    needs: [prerelease]
+    needs: [prebuild]
     uses: ./.github/workflows/docker.yml
     with:
       version: ${{ needs.prerelease.outputs.version }}
+      ref: ${{ github.ref }}
       release: true
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
       docker_token: ${{ secrets.DOCKERHUB_TOKEN }}
-
+          
   build:
-    needs: [prerelease]
+    needs: [prebuild]
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
-      libation-version: ${{ needs.prerelease.outputs.version }}
-      dotnet-version: ${{ needs.prerelease.outputs.dotnet-version }}
+      ref: ${{ needs.prebuild.outputs.commit-sha }}
+      libation-version: ${{ needs.prebuild.outputs.build-version }}
+      dotnet-version: ${{ needs.prebuild.outputs.dotnet-version }}
       publish-r2r: true
       release: true
-
+ 
   release:
-    needs: [prerelease, build]
-    runs-on: ubuntu-latest
+    needs: [prebuild, build]
+    runs-on: ubuntu-slim
     steps:
-      - name: Download Chardonnay, Linux, and Mac artifacts
-        uses: actions/download-artifact@v8
-        with:
-          path: artifacts
-          pattern: "Libation.*"
-          merge-multiple: true
-
-      - name: Download Classic Windows artifacts
-        uses: actions/download-artifact@v8
-        with:
-          path: artifacts
-          pattern: "Libation-Classic.*"
-          merge-multiple: true
 
       - name: Release
         id: release
         uses: softprops/action-gh-release@v3
         with:
-          name: Libation ${{ needs.prerelease.outputs.version }}
+          name: Libation ${{ needs.prebuild.outputs.build-version }}
+          tag_name: ${{ needs.prebuild.outputs.version-tag }}
+          target_commitish: ${{ needs.prebuild.outputs.commit-sha }}
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true
-          prerelease: false
+          prebuild: false
           files: |
             artifacts/*

@@ -6,6 +6,9 @@ name: build
 on:
   workflow_call:
     inputs:
+      ref:
+        type: string
+        description: "Ref to build."
       libation-version:
         type: string
         required: true
@@ -38,6 +41,8 @@ jobs:
       RUNTIME_ID: "linux-${{ inputs.architecture }}"
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       
       - uses: actions/setup-dotnet@v6
         with:

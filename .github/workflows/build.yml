@@ -6,6 +6,9 @@ name: build
 on:
   workflow_call:
     inputs:
+      ref:
+        type: string
+        description: "Ref to build."
       libation-version:
         type: string
         description: "Libation version number"
@@ -27,10 +30,11 @@ on:
         type: number
         description: "Number of days the artifacts are to be retained."
 
-jobs:    
+jobs:
   windows:
     uses: ./.github/workflows/build-windows.yml
     with:
+      ref: ${{ inputs.ref }}
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
       run-unit-tests: ${{ inputs.run-unit-tests }}
@@ -44,6 +48,7 @@ jobs:
         architecture: [x64, arm64]
     uses: ./.github/workflows/build-mac.yml
     with:
+      ref: ${{ inputs.ref }}
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
       run-unit-tests: ${{ inputs.run-unit-tests }}
@@ -60,6 +65,7 @@ jobs:
         architecture: [x64, arm64]
     uses: ./.github/workflows/build-linux.yml
     with:
+      ref: ${{ inputs.ref }}
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
       run-unit-tests: ${{ inputs.run-unit-tests }}
@@ -67,6 +73,3 @@ jobs:
       retention-days: ${{ inputs.retention-days }}
       architecture: ${{ matrix.architecture }}
       OS: ${{ matrix.OS }}
-
-
-
