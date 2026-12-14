@@ -6,6 +6,9 @@ name: build
 on:
   workflow_call:
     inputs:
+      ref:
+        type: string
+        description: "Ref to build."
       libation-version:
         type: string
         required: true
@@ -44,6 +47,8 @@ jobs:
             artifact_stem: Libation
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       
       - uses: actions/setup-dotnet@v6
         with:
@@ -136,4 +141,3 @@ jobs:
           path: ./bin/${{ steps.setup.outputs.setup }}
           if-no-files-found: error
           retention-days: ${{ inputs.retention-days }}
-

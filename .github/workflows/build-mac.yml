@@ -6,6 +6,9 @@ name: build
 on:
   workflow_call:
     inputs:
+      ref:
+        type: string
+        description: "Ref to build."
       libation-version:
         type: string
         required: true
@@ -41,6 +44,8 @@ jobs:
           p12-password: ${{ secrets.DISTRIBUTION_SIGNING_CERT_PW }}       
           
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       
       - uses: actions/setup-dotnet@v6
         with:

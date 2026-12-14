@@ -16,35 +16,29 @@ on:
       - .github/workflows/**
 
 jobs:
-  get_version:
-    runs-on: ubuntu-slim
-    outputs:
-      version: ${{ steps.get_version.outputs.version }}
-      dotnet-version: ${{ steps.get_version.outputs.dotnet_version }}
-    steps:
-      - name: Get version
-        id: get_version
-        run: |
-          wget "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/Directory.Build.props"
-          version="$(grep -Eio -m 1 '<Version>.*</Version>' ./Directory.Build.props | sed -r 's/<\/?Version>//g')"
-          dotnet_version="$(sed -En 's/.*<TargetFramework>net(.*)<\/TargetFramework>.*/\1.x/p' ./Directory.Build.props)"
-          echo "version=${version}" >> "${GITHUB_OUTPUT}"
-          echo "dotnet_version=${dotnet_version}" >> "${GITHUB_OUTPUT}"
+  prebuild:
+    uses: ./.github/workflows/prebuild.yml
+    secrets: inherit
+    with:
+      release-branch: ${{ github.ref }}
+      
   build:
-    needs: [get_version]
+    needs: [prebuild]
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
-      libation-version: ${{ needs.get_version.outputs.version }}
-      dotnet-version: ${{ needs.get_version.outputs.dotnet-version }}
+      ref: ${{ github.ref }}
+      libation-version: ${{ needs.prebuild.outputs.build-version }}
+      dotnet-version: ${{ needs.prebuild.outputs.dotnet-version }}
       retention-days: 14
       run-unit-tests: true
       
   docker:
-    needs: [get_version]
+    needs: [prebuild]
     uses: ./.github/workflows/docker.yml
     with:
-      version: ${{ needs.get_version.outputs.version }}
+      version: ${{ needs.prebuild.outputs.build-version }}
+      ref: ${{ github.ref }}
       release: false
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
