@@ -1,44 +1,76 @@
 # release.yml
 # Builds and creates the release on any tags starting with a `v`
 ---
-name: release
+name: Release
+
 on:
   workflow_dispatch:
     inputs:
-      release-branch:
-        description: 'The repository branch to build from'
-        required: true
+      build-docker:
+        type: boolean
+        default: true
+        description: 'Build Docker?'
+      build-windows:
+        type: boolean
+        default: true
+        description: "Build for Windows"
+      build-macos:
+        type: boolean
+        default: true
+        description: "Build for macOS"
+      build-linux:
+        type: boolean
+        default: true
+        description: "Build for linux"
+      publish-r2r:
+        type: boolean
+        default: true
+        description: 'Compile Ready-to-Run?'
+      run-unit-tests:
+        type: boolean
+        description: "Run unit tests before build?"
+      docker-release:
+        type: boolean
+        default: true
+        description: 'Debugging: Release docker image?'
+      version-override:
         type: string
+        description: 'Debugging: Version number override'
+
 jobs:
   prebuild:
-    uses: ./.github/workflows/prebuild.yml
+    uses: ./.github/workflows/get-version-info.yml
     secrets: inherit
     with:
-      release-branch: ${{ inputs.release-branch }}
-      validate-version-tag: true
-      
+      version-override: ${{ inputs.version-override }}
+      #validate only if building at least one platform, otherwise release won't run, no tag will be created, and so duplicate tags don't matter
+      validate-version-tag: ${{ inputs.build-windows != '' || inputs.build-macos != '' || inputs.build-linux != '' }}
+
   docker:
+    if: ${{ inputs.build-docker }}
     needs: [prebuild]
     uses: ./.github/workflows/docker.yml
     with:
-      version: ${{ needs.prerelease.outputs.version }}
-      ref: ${{ github.ref }}
-      release: true
+      version: ${{ needs.prebuild.outputs.build-version }}
+      release: ${{ inputs.docker-release }}
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
       docker_token: ${{ secrets.DOCKERHUB_TOKEN }}
-          
+
   build:
     needs: [prebuild]
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
-      ref: ${{ needs.prebuild.outputs.commit-sha }}
+      build-windows: ${{ inputs.build-windows }}
+      build-linux: ${{ inputs.build-linux }}
+      build-macos: ${{ inputs.build-macos }}
       libation-version: ${{ needs.prebuild.outputs.build-version }}
       dotnet-version: ${{ needs.prebuild.outputs.dotnet-version }}
-      publish-r2r: true
+      publish-r2r: ${{ inputs.publish-r2r }}
+      run-unit-tests: ${{ inputs.run-unit-tests }}
       release: true
- 
+
   release:
     needs: [prebuild, build]
     runs-on: ubuntu-slim
@@ -63,7 +95,6 @@ jobs:
         with:
           name: Libation ${{ needs.prebuild.outputs.build-version }}
           tag_name: ${{ needs.prebuild.outputs.version-tag }}
-          target_commitish: ${{ needs.prebuild.outputs.commit-sha }}
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true

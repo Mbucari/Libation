@@ -1,15 +1,11 @@
 # docker.yml
 # Reusable workflow that builds a docker image for Libation.
 ---
-name: docker
+name: Docker Build and Deploy
 
 on:
   workflow_call:
     inputs:
-      ref:
-        type: string
-        required: true
-        description: "Ref to build."
       version:
         type: string
         description: "Version number"
@@ -32,7 +28,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ github.ref }}
+          
+      - name: Override version in props file
+        run: sed -Ei 's/(<Version>).*(<\/Version>)/\1${{ inputs.version }}\2/' Directory.Build.props
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4

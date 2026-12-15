@@ -1,7 +1,7 @@
 # validate.yml
 # Validates that Libation will build on a pull request or push to master.
 ---
-name: validate
+name: Validate Builds
 
 on:
   push:
@@ -17,10 +17,8 @@ on:
 
 jobs:
   prebuild:
-    uses: ./.github/workflows/prebuild.yml
+    uses: ./.github/workflows/get-version-info.yml
     secrets: inherit
-    with:
-      release-branch: ${{ github.ref }}
       
   build:
     needs: [prebuild]
@@ -37,7 +35,6 @@ jobs:
     uses: ./.github/workflows/docker.yml
     with:
       version: ${{ needs.prebuild.outputs.build-version }}
-      ref: ${{ github.ref }}
       release: false
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
