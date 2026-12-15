@@ -25,7 +25,7 @@ on:
         description: "The version of .NET required to build"
         value: ${{ jobs.get-version-info.outputs.dotnet-version }}
       build-version:
-        description: "The vertion number from the branch's Directory.Build.props file"
+        description: "The version number from the branch's Directory.Build.props file"
         value: ${{ jobs.get-version-info.outputs.build-version }}
       version-tag:
         description: "The tag name to use to create a release (only if inputs.validate-version-tag is true)"
@@ -54,7 +54,7 @@ jobs:
         if: ${{ inputs.version-override != '' }}
         run: sed -Ei 's/(<Version>).*(<\/Version>)/\1${{ inputs.version-override }}\2/' ${{ env.VERSION_PROPERTY_FILE }}
 
-      - name: Get build verion and dotnet target version
+      - name: Get build version and dotnet target version
         id: get_version
         run: |
           PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ github.ref }}/${{ env.VERSION_PROPERTY_FILE }}"
@@ -92,5 +92,5 @@ jobs:
                  "Try editing the \`<Version>\` number in [${{ env.VERSION_PROPERTY_FILE }}]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
             exit 1
           else
-            echo ":white_check_mark: Building ${{ github.repository }} release with tag \`$version_tag"\` >> $GITHUB_STEP_SUMMARY
+            echo ":white_check_mark: Building ${{ github.repository }} release with tag \`$version_tag\`" >> $GITHUB_STEP_SUMMARY
           fi
