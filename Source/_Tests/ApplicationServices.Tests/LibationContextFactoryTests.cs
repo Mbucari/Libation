@@ -39,4 +39,17 @@ public class LibationContextFactoryTests
 		Assert.IsInstanceOfType<SqliteException>(ex.InnerException);
 		Assert.AreEqual(14, ((SqliteException)ex.InnerException).SqliteErrorCode);
 	}
+
+	[TestMethod]
+	public void CreateSqliteAccessException_includes_database_path_and_guidance_on_ioerr()
+	{
+		var dbPath = Path.Combine("Z:", "NAS", "Libation", "LibationContext.db");
+		var inner = new SqliteException("SQLite Error 10: 'disk I/O error'.", 10);
+
+		var ex = LibationContextFactory.CreateSqliteAccessException(dbPath, inner);
+
+		StringAssert.Contains(ex.Message, dbPath);
+		StringAssert.Contains(ex.Message, "disk I/O error");
+		Assert.AreSame(inner, ex.InnerException);
+	}
 }

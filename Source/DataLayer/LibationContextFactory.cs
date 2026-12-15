@@ -60,8 +60,8 @@ public class LibationContextFactory
 			if (context.Database.GetPendingMigrations().Any())
 				context.Database.Migrate();
 		}
-		// SQLITE_READONLY == 8, SQLITE_CANTOPEN == 14 (https://www.sqlite.org/rescode.html)
-		catch (SqliteException ex) when (ex.SqliteErrorCode is 8 or 14 && sqliteDatabaseFilePath is not null)
+		// SQLITE_READONLY == 8, SQLITE_IOERR == 10, SQLITE_CANTOPEN == 14 (https://www.sqlite.org/rescode.html)
+		catch (SqliteException ex) when (ex.SqliteErrorCode is 8 or 10 or 14 && sqliteDatabaseFilePath is not null)
 		{
 			throw CreateSqliteAccessException(sqliteDatabaseFilePath, ex);
 		}
@@ -76,14 +76,14 @@ public class LibationContextFactory
 			if ((await context.Database.GetPendingMigrationsAsync(cancellationToken)).Any())
 				await context.Database.MigrateAsync(cancellationToken);
 		}
-		// SQLITE_READONLY == 8, SQLITE_CANTOPEN == 14 (https://www.sqlite.org/rescode.html)
-		catch (SqliteException ex) when (ex.SqliteErrorCode is 8 or 14 && sqliteDatabaseFilePath is not null)
+		// SQLITE_READONLY == 8, SQLITE_IOERR == 10, SQLITE_CANTOPEN == 14 (https://www.sqlite.org/rescode.html)
+		catch (SqliteException ex) when (ex.SqliteErrorCode is 8 or 10 or 14 && sqliteDatabaseFilePath is not null)
 		{
 			throw CreateSqliteAccessException(sqliteDatabaseFilePath, ex);
 		}
 	}
 
-	private static InvalidOperationException CreateSqliteAccessException(string sqliteDatabaseFilePath, SqliteException ex)
+	internal static InvalidOperationException CreateSqliteAccessException(string sqliteDatabaseFilePath, SqliteException ex)
 	{
 		// Match LibationFileManager.Configuration.IsLinux (OperatingSystem.IsLinux); avoid referencing that project from DataLayer.
 		var platformHint = OperatingSystem.IsLinux()
@@ -92,11 +92,15 @@ public class LibationContextFactory
 				? "\n\nOn macOS: make sure Libation.app is in /Applications (not launched from a .dmg or Downloads), that the folder exists and is mounted, and that Libation has access in System Settings -> Privacy & Security -> Files and Folders (if the path is inside Documents, Desktop, Downloads, or an external volume).\n\nAfter Libation starts, you can change the Libation Files folder in Settings. If Libation will not start, set environment variable LIBATION_FILES_DIR to an existing writable directory you own, then launch again."
 				: "\n\nAfter Libation starts, you can change the Libation Files folder in Settings. If Libation will not start, set environment variable LIBATION_FILES_DIR to an existing writable directory you own, then launch again.";
 
-		var (headline, cause) = ex.SqliteErrorCode == 14
-			? ("Libation cannot open its SQLite database.",
-			   "This usually means the folder does not exist, is on an unmounted/disconnected drive, or is not accessible to your user (permissions or macOS Privacy & Security restrictions).")
-			: ("Libation cannot write its SQLite database (migrations need write access).",
-			   "This usually means the folder or database file is not writable by your user (wrong owner or permissions), or the location is on a read-only or restricted filesystem.");
+		var (headline, cause) = ex.SqliteErrorCode switch
+		{
+			14 => ("Libation cannot open its SQLite database.",
+				   "This usually means the folder does not exist, is on an unmounted/disconnected drive, or is not accessible to your user (permissions or macOS Privacy & Security restrictions)."),
+			10 => ("Libation hit a disk I/O error reading or writing its SQLite database.",
+				   "This usually means the database is in a cloud-synced folder (such as OneDrive, Dropbox, or Google Drive), on a network share/NAS or disconnected external drive, on a full/failing disk, or blocked by antivirus/file-locking software."),
+			_ => ("Libation cannot write its SQLite database (migrations need write access).",
+				  "This usually means the folder or database file is not writable by your user (wrong owner or permissions), or the location is on a read-only or restricted filesystem.")
+		};
 
 		return new InvalidOperationException(
 			$"""
