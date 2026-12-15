@@ -4,6 +4,14 @@
 name: Get Version Info
 
 on:
+  workflow_dispatch:
+    inputs:
+      validate-version-tag:
+        type: boolean
+        description: 'Check if a version number tag already exist'
+      version-override:
+        type: string
+        description: 'Version number to use in build and release tag'
   workflow_call:
     inputs:
       validate-version-tag:
@@ -78,7 +86,7 @@ jobs:
         run: |
           version_tag="v${{ steps.get_version.outputs.build-version }}"
           echo "version-tag=${version_tag}" >> "${GITHUB_OUTPUT}"
-          if (gh api repos/MBucari/Libation/git/ref/tags/$version_tag --silent); then
+          if (gh api repos/${{ github.repository }}/git/ref/tags/$version_tag --silent); then
             PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ github.ref }}/${{ env.VERSION_PROPERTY_FILE }}"
             echo ":x: The $version_tag release tag [already exists](https://github.com/${{ github.repository }}/releases/tag/$version_tag). " \
                  "Try editing the \`<Version>\` number in [${{ env.VERSION_PROPERTY_FILE }}]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
