@@ -2,7 +2,7 @@
 
   <ItemGroup>
     <PackageReference Include="AudibleApi" Version="14.2.1" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
     <PackageReference Include="NameParserSharp" Version="1.5.0" />
     <PackageReference Include="NuGet.Versioning" Version="8.0.1" />
     <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
@@ -20,8 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="AppScaffolding" Key="$(LibationOrgStrongNamePublicKey)"/>
-    <InternalsVisibleTo Include="LibationUiBase.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
-    <InternalsVisibleTo Include="LibationFileManager.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
+    <InternalsVisibleTo Include="AppScaffolding" Key="$(LibationOrgStrongNamePublicKey)" />
+    <InternalsVisibleTo Include="LibationUiBase.Tests" Key="$(LibationOrgStrongNamePublicKey)" />
+    <InternalsVisibleTo Include="LibationFileManager.Tests" Key="$(LibationOrgStrongNamePublicKey)" />
   </ItemGroup>
 </Project>
