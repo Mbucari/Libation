@@ -28,6 +28,10 @@ on:
       run-unit-tests:
         type: boolean
         description: "Run unit tests before build?"
+      docker-release:
+        type: boolean
+        default: true
+        description: 'Debugging: Release docker image?'
       version-override:
         type: string
         description: 'Debugging: Version number override'
@@ -47,7 +51,7 @@ jobs:
     uses: ./.github/workflows/docker.yml
     with:
       version: ${{ needs.prebuild.outputs.build-version }}
-      release: true
+      release: ${{ inputs.docker-release }}
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
       docker_token: ${{ secrets.DOCKERHUB_TOKEN }}
