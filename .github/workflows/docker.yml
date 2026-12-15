@@ -29,6 +29,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
+          
+      - name: Override version in props file
+        run: sed -Ei 's/(<Version>).*(<\/Version>)/\1${{ inputs.version }}\2/' Directory.Build.props
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
