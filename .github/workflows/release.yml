@@ -5,24 +5,47 @@ name: release
 on:
   workflow_dispatch:
     inputs:
-      release-branch:
-        description: 'The repository branch to build from'
-        required: true
+      build-docker:
+        type: boolean
+        default: true
+        description: 'Build Docker?'
+      build-windows:
+        type: boolean
+        default: true
+        description: "Build for Windows"
+      build-macos:
+        type: boolean
+        default: true
+        description: "Build for macOS"
+      build-linux:
+        type: boolean
+        default: true
+        description: "Build for linux"
+      publish-r2r:
+        type: boolean
+        default: true
+        description: 'Compile Ready-to-Run?'
+      run-unit-tests:
+        type: boolean
+        description: "Run unit tests before build?"
+      version-override:
         type: string
+        description: 'Debugging: Version number override'
+  
 jobs:
   prebuild:
     uses: ./.github/workflows/prebuild.yml
     secrets: inherit
     with:
-      release-branch: ${{ inputs.release-branch }}
+      version-override: ${{ inputs.version-override }}
       validate-version-tag: true
       
   docker:
+    if: ${{ inputs.build-docker }}
     needs: [prebuild]
     uses: ./.github/workflows/docker.yml
     with:
-      version: ${{ needs.prerelease.outputs.version }}
-      ref: ${{ github.ref }}
+      version: ${{ needs.prebuild.outputs.build-version }}
       release: true
     secrets:
       docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -33,10 +56,13 @@ jobs:
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
-      ref: ${{ needs.prebuild.outputs.commit-sha }}
+      build-windows: ${{ inputs.build-windows }}
+      build-linux: ${{ inputs.build-linux }}
+      build-macos: ${{ inputs.build-macos }}
       libation-version: ${{ needs.prebuild.outputs.build-version }}
       dotnet-version: ${{ needs.prebuild.outputs.dotnet-version }}
-      publish-r2r: true
+      publish-r2r: ${{ inputs.publish-r2r }}
+      run-unit-tests: ${{ inputs.run-unit-tests }}
       release: true
  
   release:
@@ -63,7 +89,6 @@ jobs:
         with:
           name: Libation ${{ needs.prebuild.outputs.build-version }}
           tag_name: ${{ needs.prebuild.outputs.version-tag }}
-          target_commitish: ${{ needs.prebuild.outputs.commit-sha }}
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true

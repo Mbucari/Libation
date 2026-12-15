@@ -6,10 +6,6 @@ name: docker
 on:
   workflow_call:
     inputs:
-      ref:
-        type: string
-        required: true
-        description: "Ref to build."
       version:
         type: string
         description: "Version number"
@@ -32,7 +28,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ github.ref }}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4

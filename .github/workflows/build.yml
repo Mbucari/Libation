@@ -1,14 +1,11 @@
 # build.yml
 # Reusable workflow that builds Libation for all platforms.
 ---
-name: build
+name: Build Master
 
 on:
   workflow_call:
     inputs:
-      ref:
-        type: string
-        description: "Ref to build."
       libation-version:
         type: string
         description: "Libation version number"
@@ -29,12 +26,24 @@ on:
       retention-days:
         type: number
         description: "Number of days the artifacts are to be retained."
+      build-linux:
+        type: boolean
+        default: true
+        description: "Whether to build for linux"
+      build-macos:
+        type: boolean
+        default: true
+        description: "Whether to build for macOS"
+      build-windows:
+        type: boolean
+        default: true
+        description: "Whether to build for Windows"
 
 jobs:
   windows:
+    if: ${{ inputs.build-windows }}
     uses: ./.github/workflows/build-windows.yml
     with:
-      ref: ${{ inputs.ref }}
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
       run-unit-tests: ${{ inputs.run-unit-tests }}
@@ -43,12 +52,12 @@ jobs:
       retention-days: ${{ inputs.retention-days }}
       
   macOS:
+    if: ${{ inputs.build-macos }}
     strategy:
       matrix:
         architecture: [x64, arm64]
     uses: ./.github/workflows/build-mac.yml
     with:
-      ref: ${{ inputs.ref }}
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
       run-unit-tests: ${{ inputs.run-unit-tests }}
@@ -59,13 +68,13 @@ jobs:
     secrets: inherit
 
   linux:
+    if: ${{ inputs.build-linux }}
     strategy:
       matrix:
         OS: [Redhat, Debian]
         architecture: [x64, arm64]
     uses: ./.github/workflows/build-linux.yml
     with:
-      ref: ${{ inputs.ref }}
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
       run-unit-tests: ${{ inputs.run-unit-tests }}
