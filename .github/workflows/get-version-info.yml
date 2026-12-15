@@ -8,18 +8,18 @@ on:
     inputs:
       validate-version-tag:
         type: boolean
-        description: 'Check if a version number tag already exist'
+        description: 'Fail if version tag already exist'
       version-override:
         type: string
-        description: 'Version number to use in build and release tag'
+        description: 'Version number to use in release tag'
   workflow_call:
     inputs:
       validate-version-tag:
         type: boolean
-        description: 'Check if a version number tag already exist'
+        description: 'Fail if version tag already exist'
       version-override:
         type: string
-        description: 'Version number to use in build and release tag'
+        description: 'Version number to use in release tag'
     outputs:
       dotnet-version:
         description: "The version of .NET required to build"
@@ -78,19 +78,27 @@ jobs:
           echo "| Dotnet Version | $dotnet_version |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
-      - name: Validate version tag
-        id: validate_version
-        if: ${{ inputs.validate-version-tag || inputs.version-override != '' }}
+      - name: Find tag from version number
+        id: find_tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           version_tag="v${{ steps.get_version.outputs.build-version }}"
           echo "version-tag=${version_tag}" >> "${GITHUB_OUTPUT}"
+          PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ github.ref }}/${{ env.VERSION_PROPERTY_FILE }}"
+          TAG_URL=https://github.com/${{ github.repository }}/releases/tag/$version_tag
+          
           if (gh api repos/${{ github.repository }}/git/ref/tags/$version_tag --silent); then
-            PROPS_URL="https://github.com/${{ github.repository }}/blob/${{ github.ref }}/${{ env.VERSION_PROPERTY_FILE }}"
-            echo ":x: The $version_tag release tag [already exists](https://github.com/${{ github.repository }}/releases/tag/$version_tag). " \
-                 "Try editing the \`<Version>\` number in [${{ env.VERSION_PROPERTY_FILE }}]($PROPS_URL)." >> $GITHUB_STEP_SUMMARY
-            exit 1
+            echo ":bangbang: The $version_tag tag [already exists]($TAG_URL)." >> $GITHUB_STEP_SUMMARY
+            if [ "${{ inputs.validate-version-tag }}" = "true" ]; then
+              if [ "${{ inputs.version-override }}" = "" ]; then
+                message="Try editing the \`<Version>\` number in [${{ env.VERSION_PROPERTY_FILE }}]($PROPS_URL)."
+              else
+                message="Provide a different version number."
+              fi
+              echo ":x: Validation Fail: $message" >> $GITHUB_STEP_SUMMARY
+              exit 1
+            fi
           else
-            echo ":white_check_mark: Building ${{ github.repository }} release with tag \`$version_tag\`" >> $GITHUB_STEP_SUMMARY
+            echo ":white_check_mark: The \`$version_tag\` tag is available on ${{ github.repository }}" >> $GITHUB_STEP_SUMMARY
           fi
