@@ -44,7 +44,7 @@ jobs:
     with:
       version-override: ${{ inputs.version-override }}
       #validate only if building at least one platform, otherwise release won't run, no tag will be created, and so duplicate tags don't matter
-      validate-version-tag: ${{ inputs.build-windows != '' || inputs.build-macos != '' || inputs.build-linux != '' }}
+      validate-version-tag: ${{ inputs.build-windows || inputs.build-macos || inputs.build-linux }}
 
   docker:
     if: ${{ inputs.build-docker }}
@@ -74,6 +74,8 @@ jobs:
   release:
     needs: [prebuild, build]
     runs-on: ubuntu-slim
+    permissions:
+      contents: write
     steps:
       - name: Download Chardonnay, Linux, and Mac artifacts
         uses: actions/download-artifact@v8
@@ -98,6 +100,6 @@ jobs:
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true
-          prerelease: false
+          prerelease: ${{ contains(needs.prebuild.outputs.build-version, '-') }}
           files: |
             artifacts/*
