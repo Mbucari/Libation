@@ -74,6 +74,8 @@ jobs:
   release:
     needs: [prebuild, build]
     runs-on: ubuntu-slim
+    permissions:
+      contents: write
     steps:
       - name: Download Chardonnay, Linux, and Mac artifacts
         uses: actions/download-artifact@v8
