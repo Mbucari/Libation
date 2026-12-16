@@ -44,7 +44,7 @@ jobs:
     with:
       version-override: ${{ inputs.version-override }}
       #validate only if building at least one platform, otherwise release won't run, no tag will be created, and so duplicate tags don't matter
-      validate-version-tag: ${{ inputs.build-windows != '' || inputs.build-macos != '' || inputs.build-linux != '' }}
+      validate-version-tag: ${{ inputs.build-windows || inputs.build-macos || inputs.build-linux }}
 
   docker:
     if: ${{ inputs.build-docker }}
