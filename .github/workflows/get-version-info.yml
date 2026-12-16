@@ -40,7 +40,7 @@ jobs:
     outputs:
       dotnet-version: ${{ steps.get_version.outputs.dotnet-version }}
       build-version: ${{ steps.get_version.outputs.build-version }}
-      version-tag: ${{ steps.validate_version.outputs.version-tag }}
+      version-tag: ${{ steps.find_tag.outputs.version-tag }}
     steps:
     
       - name: Checkout
