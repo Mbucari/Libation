@@ -98,6 +98,6 @@ jobs:
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true
-          prerelease: false
+          prerelease: ${{ contains(needs.prebuild.outputs.build-version, '-') }}
           files: |
             artifacts/*
