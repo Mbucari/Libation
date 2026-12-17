@@ -89,6 +89,25 @@ public class Account : IUpdatable, ILogMasked
 	}
 
 	/// <summary>
+	/// The Amazon customer ID (<c>CustomerInfo.UserId</c>, e.g. <c>amzn1.account.…</c>) from the last
+	/// successful sign-in for this account. Preserved across <see cref="Identity.Invalidate"/> so re-login
+	/// can detect if the user accidentally signed into a different Amazon account.
+	/// </summary>
+	[JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+	public string? LastAmazonAccountId
+	{
+		get => field;
+		set
+		{
+			var v = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+			if (v == field)
+				return;
+			field = v;
+			update();
+		}
+	}
+
+	/// <summary>
 	/// True when this account must obtain a new device registration and token set before next use
 	/// (e.g. after switching to Widevine or encountering CustomerThrottled on an obsolete device).
 	/// </summary>

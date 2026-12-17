@@ -78,11 +78,13 @@ BxlXqPnQ4mG66oqSFQgDEmFdMhRb2of6xL1gYYL62C80G2T7QtmPfSab
 
 			Assert.IsFalse(account.RequiresReRegistration);
 			Assert.IsNotNull(account.IdentityTokens?.AdpToken);
+			Assert.AreEqual("amzn", account.LastAmazonAccountId);
 
 			using var verifyPersister = new AccountsSettingsPersister(file);
 			var persisted = verifyPersister.AccountsSettings.GetAccount(account.AccountId, "us")!;
 			Assert.IsFalse(persisted.RequiresReRegistration);
 			Assert.IsNotNull(persisted.IdentityTokens?.AdpToken);
+			Assert.AreEqual("amzn", persisted.LastAmazonAccountId);
 		}
 		finally
 		{
@@ -91,7 +93,72 @@ BxlXqPnQ4mG66oqSFQgDEmFdMhRb2of6xL1gYYL62C80G2T7QtmPfSab
 		}
 	}
 
-	private static Identity MakeIdentity(string adp)
+	[TestMethod]
+	public void SyncAccountFromDiskAfterLogin_rejects_mismatched_amazon_account_and_invalidates_tokens()
+	{
+		var file = Path.Combine(Path.GetTempPath(), $"libation_mismatch_test_{Guid.NewGuid():N}.json");
+		try
+		{
+			var seed = new AccountsSettings();
+			seed.Add(new Account("primary@x.com")
+			{
+				IdentityTokens = MakeIdentity(OldAdp, "amzn1.account.PRIMARY"),
+				LastAmazonAccountId = "amzn1.account.PRIMARY",
+				RequiresReRegistration = true
+			});
+			seed.Add(new Account("secondary@x.com")
+			{
+				AccountName = "Secondary",
+				IdentityTokens = MakeIdentity(OldAdp, "amzn1.account.SECONDARY"),
+				LastAmazonAccountId = "amzn1.account.SECONDARY",
+				RequiresReRegistration = true
+			});
+			using (new AccountsSettingsPersister(seed, file)) { }
+
+			using var callerPersister = new AccountsSettingsPersister(file);
+			var account = callerPersister.AccountsSettings.GetAccount("primary@x.com", "us")!;
+
+			account.IdentityTokens?.Invalidate();
+			using (var p = new AccountsSettingsPersister(file))
+				p.AccountsSettings.GetAccount(account.AccountId, "us")?.IdentityTokens?.Invalidate();
+
+			// Simulate browser signing into secondary's Amazon account while renewing primary.
+			_ = new IdentityPersister(MakeIdentity(NewAdp, "amzn1.account.SECONDARY"), file, account.GetIdentityTokensJsonPath());
+
+			AmazonAccountMismatchException? thrown = null;
+			try
+			{
+				ApiExtended.SyncAccountFromDiskAfterLogin(account, file, expectedAmazonAccountId: "amzn1.account.PRIMARY");
+				Assert.Fail("Expected AmazonAccountMismatchException");
+			}
+			catch (AmazonAccountMismatchException ex)
+			{
+				thrown = ex;
+			}
+
+			Assert.AreEqual("primary@x.com", thrown.AccountId);
+			Assert.AreEqual("amzn1.account.PRIMARY", thrown.ExpectedAmazonAccountId);
+			Assert.AreEqual("amzn1.account.SECONDARY", thrown.ActualAmazonAccountId);
+			Assert.AreEqual("secondary@x.com", thrown.MatchedOtherAccountId);
+			Assert.AreEqual("Secondary", thrown.MatchedOtherAccountName);
+			Assert.IsTrue(account.RequiresReRegistration);
+			Assert.AreEqual("amzn1.account.PRIMARY", account.LastAmazonAccountId);
+			Assert.IsNull(account.IdentityTokens?.AdpToken);
+
+			using var verifyPersister = new AccountsSettingsPersister(file);
+			var persisted = verifyPersister.AccountsSettings.GetAccount("primary@x.com", "us")!;
+			Assert.IsTrue(persisted.RequiresReRegistration);
+			Assert.AreEqual("amzn1.account.PRIMARY", persisted.LastAmazonAccountId);
+			Assert.IsNull(persisted.IdentityTokens?.AdpToken);
+		}
+		finally
+		{
+			if (File.Exists(file))
+				File.Delete(file);
+		}
+	}
+
+	private static Identity MakeIdentity(string adp, string amazonAccountId = "amzn")
 	{
 		var id = new Identity(Localization.Get("us"));
 		id.Update(
@@ -102,7 +169,7 @@ BxlXqPnQ4mG66oqSFQgDEmFdMhRb2of6xL1gYYL62C80G2T7QtmPfSab
 			new List<KeyValuePair<string, SecretString>> { new("session-id", new SecretString("c")) },
 			deviceSerialNumber: "0123456789abcdef0123",
 			deviceType: AudibleApi.Resources.DeviceType,
-			amazonAccountId: "amzn",
+			amazonAccountId: amazonAccountId,
 			deviceName: "dev",
 			storeAuthenticationCookie: new SecretString("s"));
 		return id;

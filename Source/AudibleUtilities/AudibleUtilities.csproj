@@ -3,6 +3,7 @@
 	<ItemGroup>
 		<InternalsVisibleTo Include="AudibleUtilities.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
 		<InternalsVisibleTo Include="FileLiberator.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
+		<InternalsVisibleTo Include="LibationCli" Key="$(LibationOrgStrongNamePublicKey)"/>
 	</ItemGroup>
 
 	<ItemGroup>

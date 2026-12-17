@@ -61,6 +61,7 @@ public class ApiExtended
 		ArgumentValidator.EnsureNotNull(account, nameof(account));
 		ArgumentValidator.EnsureNotNull(account.AccountId, nameof(account.AccountId));
 		var locale = ArgumentValidator.EnsureNotNull(account.Locale, nameof(account.Locale));
+		var expectedAmazonAccountId = account.LastAmazonAccountId ?? account.IdentityTokens?.AmazonAccountId;
 
 		try
 		{
@@ -78,6 +79,7 @@ public class ApiExtended
 					AudibleApiStorage.AccountsSettingsFile,
 					account.GetIdentityTokensJsonPath(),
 					storeLocale);
+			recordLastAmazonAccountIdIfMissing(account);
 			return new ApiExtended(api, account);
 		}
 		catch (Exception ex)
@@ -131,6 +133,9 @@ public class ApiExtended
 						// triggers an attached caller AccountsSettingsPersister to flush its in-memory copy.
 						if (reloaded.IdentityTokens is not null)
 							account.IdentityTokens = reloaded.IdentityTokens;
+						expectedAmazonAccountId ??= reloaded.LastAmazonAccountId ?? reloaded.IdentityTokens?.AmazonAccountId;
+						if (reloaded.LastAmazonAccountId is not null)
+							account.LastAmazonAccountId = reloaded.LastAmazonAccountId;
 						account.RequiresReRegistration = reloaded.RequiresReRegistration;
 					}
 
@@ -144,6 +149,7 @@ public class ApiExtended
 								AudibleApiStorage.AccountsSettingsFile,
 								account.GetIdentityTokensJsonPath(),
 								storeLocale);
+							recordLastAmazonAccountIdIfMissing(account);
 							return new ApiExtended(cachedApi, account);
 						}
 						catch (Exception retryEx)
@@ -181,7 +187,7 @@ public class ApiExtended
 					forceLogin: forceLogin,
 					requiredAuthMethods: AccountCredentialStatus.RequiredAuthenticationMethods);
 
-				SyncAccountFromDiskAfterLogin(account);
+				SyncAccountFromDiskAfterLogin(account, expectedAmazonAccountId: expectedAmazonAccountId);
 
 				if (forceLogin)
 					OnAccountReRegistered(account);
@@ -204,12 +210,30 @@ public class ApiExtended
 		}
 	}
 
+	private static void recordLastAmazonAccountIdIfMissing(Account account)
+	{
+		if (account.LastAmazonAccountId is not null || account.IdentityTokens?.AmazonAccountId is not { } amazonId)
+			return;
+
+		account.LastAmazonAccountId = amazonId;
+		if (!File.Exists(AudibleApiStorage.AccountsSettingsFile))
+			return;
+
+		using var persister = AudibleApiStorage.GetAccountsSettingsPersister();
+		var matching = persister.AccountsSettings.GetAccount(account.AccountId, account.Locale?.Name);
+		if (matching is not null && matching.LastAmazonAccountId is null)
+			matching.LastAmazonAccountId = amazonId;
+	}
+
 	/// <summary>
 	/// Reloads newly persisted tokens onto the in-memory <paramref name="account"/> before clearing
 	/// <see cref="Account.RequiresReRegistration"/>, so an open caller persister cannot flush stale
 	/// invalidated tokens back over the new ones on disk.
+	/// When <paramref name="expectedAmazonAccountId"/> (or <see cref="Account.LastAmazonAccountId"/>) is known
+	/// and differs from the newly signed-in <c>AmazonAccountId</c>, invalidates the mismatched tokens and
+	/// throws <see cref="AmazonAccountMismatchException"/>.
 	/// </summary>
-	internal static void SyncAccountFromDiskAfterLogin(Account account, string? accountsSettingsFile = null)
+	internal static void SyncAccountFromDiskAfterLogin(Account account, string? accountsSettingsFile = null, string? expectedAmazonAccountId = null)
 	{
 		using (var persister = accountsSettingsFile is null
 			? AudibleApiStorage.GetAccountsSettingsPersister()
@@ -218,8 +242,33 @@ public class ApiExtended
 			var matching = persister.AccountsSettings.GetAccount(account.AccountId, account.Locale?.Name);
 			if (matching is not null)
 			{
+				var actualAmazonAccountId = matching.IdentityTokens?.AmazonAccountId;
+				expectedAmazonAccountId ??= matching.LastAmazonAccountId;
+				if (!string.IsNullOrWhiteSpace(expectedAmazonAccountId)
+					&& !string.IsNullOrWhiteSpace(actualAmazonAccountId)
+					&& !string.Equals(expectedAmazonAccountId, actualAmazonAccountId, StringComparison.OrdinalIgnoreCase))
+				{
+					// Do not leave the mismatched token active on this account.
+					matching.IdentityTokens?.Invalidate();
+					matching.RequiresReRegistration = true;
+					account.IdentityTokens?.Invalidate();
+					account.RequiresReRegistration = true;
+
+					var matchedOtherAccount = persister.AccountsSettings.Accounts.FirstOrDefault(a =>
+						!ReferenceEquals(a, matching)
+						&& string.Equals(a.Locale?.Name, matching.Locale?.Name, StringComparison.OrdinalIgnoreCase)
+						&& string.Equals(a.LastAmazonAccountId ?? a.IdentityTokens?.AmazonAccountId, actualAmazonAccountId, StringComparison.OrdinalIgnoreCase));
+
+					throw new AmazonAccountMismatchException(matching, expectedAmazonAccountId, actualAmazonAccountId, matchedOtherAccount);
+				}
+
 				if (matching.IdentityTokens is not null)
 					account.IdentityTokens = matching.IdentityTokens;
+				if (!string.IsNullOrWhiteSpace(actualAmazonAccountId))
+				{
+					matching.LastAmazonAccountId = actualAmazonAccountId;
+					account.LastAmazonAccountId = actualAmazonAccountId;
+				}
 				matching.RequiresReRegistration = false;
 			}
 		}
