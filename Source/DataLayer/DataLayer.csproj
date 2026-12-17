@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="DtoImporterService" Key="$(LibationOrgStrongNamePublicKey)" />
+    <InternalsVisibleTo Include="ApplicationServices.Tests" Key="$(LibationOrgStrongNamePublicKey)" />
   </ItemGroup>
 
   <ItemGroup>
