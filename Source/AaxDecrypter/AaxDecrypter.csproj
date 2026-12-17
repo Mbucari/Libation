@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
-	  <PackageReference Include="AAXClean.Codecs" Version="3.3.0" />
+	  <PackageReference Include="AAXClean.Codecs" Version="3.3.1" />
 	</ItemGroup>
 
 	<ItemGroup>
