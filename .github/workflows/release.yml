@@ -97,6 +97,7 @@ jobs:
         with:
           name: Libation ${{ needs.prebuild.outputs.build-version }}
           tag_name: ${{ needs.prebuild.outputs.version-tag }}
+          target_commitish: ${{ github.sha }}
           body: "<Put a body here>"
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: true
