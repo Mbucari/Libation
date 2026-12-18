@@ -343,7 +343,9 @@ public static class LibraryCommands
 
 				tasks.AddRange(accountTasks);
 			}
-			catch (Exception ex) when (!allowInteractiveLogin && AuthenticationExceptionHelper.IsAuthenticationFailure(ex))
+			// continueOnAuthFailure with interactive login is the CLI's --interactive-login: an account whose
+			// sign-in was skipped at the prompt is still summarized as needing sign-in.
+			catch (Exception ex) when ((!allowInteractiveLogin || continueOnAuthFailure) && AuthenticationExceptionHelper.IsAuthenticationFailure(ex))
 			{
 				if (!continueOnAuthFailure)
 					throw;

@@ -32,10 +32,10 @@ public class ScanOptions : OptionsBase
 			: $"Scanning Audible library: {_accounts.Length} accounts. This may take a few minutes per account.";
 		Console.WriteLine(intro);
 
-		// CLI/Docker cannot interactive-login; scan healthy accounts and summarize any needing sign-in.
+		// Without --interactive-login (or without a terminal), scan healthy accounts and summarize any needing sign-in.
 		var result = await LibraryCommands.ImportAccountWithSummaryAsync(
 			_accounts,
-			allowInteractiveLogin: false);
+			allowInteractiveLogin: InteractiveLoginEnabled);
 
 		Console.WriteLine("Scan complete.");
 		Console.WriteLine($"Total processed: {result.TotalCount}");

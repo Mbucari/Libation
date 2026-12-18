@@ -123,6 +123,17 @@ libationcli login-external --account you@example.com --locale us --device-regist
 
 Use `libationcli login-external --help` for the exact options on your build.
 
+### Sign in when prompted (`--interactive-login`)
+
+By default, a command that reaches an account needing sign-in skips that account, carries on with the others, and tells you which `login-external` command to run. When you are at a terminal, add `--interactive-login` to sign in on the spot instead: the CLI prints the same sign-in URL as `login-external`, waits for you to paste the final URL, and then continues the command.
+
+```console
+libationcli scan --interactive-login
+docker exec -it libation libationcli liberate --interactive-login
+```
+
+Press Enter without pasting to skip that account; it is then reported like any other account that needs sign-in. The flag only takes effect when stdin and stdout are both a terminal. In cron jobs, scripts, or `docker exec` without `-it`, it prints a notice and the command keeps the default skip-and-report behavior, so an unattended run never waits for input.
+
 ## List configured accounts (`list-accounts`)
 
 Prints each row from `AccountsSettings.json`: Audible login id, optional nickname, marketplace (`us`, `uk`, …), whether **Scan library** is enabled for that account, and whether stored identity tokens are currently **valid** (the same check `login-external` uses before starting a browser flow). Use this on headless setups to see which accounts still need `login-external` or `import-account`.

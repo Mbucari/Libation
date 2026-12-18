@@ -21,6 +21,12 @@ public abstract class OptionsBase
 	[Option('o', "override", HelpText = "Configuration setting override [SettingName]=\"Setting_Value\"")]
 	public IEnumerable<OptionOverride>? SettingOverrides { get; set; }
 
+	[Option(longName: CliInteractiveLogin.OptionName, HelpText = "If an account needs Audible sign-in, prompt for it here (open a URL, paste the result) instead of skipping it. Needs an interactive terminal; ignored otherwise.")]
+	public bool InteractiveLogin { get; set; }
+
+	/// <summary>True when <see cref="InteractiveLogin"/> was requested and a terminal is available to answer it.</summary>
+	protected bool InteractiveLoginEnabled { get; private set; }
+
 	public async Task Run()
 	{
 		if (LibationFiles?.Exists is true)
@@ -50,6 +56,8 @@ public abstract class OptionsBase
 
 		if (SettingOverrides is not null)
 			ProcessSettingsOverrides();
+
+		InteractiveLoginEnabled = CliInteractiveLogin.TryEnable(InteractiveLogin, CliInteractiveLogin.CanPromptInteractively, Console.Error);
 
 		try
 		{

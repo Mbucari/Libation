@@ -254,31 +254,10 @@ internal class LoginExternalOptions : OptionsBase
 		public string GetResponseUrl(string loginUrl, CookieCollection signInCookies)
 		{
 			if (!string.IsNullOrEmpty(_presetResponseUrl))
-				return ValidateResponseUrl(_presetResponseUrl);
+				return CliInteractiveLogin.ValidateResponseUrl(_presetResponseUrl);
 
-			Console.WriteLine();
-			Console.WriteLine("Open this URL in your web browser and sign in:");
-			Console.WriteLine(loginUrl);
-			Console.WriteLine();
-			Console.WriteLine(
-				"After you finish signing in, copy the full URL from your browser's address bar and paste it below.");
-			Console.WriteLine("(It is normal if the page says it does not exist.)");
-			Console.WriteLine();
-			Console.Write("Paste URL: ");
-
-			var line = Console.ReadLine()?.Trim();
-			if (string.IsNullOrEmpty(line))
-				throw new OperationCanceledException("No response URL was entered.");
-
-			return ValidateResponseUrl(line);
-		}
-
-		private static string ValidateResponseUrl(string url)
-		{
-			if (!Uri.TryCreate(url, UriKind.Absolute, out _))
-				throw new ArgumentException("The response URL must be a valid absolute URL.");
-
-			return url;
+			return CliInteractiveLogin.PromptForResponseUrl(loginUrl, Console.In, Console.Out)
+				?? throw new OperationCanceledException("No response URL was entered.");
 		}
 	}
 }
