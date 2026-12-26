@@ -210,6 +210,7 @@ public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDown
 	/// book marked downloaded whose files are not on this machine. Falling back to the folder template rather
 	/// than to the Books directory itself keeps those PDFs with their book instead of loose in the library
 	/// root, where they also risk colliding with each other.
+	/// </para>
 	/// <para>
 	/// <see cref="Path.GetDirectoryName(string)"/> returns an empty string, not null, when the audio path has
 	/// no directory. A filename-only cache entry would otherwise skip the folder-template fallback and leave
