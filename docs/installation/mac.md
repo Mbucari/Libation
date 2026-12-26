@@ -2,7 +2,7 @@
 
 This walkthrough should get you up and running with Libation on your Mac.
 
-> [!WARNING] Supports macOS 13 (Ventura) and above
+> [!WARNING] **Libation 14.6+ requires macOS 14 (Sonoma) and above** (due to .NET 11). On macOS 12 (Monterey) or macOS 13 (Ventura), stay on **Libation 14.3.x** (note: if the 14.3.x desktop GUI crashes on macOS 12, see Issue #2345 — `LibationCli` from 14.3.x or the 14.2.5 GUI remain available).
 
 ### Install Libation
 
