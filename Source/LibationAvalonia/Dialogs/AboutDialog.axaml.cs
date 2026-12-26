@@ -31,6 +31,7 @@ public partial class AboutDialog : DialogWindow
 		upgrader.DownloadCompleted += async (_, _) => await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() => mainWindow?.ViewModel?.DownloadProgress = null);
 
 		_viewModel.CanCheckForUpgrade = false;
+		_viewModel.PreReleaseHint = "";
 		NuGetVersion? latestVersion = null;
 		var result = await upgrader.CheckForUpgradeAsync(OnUpgradeAvailable, _viewModel.IncludePreRelease);
 
@@ -42,6 +43,9 @@ public partial class AboutDialog : DialogWindow
 			VersionCheckOutcome.UpdateAvailable when result.UpgradeProperties is { } p => $"Version {p.LatestRelease:3} is available",
 			_ => "Check for Upgrade"
 		};
+		_viewModel.PreReleaseHint = result.Outcome == VersionCheckOutcome.UpToDate && result.LatestPreReleaseVersion is { } preRelease
+			? $"A newer pre-release (v{preRelease}) is available. Check \"Include pre-releases\" and check again to see it."
+			: "";
 
 		async Task OnUpgradeAvailable(UpgradeEventArgs e)
 		{
@@ -75,6 +79,7 @@ public class AboutVM : ViewModelBase
 	public bool CanCheckForUpgrade { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = true;
 	public bool IncludePreRelease { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = false;
 	public string UpgradeButtonText { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = "Check for Upgrade";
+	public string PreReleaseHint { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = "";
 
 	public IEnumerable<LibationContributor> PrimaryContributors => LibationContributor.PrimaryContributors;
 	public IEnumerable<LibationContributor> AdditionalContributors => LibationContributor.AdditionalContributors;

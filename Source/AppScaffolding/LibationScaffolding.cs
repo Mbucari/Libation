@@ -426,7 +426,7 @@ public static class LibationScaffolding
 			return new VersionCheckResult(VersionCheckOutcome.UnableToDetermine);
 
 		if (releaseResult.ReleaseVersion <= BuildVersion)
-			return new VersionCheckResult(VersionCheckOutcome.UpToDate);
+			return new VersionCheckResult(VersionCheckOutcome.UpToDate, LatestPreReleaseVersion: releaseResult.NewerPreReleaseVersion);
 
 		if (releaseResult.Release is null || (releaseResult.Asset is null && !releaseResult.OfferReleasePage))
 			return new VersionCheckResult(VersionCheckOutcome.UnableToDetermine);
@@ -444,6 +444,54 @@ public static class LibationScaffolding
 		return new VersionCheckResult(VersionCheckOutcome.UpdateAvailable, upgradeProperties);
 	}
 
+	/// <summary>
+	/// Selects the highest eligible upgrade candidate from <paramref name="candidates"/>.
+	/// Stable releases are always eligible. Pre-releases are eligible when
+	/// <paramref name="includePreRelease"/> is true, or when <paramref name="currentVersion"/> is
+	/// itself a pre-release with the same Major.Minor.Patch version.
+	/// </summary>
+	public static ReleaseSelectionResult SelectLatestRelease(
+		IReadOnlyList<ReleaseCandidate> candidates,
+		NuGetVersion currentVersion,
+		bool includePreRelease)
+	{
+		int? bestIndex = null;
+		NuGetVersion? bestVersion = null;
+		NuGetVersion? newerPreRelease = null;
+
+		for (int i = 0; i < candidates.Count; i++)
+		{
+			var candidate = candidates[i];
+			if (candidate.IsDraft || candidate.IsPrerelease != candidate.Version.IsPrerelease)
+				continue;
+
+			if (candidate.Version <= currentVersion)
+				continue;
+
+			var isSamePreReleaseLine = currentVersion.IsPrerelease
+				&& candidate.Version.Major == currentVersion.Major
+				&& candidate.Version.Minor == currentVersion.Minor
+				&& candidate.Version.Patch == currentVersion.Patch;
+
+			var isEligible = !candidate.IsPrerelease || includePreRelease || isSamePreReleaseLine;
+
+			if (isEligible)
+			{
+				if (bestVersion is null || candidate.Version > bestVersion)
+				{
+					bestVersion = candidate.Version;
+					bestIndex = i;
+				}
+			}
+			else if (candidate.IsPrerelease && (newerPreRelease is null || candidate.Version > newerPreRelease))
+			{
+				newerPreRelease = candidate.Version;
+			}
+		}
+
+		return new ReleaseSelectionResult(bestIndex, bestIndex is null ? newerPreRelease : null);
+	}
+
 	private record GitHubReleaseResult
 	{
 		public NuGetVersion ReleaseVersion { get; }
@@ -451,13 +499,20 @@ public static class LibationScaffolding
 		public Octokit.ReleaseAsset? Asset { get; }
 		/// <summary>Flatpak has no release package to match: offer the GitHub release page instead.</summary>
 		public bool OfferReleasePage { get; }
+		public NuGetVersion? NewerPreReleaseVersion { get; }
 		public bool IsPrerelease => Release?.Prerelease ?? false;
-		public GitHubReleaseResult(NuGetVersion releaseVersion, Octokit.Release? latest = null, Octokit.ReleaseAsset? asset = null, bool offerReleasePage = false)
+		public GitHubReleaseResult(
+			NuGetVersion releaseVersion,
+			Octokit.Release? latest = null,
+			Octokit.ReleaseAsset? asset = null,
+			bool offerReleasePage = false,
+			NuGetVersion? newerPreReleaseVersion = null)
 		{
 			ReleaseVersion = releaseVersion;
 			Release = latest;
 			Asset = asset;
 			OfferReleasePage = offerReleasePage;
+			NewerPreReleaseVersion = newerPreReleaseVersion;
 		}
 
 		public UpgradeProperties ToUpgradeProperties()
@@ -511,39 +566,43 @@ public static class LibationScaffolding
 
 		var gitHubClient = new Octokit.GitHubClient(new Octokit.ProductHeaderValue(repoName));
 
-		Octokit.Release? latestRelease;
-		if (includePreRelease)
+		var options = new Octokit.ApiOptions
 		{
-			var options = new Octokit.ApiOptions
+			PageCount = 1,
+			PageSize = 30,
+			StartPage = 1,
+		};
+		var releases = await gitHubClient.Repository.Release.GetAll(ownerAccount, repoName, options);
+
+		var candidates = new List<ReleaseCandidate>(releases.Count);
+		var validReleases = new List<Octokit.Release>(releases.Count);
+		foreach (var release in releases)
+		{
+			var versionString = release.TagName.TrimStart('v');
+			if (!NuGetVersion.TryParse(versionString, out var parsedVersion))
 			{
-				PageCount = 1,
-				PageSize = 1,
-				StartPage = 1,
-			};
-			var releases = await gitHubClient.Repository.Release.GetAll(ownerAccount, repoName, options);
-			latestRelease = releases[0];
-		}
-		else
-		{
-			//https://docs.github.com/en/rest/releases/releases?apiVersion=2022-11-28#get-the-latest-release
-			latestRelease = await gitHubClient.Repository.Release.GetLatest(ownerAccount, repoName);
+				Serilog.Log.Logger.Warning("Release tag is not a valid version: {TagName}", release.TagName);
+				continue;
+			}
+			if (release.Prerelease != parsedVersion.IsPrerelease)
+			{
+				Serilog.Log.Logger.Warning("Release tag indicates pre-release mismatch: {TagName}", release.TagName);
+				continue;
+			}
+
+			candidates.Add(new ReleaseCandidate(parsedVersion, release.Prerelease, release.Draft));
+			validReleases.Add(release);
 		}
 
-		//Ensure that latest release is greater than the current version
-		var latestVersionString = latestRelease.TagName.TrimStart('v');
-		if (!NuGetVersion.TryParse(latestVersionString, out var releaseVersion))
-		{
-			Serilog.Log.Logger.Warning("Latest release tag is not a valid version: {TagName}", latestRelease.TagName);
+		if (candidates.Count == 0 || BuildVersion is null)
 			return null;
-		}
-		if (latestRelease.Prerelease != releaseVersion.IsPrerelease)
-		{
-			Serilog.Log.Logger.Warning("Latest release tag indicates pre-release mismatch: {TagName}", latestRelease.TagName);
-			return null;
-		}
 
-		if (releaseVersion <= BuildVersion)
-			return new GitHubReleaseResult(releaseVersion);
+		var selection = SelectLatestRelease(candidates, BuildVersion, includePreRelease);
+		if (selection.SelectedIndex is not { } selectedIndex)
+			return new GitHubReleaseResult(BuildVersion, newerPreReleaseVersion: selection.NewerPreReleaseVersion);
+
+		var latestRelease = validReleases[selectedIndex];
+		var releaseVersion = candidates[selectedIndex].Version;
 
 		if (Configuration.IsRunningUnderFlatpak)
 		{
