@@ -1,3 +1,5 @@
+using ApplicationServices;
+using AudibleApi.Common;
 using DataLayer;
 using LibationFileManager;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -166,5 +168,95 @@ public class DownloadPdfPathTests
 		libraryBook.Book.SetSupplementDownloadUrl("https://example.com/supplement.zip");
 
 		Assert.AreEqual(".zip", Path.GetExtension(GetPath(libraryBook)));
+	}
+
+	/// <summary>
+	/// Issue #2266: a filename-only audio cache hit made <see cref="Path.GetDirectoryName(string)"/> return
+	/// "", and <c>??</c> kept that empty directory instead of falling back to the book's folder.
+	/// </summary>
+	[TestMethod]
+	public void A_filename_only_audio_cache_entry_falls_back_to_the_books_destination_directory()
+	{
+		var libraryBook = BookWithPdf("Filename Only Cache");
+		var relativeAudio = CacheFilenameOnlyAudio(libraryBook);
+
+		try
+		{
+			Assert.AreEqual(relativeAudio, (string?)AudibleFileStorage.Audio.GetPath(libraryBook.Book.AudibleProductId));
+			Assert.IsTrue(string.IsNullOrEmpty(Path.GetDirectoryName(relativeAudio)));
+
+			var expected = AudibleFileStorage.Audio.GetDestinationDirectory(libraryBook, Configuration.Instance);
+			Assert.AreEqual(Normalize(expected), Normalize(Path.GetDirectoryName(GetPath(libraryBook))));
+		}
+		finally
+		{
+			TryDelete(relativeAudio);
+		}
+	}
+
+	[TestMethod]
+	public void A_null_audio_path_still_falls_back_to_the_books_destination_directory()
+	{
+		var libraryBook = BookWithPdf("Null Audio Path");
+
+		Assert.IsNull(AudibleFileStorage.Audio.GetPath(libraryBook.Book.AudibleProductId));
+
+		var expected = AudibleFileStorage.Audio.GetDestinationDirectory(libraryBook, Configuration.Instance);
+		Assert.AreEqual(Normalize(expected), Normalize(Path.GetDirectoryName(GetPath(libraryBook))));
+	}
+
+	[TestMethod]
+	public async Task ProcessAsync_with_a_filename_only_audio_cache_entry_does_not_fail_with_an_empty_path()
+	{
+		var libraryBook = BookWithPdf("Process Filename Only Cache");
+		using (var context = DbContexts.GetContext())
+		{
+			context.LibraryBooks.Add(libraryBook);
+			context.SaveChanges();
+		}
+
+		var relativeAudio = CacheFilenameOnlyAudio(libraryBook);
+		try
+		{
+			var step = DownloadPdf.Create(Configuration.Instance);
+			step.LicenseInfo = DownloadOptions.LicenseInfo.Create(new ContentLicense
+			{
+				Asin = libraryBook.Book.AudibleProductId,
+				StatusCode = "Granted",
+				PdfUrl = "https://example.invalid/supplement.pdf"
+			});
+
+			var status = await step.ProcessAsync(libraryBook);
+			var errors = string.Join(" | ", status.Errors);
+
+			Assert.IsFalse(
+				errors.Contains("Parameter 'path'", StringComparison.Ordinal),
+				$"PDF download failed with an empty path: {errors}");
+			Assert.IsTrue(Path.IsPathRooted(GetPath(libraryBook)), "the PDF path was still a bare file name");
+		}
+		finally
+		{
+			TryDelete(relativeAudio);
+		}
+	}
+
+	private static string CacheFilenameOnlyAudio(LibraryBook libraryBook)
+	{
+		var relativeAudio = $"cached [{libraryBook.Book.AudibleProductId}].m4b";
+		File.WriteAllText(relativeAudio, "audio");
+		FilePathCache.Insert(libraryBook.Book.AudibleProductId, relativeAudio);
+		return relativeAudio;
+	}
+
+	private static void TryDelete(string path)
+	{
+		try
+		{
+			if (File.Exists(path))
+				File.Delete(path);
+		}
+		catch (IOException)
+		{
+		}
 	}
 }

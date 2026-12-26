@@ -174,7 +174,9 @@ public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDown
 	/// <summary>The directory this run had to create, or null when it was already there.</summary>
 	private static string? createDirectoryFor(string filePath)
 	{
-		if (Path.GetDirectoryName(filePath) is not string directory || Directory.Exists(directory))
+		if (Path.GetDirectoryName(filePath) is not string directory
+			|| string.IsNullOrWhiteSpace(directory)
+			|| Directory.Exists(directory))
 			return null;
 
 		Directory.CreateDirectory(directory);
@@ -209,14 +211,23 @@ public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDown
 	/// than to the Books directory itself keeps those PDFs with their book instead of loose in the library
 	/// root, where they also risk colliding with each other.
 	/// </para>
+	/// <para>
+	/// <see cref="Path.GetDirectoryName(string)"/> returns an empty string, not null, when the audio path has
+	/// no directory. A filename-only cache entry would otherwise skip the folder-template fallback and leave
+	/// the PDF as a bare file name, which then fails in <see cref="createDirectoryFor"/> with
+	/// <c>The value cannot be an empty string. (Parameter 'path')</c>. Treat a missing, blank, or unrooted
+	/// directory as unknown and use the same folder the audiobook download would.
+	/// </para>
 	/// </summary>
 	internal string GetProposedDownloadFilePath(LibraryBook libraryBook)
 	{
 		var extension = Path.GetExtension(getdownloadUrl(libraryBook)) ?? ".pdf";
 
+		var audioDirectory = Path.GetDirectoryName(AudibleFileStorage.Audio.GetPath(libraryBook.Book.AudibleProductId));
 		var destinationDir
-			= Path.GetDirectoryName(AudibleFileStorage.Audio.GetPath(libraryBook.Book.AudibleProductId))
-			?? AudibleFileStorage.Audio.GetDestinationDirectory(libraryBook, Configuration);
+			= string.IsNullOrWhiteSpace(audioDirectory) || !Path.IsPathRooted(audioDirectory)
+			? AudibleFileStorage.Audio.GetDestinationDirectory(libraryBook, Configuration)
+			: audioDirectory;
 
 		return AudibleFileStorage.Audio.GetCustomDirFilename(libraryBook, destinationDir, extension, returnFirstExisting: Configuration.OverwriteExisting);
 	}
