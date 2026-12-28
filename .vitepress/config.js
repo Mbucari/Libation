@@ -147,6 +147,13 @@ export default defineConfig({
           { text: "Linux Setup (Nix)", link: "/docs/development/nix-linux-setup" },
         ],
       },
+      {
+        text: "Releases",
+        collapsed: false,
+        items: [
+          { text: "14.6.0", link: "/docs/release-notes/14.6.0" },
+        ],
+      },
     ],
 
     outline: {
