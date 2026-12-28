@@ -47,6 +47,10 @@ Join the community and contribute to Libation:
 - **[Website & Docs](/docs/development/website)** - Help improve this documentation
 - **[Linux Setup (Nix)](/docs/development/nix-linux-setup)** - Nix-based setup for Linux users
 
+## Releases
+
+- **[Libation 14.6.0](/docs/release-notes/14.6.0)** - Full release notes for 14.6.0
+
 ## Support & Community
 
 - **[Issues & Requests](https://github.com/rmcrackan/Libation/issues)** - Report bugs or request features
