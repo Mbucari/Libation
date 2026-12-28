@@ -83,6 +83,16 @@ public partial class AboutDialog : Form
 			_ => "Check for Upgrade"
 		};
 
+		if (result.Outcome == AppScaffolding.VersionCheckOutcome.UpToDate && result.LatestPreReleaseVersion is { } preRelease)
+		{
+			MessageBox.Show(
+				this,
+				$"Libation is up to date.\n\nA newer pre-release (v{preRelease}) is available. Check \"Include pre-releases\" and check again to see it.",
+				"Pre-release Available",
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Information);
+		}
+
 		Task OnUpgradeAvailable(UpgradeEventArgs e)
 		{
 			var notificationResult = new UpgradeNotificationDialog(e.UpgradeProperties, e.CapUpgrade, e.UpgradeUnavailableSummary).ShowDialog(this);
