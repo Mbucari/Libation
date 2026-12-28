@@ -62,11 +62,19 @@ public partial class Mkb79Auth : IIdentityMaintainer
 		private set => _storeAuthenticationCookie = JObject.Parse(JsonConvert.SerializeObject(new Dictionary<string, string>() { { "cookie", value ?? "" } }, Converter.Settings));
 	}
 
+	/// <summary>
+	/// UTC. A value without a <see cref="DateTime.Kind"/> is read as UTC too: an empty or invalidated token expires at
+	/// <see cref="DateTime.MinValue"/>, which is out of range when read as local time in a timezone ahead of UTC.
+	/// </summary>
 	[JsonIgnore]
 	public DateTime AccessTokenExpires
 	{
-		get => DateTimeOffset.FromUnixTimeMilliseconds((long)(_expires * 1000)).DateTime;
-		private set => _expires = new DateTimeOffset(value).ToUnixTimeMilliseconds() / 1000d;
+		get => DateTimeOffset.FromUnixTimeMilliseconds((long)(_expires * 1000)).UtcDateTime;
+		private set
+		{
+			var utc = value.Kind is DateTimeKind.Local ? value.ToUniversalTime() : DateTime.SpecifyKind(value, DateTimeKind.Utc);
+			_expires = new DateTimeOffset(utc).ToUnixTimeMilliseconds() / 1000d;
+		}
 	}
 
 	[JsonIgnore] public ISystemDateTime SystemDateTime { get; } = new SystemDateTime();

@@ -68,6 +68,20 @@ public class Mkb79AuthExportTests
 		auth.ToJson().Should().Be(Serialize.ToJson(auth));
 	}
 
+	/// <summary>Fails only where local time isn't UTC, so CI alone won't catch a regression. Run it with TZ=Asia/Tokyo.</summary>
+	[TestMethod]
+	[DataRow(DateTimeKind.Utc)]
+	[DataRow(DateTimeKind.Unspecified)]
+	public void export_keeps_the_access_token_expiry(DateTimeKind kind)
+	{
+		var identity = new Identity(Localization.Get("us"));
+		identity.Update(new AccessToken("Atna|x", new DateTime(2200, 1, 1, 12, 0, 0, kind)));
+
+		var auth = Mkb79Auth.FromAccount(new Account("user@example.com") { IdentityTokens = identity });
+
+		auth.AccessTokenExpires.Should().Be(new DateTime(2200, 1, 1, 12, 0, 0, DateTimeKind.Utc));
+	}
+
 	/// <summary>
 	/// The file carries one marketplace because that is all the format has room for: one locale_code beside one
 	/// device registration. Exporting an account that reads several must still name the one it is registered
