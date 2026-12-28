@@ -99,6 +99,33 @@ jobs:
           pattern: "Libation-Classic.*"
           merge-multiple: true
 
+      - name: Generate SHA-256 checksums
+        working-directory: artifacts
+        run: |
+          find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -printf '%f\0' \
+            | LC_ALL=C sort -z \
+            | xargs -0 -r sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Sign SHA-256 checksums
+        working-directory: artifacts
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+          RELEASE_SIGNING_KEY_PASSPHRASE: ${{ secrets.RELEASE_SIGNING_KEY_PASSPHRASE }}
+        run: |
+          if [ -z "$RELEASE_SIGNING_KEY" ]; then
+            echo "::notice::RELEASE_SIGNING_KEY is not configured; skipping manifest signing."
+            exit 0
+          fi
+          if ! command -v gpg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq gnupg
+          fi
+          printf '%s\n' "$RELEASE_SIGNING_KEY" | gpg --batch --import
+          printf '%s' "$RELEASE_SIGNING_KEY_PASSPHRASE" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --armor --detach-sign SHA256SUMS.txt
+
       - name: Release
         id: release
         uses: softprops/action-gh-release@v3.1.0

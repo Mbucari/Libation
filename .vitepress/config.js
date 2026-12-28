@@ -80,6 +80,10 @@ export default defineConfig({
           { text: "Linux", link: "/docs/installation/linux" },
           { text: "Mac", link: "/docs/installation/mac" },
           { text: "Docker", link: "/docs/installation/docker" },
+          {
+            text: "Verifying Downloads",
+            link: "/docs/installation/verify-downloads",
+          },
         ],
       },
       {
