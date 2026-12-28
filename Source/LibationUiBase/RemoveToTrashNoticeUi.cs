@@ -1,5 +1,5 @@
-using Dinah.Core;
 using LibationFileManager;
+using LibationUiBase.Resources;
 using System;
 using System.Threading.Tasks;
 
@@ -12,8 +12,8 @@ namespace LibationUiBase;
 /// </summary>
 public static class RemoveToTrashNoticeUi
 {
-	public const string DialogTitle = "Moved to Trash Bin";
-	public const string ShowEveryTimeText = "Show this notice every time";
+	public static string DialogTitle => Strings.RemoveToTrashNoticeUi_DialogTitle;
+	public static string ShowEveryTimeText => Strings.RemoveToTrashNoticeUi_ShowEveryTime;
 
 	public static bool ShouldShow(int removedCount, bool showNoticeSetting)
 		=> removedCount > 0 && showNoticeSetting;
@@ -22,16 +22,7 @@ public static class RemoveToTrashNoticeUi
 	{
 		ArgumentOutOfRangeException.ThrowIfLessThan(removedCount, 1);
 
-		string bookBooks = "book".PluralizeWithCount(removedCount);
-		string itThey = removedCount == 1 ? "It was" : "They were";
-		string them = removedCount == 1 ? "it" : "them";
-		string books = removedCount == 1 ? "book" : "books";
-
-		return $"""
-			Removed {bookBooks} from your library.
-
-			{itThey} moved to the Trash Bin, not permanently deleted. Your audio files were not touched. To get {them} back, open Settings > Trash Bin, tick the {books}, and click Restore.
-			""";
+		return string.Format(removedCount == 1 ? Strings.RemoveToTrashNoticeUi_RemovedOneBook : Strings.RemoveToTrashNoticeUi_RemovedBooks, removedCount);
 	}
 
 	/// <summary>

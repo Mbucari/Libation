@@ -15,6 +15,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using LibationUiBase.Resources;
 
 namespace LibationAvalonia.Dialogs;
 
@@ -41,7 +42,7 @@ public partial class BookRecordsDialog : DialogWindow
 	public BookRecordsDialog(LibraryBook libraryBook) : this()
 	{
 		this.libraryBook = libraryBook;
-		Title = $"{libraryBook.Book.TitleWithSubtitle} - Clips and Bookmarks";
+		Title = string.Format(Strings.BookRecordsDialog_ClipsAndBookmarks, libraryBook.Book.TitleWithSubtitle);
 
 		Loaded += BookRecordsDialog_Loaded;
 	}
@@ -118,7 +119,7 @@ public partial class BookRecordsDialog : DialogWindow
 		finally { await setControlEnabled(sender, true); }
 
 		if (!success)
-			await MessageBox.Show(this, $"Libation was unable to delete the {records.Count} selected records", "Deletion Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			await MessageBox.Show(this, string.Format(Strings.BookRecordsDialog_LibationWasUnableToDeleteThe, records.Count), Strings.BookRecordsDialog_DeletionFailed, MessageBoxButtons.OK, MessageBoxIcon.Error);
 	}
 
 	public async void ReloadAll_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -135,7 +136,7 @@ public partial class BookRecordsDialog : DialogWindow
 		catch (Exception ex)
 		{
 			Serilog.Log.Error(ex, ex.Message);
-			await MessageBox.Show(this, $"Libation was unable to reload records", "Reload Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			await MessageBox.Show(this, Strings.BookRecordsDialog_LibationWasUnableToReloadRecords, Strings.BookRecordsDialog_ReloadFailed, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally { await setControlEnabled(sender, true); }
 	}
@@ -153,22 +154,22 @@ public partial class BookRecordsDialog : DialogWindow
 			var defaultDirectory = await Task.Run(() => BookRecordsExportDefaults.GetDefaultDirectory(libraryBook, config));
 			var startLocation = defaultDirectory is null ? null : await StorageProvider.TryGetFolderFromPathAsync(defaultDirectory);
 
-			var xlsxFileType = new FilePickerFileType("Excel Workbook (*.xlsx)")
+			var xlsxFileType = new FilePickerFileType(Strings.BookRecordsDialog_ExcelWorkbookXlsx)
 			{
 				Patterns = new[] { "*.xlsx" },
 				AppleUniformTypeIdentifiers = new[] { "org.openxmlformats.spreadsheetml.sheet" }
 			};
-			var csvFileType = new FilePickerFileType("CSV files (*.csv)")
+			var csvFileType = new FilePickerFileType(Strings.BookRecordsDialog_CSVFilesCsv)
 			{
 				Patterns = new[] { "*.csv" },
 				AppleUniformTypeIdentifiers = new[] { "public.comma-separated-values-text" }
 			};
-			var jsonFileType = new FilePickerFileType("JSON files (*.json)")
+			var jsonFileType = new FilePickerFileType(Strings.BookRecordsDialog_JSONFilesJson)
 			{
 				Patterns = new[] { "*.json" },
 				AppleUniformTypeIdentifiers = new[] { "public.json" }
 			};
-			var allFilesFileType = new FilePickerFileType("All files (*.*)") { Patterns = new[] { "*.*" } };
+			var allFilesFileType = new FilePickerFileType(Strings.BookRecordsDialog_AllFiles) { Patterns = new[] { "*.*" } };
 
 			var defaultFileType = defaultFormat switch
 			{
@@ -182,7 +183,7 @@ public partial class BookRecordsDialog : DialogWindow
 			var saveFileDialog =
 			await Dispatcher.UIThread.InvokeAsync(() => new FilePickerSaveOptions
 			{
-				Title = "Where to export book records",
+				Title = Strings.BookRecordsDialog_WhereToExportBookRecords,
 				SuggestedFileName = suggestedFileName,
 				SuggestedStartLocation = startLocation,
 				DefaultExtension = BookRecordsExportDefaults.GetExtension(defaultFormat),
@@ -201,7 +202,7 @@ public partial class BookRecordsDialog : DialogWindow
 
 			// The dialog did not ask about this name.
 			if (selectedFile != selectedPath && System.IO.File.Exists(selectedFile)
-				&& await MessageBox.Show(this, $"This file already exists. Replace it?\r\n{selectedFile}", "Replace file", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+				&& await MessageBox.Show(this, string.Format(Strings.BookRecordsDialog_ThisFileAlreadyExistsReplaceIt, selectedFile), Strings.BookRecordsDialog_ReplaceFile, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
 				return;
 
 			switch (format)
@@ -220,7 +221,7 @@ public partial class BookRecordsDialog : DialogWindow
 		}
 		catch (Exception ex)
 		{
-			await MessageBox.ShowAdminAlert(this, "Error attempting to export your library.", "Error exporting", ex);
+			await MessageBox.ShowAdminAlert(this, Strings.BookRecordsDialog_ErrorAttemptingToExportYourLibrary, Strings.BookRecordsDialog_ErrorExporting, ex);
 		}
 	}
 

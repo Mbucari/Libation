@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:res="using:LibationUiBase.Resources"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="220"
         MinWidth="420" MaxWidth="560"
@@ -17,11 +18,13 @@
 		<TextBlock Grid.Row="0" Grid.Column="1" Name="messageTextBlock" Margin="5,0,0,0" MinWidth="300"
 			TextWrapping="Wrap" HorizontalAlignment="Stretch" VerticalAlignment="Top"
 			FontSize="12"/>
-		<CheckBox Grid.Row="1" Grid.Column="1" Name="showEveryTimeCheckBox" Margin="5,12,0,0"/>
+		<CheckBox Grid.Row="1" Grid.Column="1" Name="showEveryTimeCheckBox" Margin="5,12,0,0">
+			<TextBlock Name="showEveryTimeTextBlock" TextWrapping="Wrap"/>
+		</CheckBox>
 		<DockPanel Height="45" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,12,0,0" Background="{DynamicResource SystemChromeMediumLowColor}">
 			<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5" DockPanel.Dock="Bottom">
 				<Button MinWidth="75" MinHeight="28" Name="okButton" Click="OkButton_Click" Margin="5">
-					<TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="OK"/>
+					<TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{x:Static res:Strings.RemoveToTrashDialog_OK}"/>
 				</Button>
 			</StackPanel>
 		</DockPanel>

@@ -2,6 +2,7 @@ using DataLayer;
 using FileLiberator;
 using FileManager;
 using LibationFileManager;
+using LibationUiBase.Resources;
 
 namespace LibationUiBase;
 
@@ -43,7 +44,7 @@ public static class BookRecordsExportDefaults
 	/// Characters a file name can't have, like the colon before a subtitle on Windows, are replaced as in the book's files.
 	/// </summary>
 	public static string GetSuggestedFileName(LibraryBook libraryBook, Configuration.ClipBookmarkFormat format, Configuration config)
-		=> $"{config.ReplacementCharacters.ReplaceFilenameChars(libraryBook.Book.TitleWithSubtitle)} - Records.{GetExtension(format)}";
+		=> string.Format(Strings.BookRecordsDialog_Records, config.ReplacementCharacters.ReplaceFilenameChars(libraryBook.Book.TitleWithSubtitle)) + $".{GetExtension(format)}";
 
 	/// <summary>
 	/// The file to write and its format, for save dialogs that don't change the extension when another format is picked.

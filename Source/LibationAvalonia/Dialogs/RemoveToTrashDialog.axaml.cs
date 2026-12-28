@@ -21,7 +21,7 @@ public partial class RemoveToTrashDialog : DialogWindow
 	{
 		Title = title;
 		messageTextBlock.Text = message;
-		showEveryTimeCheckBox.Content = checkboxText;
+		showEveryTimeTextBlock.Text = checkboxText;
 		showEveryTimeCheckBox.IsChecked = initialChecked;
 	}
 

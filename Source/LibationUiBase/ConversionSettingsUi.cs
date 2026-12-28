@@ -1,5 +1,6 @@
 using LibationFileManager;
 using LibationUiBase.Forms;
+using LibationUiBase.Resources;
 using System;
 using System.IO;
 using System.Text;
@@ -12,54 +13,43 @@ namespace LibationUiBase;
 /// </summary>
 public static class ConversionSettingsUi
 {
-	public const string SectionLabel = "File conversion settings";
+	public static string SectionLabel => Strings.ConversionSettingsUi_SectionLabel;
 
-	public const string SectionDescription
-		= "Share naming templates, replacement characters, audio quality and fix-up options as a JSON file. "
-		+ "Paths, accounts, tokens, Audiobookshelf credentials and window layout are never included. "
-		+ "Export uses saved settings, so save this dialog before exporting.";
+	public static string SectionDescription => Strings.ConversionSettingsUi_SectionDescription;
 
-	public const string ExportButtonText = "Export conversion settings...";
-	public const string ImportButtonText = "Import conversion settings...";
+	public static string ExportButtonText => Strings.ConversionSettingsUi_ExportButtonText;
+	public static string ImportButtonText => Strings.ConversionSettingsUi_ImportButtonText;
 
-	public const string ExportButtonToolTip
-		= "Save this settings dialog first, then save the file conversion settings to a JSON file that can be imported by another Libation user or computer.";
+	public static string ExportButtonToolTip => Strings.ConversionSettingsUi_ExportButtonToolTip;
 
-	public const string ImportButtonToolTip
-		= "Load file conversion settings from a JSON file exported by another Libation user or computer. Save this settings dialog first so unsaved changes are not overwritten.";
+	public static string ImportButtonToolTip => Strings.ConversionSettingsUi_ImportButtonToolTip;
 
-	public const string ExportCaption = "Export conversion settings";
-	public const string ExportSucceededCaption = "Conversion settings exported";
-	public const string ExportFailedCaption = "Export failed";
+	public static string ExportCaption => Strings.ConversionSettingsUi_ExportCaption;
+	public static string ExportSucceededCaption => Strings.ConversionSettingsUi_ExportSucceededCaption;
+	public static string ExportFailedCaption => Strings.ConversionSettingsUi_ExportFailedCaption;
 
-	public const string ImportCaption = "Import conversion settings";
-	public const string ImportSucceededCaption = "Conversion settings imported";
-	public const string ImportFailedCaption = "Import failed";
+	public static string ImportCaption => Strings.ConversionSettingsUi_ImportCaption;
+	public static string ImportSucceededCaption => Strings.ConversionSettingsUi_ImportSucceededCaption;
+	public static string ImportFailedCaption => Strings.ConversionSettingsUi_ImportFailedCaption;
 
-	public const string ImportConfirmBody
-		= "Import conversion settings from this file?\r\n\r\n"
-		+ "This updates your naming templates, replacement characters, audio quality and fix-up options. "
-		+ "Settings not in the file and all other settings are left unchanged.";
+	public static string ImportConfirmBody => Strings.ConversionSettingsUi_ImportConfirmBody;
 
 	public static string ExportSucceededMessage(string filePath)
-		=> $"Wrote conversion settings to:\r\n{filePath}\r\n\r\n"
-		+ "Share this file with your group, or import it on another computer.";
+		=> string.Format(Strings.ConversionSettingsUi_ExportSucceeded, filePath);
 
 	public static string ImportSucceededMessage(string filePath, ConversionSettingsImportResult result)
 	{
-		var message = new StringBuilder()
-			.Append($"Imported conversion settings from:\r\n{filePath}\r\n\r\n")
-			.Append("The imported settings are already saved and apply to the next book you liberate.");
+		var message = new StringBuilder(string.Format(Strings.ConversionSettingsUi_ImportSucceeded, filePath));
 
 		if (result.Notes.Count > 0)
 		{
-			message.Append("\r\n\r\nNotes:");
+			message.Append("\r\n\r\n").Append(Strings.ConversionSettingsUi_Notes);
 			foreach (var note in result.Notes)
 				message.Append("\r\n- ").Append(note);
 		}
 		if (result.Warnings.Count > 0)
 		{
-			message.Append("\r\n\r\nWarnings:");
+			message.Append("\r\n\r\n").Append(Strings.ConversionSettingsUi_Warnings);
 			foreach (var warning in result.Warnings)
 				message.Append("\r\n- ").Append(warning);
 		}
@@ -98,7 +88,7 @@ public static class ConversionSettingsUi
 			Serilog.Log.Logger.Warning(ex, "Conversion settings export failed");
 			await MessageBoxBase.Show(
 				owner,
-				$"Could not export conversion settings:\r\n{ex.Message}",
+				string.Format(Strings.ConversionSettingsUi_CouldNotExport, ex.Message),
 				ExportFailedCaption,
 				MessageBoxButtons.OK,
 				MessageBoxIcon.Error);
@@ -134,7 +124,7 @@ public static class ConversionSettingsUi
 			Serilog.Log.Logger.Warning(ex, "Conversion settings import rejected");
 			await MessageBoxBase.Show(
 				owner,
-				$"Could not import conversion settings. Nothing was changed.\r\n\r\n{ex.Message}",
+				string.Format(Strings.ConversionSettingsUi_CouldNotImport, ex.Message),
 				ImportFailedCaption,
 				MessageBoxButtons.OK,
 				MessageBoxIcon.Error);
@@ -145,7 +135,7 @@ public static class ConversionSettingsUi
 			Serilog.Log.Logger.Warning(ex, "Conversion settings import failed");
 			await MessageBoxBase.Show(
 				owner,
-				$"Could not read the conversion settings file. Nothing was changed.\r\n\r\n{ex.Message}",
+				string.Format(Strings.ConversionSettingsUi_CouldNotReadFile, ex.Message),
 				ImportFailedCaption,
 				MessageBoxButtons.OK,
 				MessageBoxIcon.Error);

@@ -9,6 +9,7 @@ using ReactiveUI;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using LibationUiBase.Resources;
 
 namespace LibationAvalonia.Dialogs;
 
@@ -38,13 +39,13 @@ public partial class AboutDialog : DialogWindow
 		_viewModel.CanCheckForUpgrade = true;
 		_viewModel.UpgradeButtonText = result.Outcome switch
 		{
-			VersionCheckOutcome.UpToDate => "Libation is up to date. Check Again.",
-			VersionCheckOutcome.UnableToDetermine => "Unable to check for updates. Try again later.",
-			VersionCheckOutcome.UpdateAvailable when result.UpgradeProperties is { } p => $"Version {p.LatestRelease:3} is available",
-			_ => "Check for Upgrade"
+			VersionCheckOutcome.UpToDate => Strings.AboutDialog_LibationIsUpToDateCheck,
+			VersionCheckOutcome.UnableToDetermine => Strings.AboutDialog_UnableToCheckForUpdatesTry,
+			VersionCheckOutcome.UpdateAvailable when result.UpgradeProperties is { } p => string.Format(Strings.AboutDialog_VersionIsAvailable, p.LatestRelease),
+			_ => Strings.AboutDialog_CheckForUpgrade
 		};
 		_viewModel.PreReleaseHint = result.Outcome == VersionCheckOutcome.UpToDate && result.LatestPreReleaseVersion is { } preRelease
-			? $"A newer pre-release (v{preRelease}) is available. Check \"Include pre-releases\" and check again to see it."
+			? string.Format(Strings.AboutDialog_NewerPreReleaseAvailable, preRelease, Strings.AboutDialog_IncludePreReleases)
 			: "";
 
 		async Task OnUpgradeAvailable(UpgradeEventArgs e)
@@ -78,7 +79,7 @@ public class AboutVM : ViewModelBase
 	public string Version { get; }
 	public bool CanCheckForUpgrade { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = true;
 	public bool IncludePreRelease { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = false;
-	public string UpgradeButtonText { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = "Check for Upgrade";
+	public string UpgradeButtonText { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = Strings.AboutDialog_CheckForUpgrade;
 	public string PreReleaseHint { get => field; set => this.RaiseAndSetIfChanged(ref field, value); } = "";
 
 	public IEnumerable<LibationContributor> PrimaryContributors => LibationContributor.PrimaryContributors;
@@ -86,6 +87,6 @@ public class AboutVM : ViewModelBase
 
 	public AboutVM()
 	{
-		Version = $"Libation {AppScaffolding.LibationScaffolding.Variety} v{AppScaffolding.LibationScaffolding.BuildVersion}";
+		Version = string.Format(Strings.AboutDialog_LibationV, AppScaffolding.LibationScaffolding.Variety, AppScaffolding.LibationScaffolding.BuildVersion);
 	}
 }
