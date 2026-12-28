@@ -101,7 +101,7 @@ jobs:
 
       - name: Release
         id: release
-        uses: softprops/action-gh-release@v3.1.0
+        uses: softprops/action-gh-release@v3.1.1
         with:
           name: Libation ${{ needs.prebuild.outputs.build-version }}
           tag_name: ${{ needs.prebuild.outputs.version-tag }}
