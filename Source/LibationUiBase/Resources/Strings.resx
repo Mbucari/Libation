@@ -40,6 +40,10 @@
     <value>Libation {0} v{1}</value>
     <comment>{0} = AppScaffolding.LibationScaffolding.Variety, {1} = AppScaffolding.LibationScaffolding.BuildVersion</comment>
   </data>
+  <data name="AboutDialog_NewerPreReleaseAvailable" xml:space="preserve">
+    <value>A newer pre-release (v{0}) is available. Check "{1}" and check again to see it.</value>
+    <comment>{0} = pre-release version number, {1} = AboutDialog_IncludePreReleases</comment>
+  </data>
   <data name="AboutDialog_UnableToCheckForUpdatesTry" xml:space="preserve">
     <value>Unable to check for updates. Try again later.</value>
   </data>

@@ -12,8 +12,17 @@ public enum VersionCheckOutcome
 	UnableToDetermine,
 }
 
-/// <summary>Result of checking for a new version. Use <see cref="Outcome"/> to show the right message; <see cref="UpgradeProperties"/> is set only when <see cref="Outcome"/> is <see cref="VersionCheckOutcome.UpdateAvailable"/>.</summary>
-public record VersionCheckResult(VersionCheckOutcome Outcome, UpgradeProperties? UpgradeProperties = null);
+/// <summary>Result of checking for a new version. Use <see cref="Outcome"/> to show the right message; <see cref="UpgradeProperties"/> is set only when <see cref="Outcome"/> is <see cref="VersionCheckOutcome.UpdateAvailable"/>. <see cref="LatestPreReleaseVersion"/> is set when <see cref="Outcome"/> is <see cref="VersionCheckOutcome.UpToDate"/> and a newer pre-release exists outside the current check scope.</summary>
+public record VersionCheckResult(
+	VersionCheckOutcome Outcome,
+	UpgradeProperties? UpgradeProperties = null,
+	NuGetVersion? LatestPreReleaseVersion = null);
+
+/// <summary>Minimal metadata for selecting the best upgrade candidate from GitHub releases.</summary>
+public readonly record struct ReleaseCandidate(NuGetVersion Version, bool IsPrerelease, bool IsDraft = false);
+
+/// <summary>Result of selecting the best upgrade candidate from a list of releases.</summary>
+public readonly record struct ReleaseSelectionResult(int? SelectedIndex, NuGetVersion? NewerPreReleaseVersion = null);
 
 public partial record UpgradeProperties
 {

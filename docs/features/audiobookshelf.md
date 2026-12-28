@@ -48,6 +48,35 @@ Create an API token in Audiobookshelf under your user account settings (see Audi
 - **401 / 403** - API token is missing, incorrect, or expired. Create a new token in Audiobookshelf and paste it again.
 - **Timeout / could not reach server** - Confirm Audiobookshelf is running, the host and port are correct, and (if Libation runs on another machine) that the server is reachable on the network. `localhost` only works when Audiobookshelf is on the same computer as Libation.
 
+## Folder and file names for Audiobookshelf
+
+Libation writes title, author, series, and other metadata into the audio files' tags, which Audiobookshelf reads after upload. Folder names are mostly for browsing, but Audiobookshelf also reads an ASIN from `[ASIN]` at the end of a book folder name (see [Duplicate handling](#duplicate-handling)). If you want an author/series layout, you can use these templates in **Settings** -> **Download/Decrypt**:
+
+**Folder template**
+
+```text
+<first author>/<if series-><first series>/<-if series><has series#-><series#>. <-has><pub date[yyyy]> - <audible title><has audible subtitle-> - <audible subtitle><-has> {<narrator>} [<id>]
+```
+
+**File template**
+
+```text
+<title>
+```
+
+For example, a series book may be saved as:
+
+```text
+Author Name/Series Name/1. 2020 - Book Title - Book Subtitle {Narrator Name} [B00EXAMPLE]
+```
+
+- The optional series folder and series number come from `<if series->` and `<has series#->`, so stand-alone books and books without a series number still get clean folder names.
+- `<pub date[yyyy]>` prints only the four-digit publication year.
+- `{<narrator>}` and `[<id>]` follow the common Audiobookshelf naming convention. Keep `<id>` somewhere in your template: Libation uses the ASIN to recognise its own files, and Audiobookshelf can use `[ASIN]` to match a book.
+- Long author or narrator names can make Windows paths too long. If that happens, shorten or drop optional parts - for example, replace `{<narrator>}` with `{<first narrator>}` or remove it.
+
+These templates are only an example; Audiobookshelf works with any layout because the metadata is embedded in the files. For all available tags and formatters, see [Naming Templates](naming-templates.md).
+
 ## How it works
 
 When auto-upload is enabled and configured:

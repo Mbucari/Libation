@@ -18,8 +18,8 @@ Libation is free and always will be. If you'd like to tip anyway: thank you. It 
 
 </div>
 
-::: info Skip purchase protection
-If PayPal or Venmo offers "purchase protection" / goods & services, please skip it. That option just gives part of your tip to them.
+::: info Choosing a payment type
+PayPal and Venmo may ask whether your payment is personal ("Friends & Family") or a purchase ("Goods & Services"). A tip is not a purchase, so choose Friends & Family when it is available: Goods & Services adds seller/buyer protection fees. Available options and fee amounts vary by country and payment method, so compare the choices shown before paying, and feel free to adjust the amount if you would like to cover any fees.
 :::
 
 - **[Amazon gift card](https://www.amazon.com/dp/B07PCMWTSG)** - send it to the email on my [GitHub profile](https://github.com/rmcrackan) (you must be logged in to GitHub to see it)
