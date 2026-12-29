@@ -12,8 +12,7 @@ namespace DownloadAttemptFailureStoreTests;
 
 /// <summary>
 /// Exercises the record of refused downloads against a real SQLite database in a temp directory, which also
-/// proves the new migration applies to a fresh database and that the store's queries work on the shipping
-/// provider.
+/// proves that the store's queries work on the shipping provider.
 /// </summary>
 [TestClass]
 [DoNotParallelize]
@@ -70,8 +69,6 @@ public class DownloadAttemptFailureStoreTests
 		deferred[0].Reason.Should().Be("Ownership: not owned");
 		Assert.AreEqual(failedAt.UtcTicks, deferred[0].LastFailedAt.UtcTicks);
 		Assert.AreEqual(failedAt.AddDays(1).UtcTicks, deferred[0].RetryAfter.UtcTicks);
-
-		File.Exists(Path.Combine(tempLibationFiles, "LibationContext.db")).Should().BeTrue();
 	}
 
 	[TestMethod]

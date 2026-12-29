@@ -66,6 +66,8 @@ public class DownloadHistoryStoreTests
 	[TestMethod]
 	public void Creates_the_database_file_and_applies_the_new_migration()
 	{
+		File.Delete(Path.Combine(tempLibationFiles, "LibationContext.db"));
+
 		DownloadHistoryStore.Record("ASIN1", isAudiblePlus: false, bytes: 1);
 
 		File.Exists(Path.Combine(tempLibationFiles, "LibationContext.db")).Should().BeTrue();
