@@ -24,6 +24,19 @@ export default defineConfig({
         ignored: ["**/Source/**", "**/.vs/**", "**/bin/**", "**/obj/**"],
       },
     },
+    plugins: [
+      {
+        name: 'serve-asc-as-text',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url?.endsWith('.asc')) {
+              res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+            }
+            next()
+          })
+        }
+      }
+    ]
   },
   title: "Libation",
   description:
