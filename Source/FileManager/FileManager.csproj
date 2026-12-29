@@ -9,4 +9,15 @@
     <InternalsVisibleTo Include="FileManager.Tests" Key="$(LibationOrgStrongNamePublicKey)"/>
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- User-facing text of the projects below LibationUiBase. Translations go next to it as CoreStrings.<culture>.resx. -->
+    <EmbeddedResource Update="Resources\CoreStrings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>FileManager.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>CoreStrings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)CoreStrings.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
 </Project>

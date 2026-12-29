@@ -114,9 +114,9 @@ public class ProcessBookViewModel : ReactiveObject
 
 	private void LogError(string? message, Exception? ex = null)
 	{
-		OnLogWritten(message ?? "Automated backup: error");
+		OnLogWritten(message ?? Strings.ProcessBookViewModel_LogAutomatedBackupError);
 		if (ex is not null)
-			OnLogWritten("ERROR: " + ex.Message);
+			OnLogWritten(string.Format(Strings.ProcessBookViewModel_LogError, ex.Message));
 	}
 	private void LogInfo(string text) => OnLogWritten(text);
 
@@ -218,7 +218,7 @@ public class ProcessBookViewModel : ReactiveObject
 			{
 				if (uploadIsOnlyStep && processable is UploadToAudiobookshelf)
 				{
-					LogError($"{procName}:  Validation failed");
+					LogError(string.Format(Strings.ProcessBookViewModel_LogValidationFailedNoBook, procName));
 					return ProcessBookResult.UploadFailed;
 				}
 				return ProcessBookResult.Success;
@@ -232,12 +232,12 @@ public class ProcessBookViewModel : ReactiveObject
 				result = UploadOnlyResult(processable);
 			else if (statusHandler.Errors.Contains("Cancelled"))
 			{
-				LogInfo($"{procName}:  Process was cancelled - {LibraryBook.Book}");
+				LogInfo(string.Format(Strings.ProcessBookViewModel_LogCancelled, procName, LibraryBook.Book));
 				result = ProcessBookResult.Cancelled;
 			}
 			else if (statusHandler.Errors.Contains("Validation failed"))
 			{
-				LogInfo($"{procName}:  Validation failed - {LibraryBook.Book}");
+				LogInfo(string.Format(Strings.ProcessBookViewModel_LogValidationFailed, procName, LibraryBook.Book));
 				result = ProcessBookResult.ValidationFail;
 			}
 			else
@@ -248,7 +248,7 @@ public class ProcessBookViewModel : ReactiveObject
 				// Prefer disk-full detection over generic retry; avoids treating truncated .aaxc as a normal failure.
 				if (statusHandler.Errors.Any(DiskSpaceHelper.ErrorMessageIndicatesDiskFull))
 				{
-					LogInfo($"{procName}:  Disk is full. Free space or change Books / In progress in Settings. - {LibraryBook.Book}");
+					LogInfo(string.Format(Strings.ProcessBookViewModel_LogDiskFull, procName, LibraryBook.Book));
 					result = ProcessBookResult.DiskFull;
 				}
 			}
@@ -278,7 +278,7 @@ public class ProcessBookViewModel : ReactiveObject
 					if (ThrottledDeviceRecovery.ShouldRecover(ldex, account, Configuration.Instance))
 					{
 						ThrottledDeviceRecovery.ApplyRecovery(persister.AccountsSettings, Configuration.Instance, account);
-						LogInfo($"{procName}:  Audible reports throttling on a legacy or non-Widevine registration. Libation updated settings to Android + Widevine and marked account '{LibraryBook.Account.ToMask()}' for re-registration. Sign in on next scan or liberate to complete setup. - {LibraryBook.Book}");
+						LogInfo(string.Format(Strings.ProcessBookViewModel_LogThrottledRecovered, procName, LibraryBook.Book, LibraryBook.Account.ToMask()));
 						result = ProcessBookResult.LicenseDeniedThrottledRecovered;
 						recovered = true;
 					}
@@ -286,23 +286,23 @@ public class ProcessBookViewModel : ReactiveObject
 
 				if (!recovered)
 				{
-					LogInfo($"{procName}:  Audible reports throttling. Try deregistering Libation devices and recreating the account first. Recovery steps: {AppScaffolding.LicenseRecoveryGuidance.DocumentationUrl}. If it persists, wait 24 to 48 hours, sometimes a few days. - {LibraryBook.Book}");
+					LogInfo(string.Format(Strings.ProcessBookViewModel_LogThrottled, procName, LibraryBook.Book, AppScaffolding.LicenseRecoveryGuidance.DocumentationUrl));
 					result = ProcessBookResult.LicenseDeniedThrottled;
 				}
 			}
 			else if (ldex.AYCL?.RejectionReason is null or RejectionReason.GenericError)
 			{
-				LogInfo($"{procName}:  Content license denied. A temporary interruption of service is possible. If Audible's app plays the title, try registration recovery: {AppScaffolding.LicenseRecoveryGuidance.DocumentationUrl}. Otherwise, waiting 24 to 48 hours, sometimes a few days, may help. - {LibraryBook.Book}");
+				LogInfo(string.Format(Strings.ProcessBookViewModel_LogPossibleOutage, procName, LibraryBook.Book, AppScaffolding.LicenseRecoveryGuidance.DocumentationUrl));
 				result = ProcessBookResult.LicenseDeniedPossibleOutage;
 			}
 			else if (LibraryBook.IsAudiblePlus)
 			{
-				LogInfo($"{procName}:  Content license denied for this Audible Plus catalog title. Check access in the Audible app. If it plays, try registration recovery: {AppScaffolding.LicenseRecoveryGuidance.DocumentationUrl}. Heavy Plus use can also require waiting 24 to 48 hours, sometimes a few days. - {LibraryBook.Book}");
+				LogInfo(string.Format(Strings.ProcessBookViewModel_LogPlusDenied, procName, LibraryBook.Book, AppScaffolding.LicenseRecoveryGuidance.DocumentationUrl));
 				result = ProcessBookResult.LicenseDenied;
 			}
 			else
 			{
-				LogInfo($"{procName}:  Content license denied. Check your Audible account to see if you have access to this title. - {LibraryBook.Book}");
+				LogInfo(string.Format(Strings.ProcessBookViewModel_LogLicenseDenied, procName, LibraryBook.Book));
 				result = ProcessBookResult.LicenseDenied;
 			}
 		}
@@ -310,7 +310,7 @@ public class ProcessBookViewModel : ReactiveObject
 		catch (Exception ex) when (DiskSpaceHelper.IsDiskFullException(ex))
 		{
 			Serilog.Log.Logger.Error(ex, "Disk full during {ProcName} for {{@Book}}", procName, LibraryBook.LogFriendly());
-			LogInfo($"{procName}:  Disk is full. Free space or change Books / In progress in Settings. - {LibraryBook.Book}");
+			LogInfo(string.Format(Strings.ProcessBookViewModel_LogDiskFull, procName, LibraryBook.Book));
 			result = ProcessBookResult.DiskFull;
 		}
 		catch (Exception ex)
@@ -524,7 +524,7 @@ public class ProcessBookViewModel : ReactiveObject
 		Status = ProcessBookStatus.Working;
 
 		if (sender is Processable processable)
-			LogInfo($"{Environment.NewLine}{processable.Name} Step, Begin: {libraryBook.Book}");
+			LogInfo(Environment.NewLine + string.Format(Strings.ProcessBookViewModel_LogStepBegin, processable.Name, libraryBook.Book));
 
 		Title = libraryBook.Book.TitleWithSubtitle;
 		Author = libraryBook.Book.AuthorNames;
@@ -537,7 +537,7 @@ public class ProcessBookViewModel : ReactiveObject
 	private void Processable_Completed(object? sender, LibraryBook libraryBook)
 	{
 		if (sender is Processable processable)
-			LogInfo($"{processable.Name} Step, Completed: {libraryBook.Book}");
+			LogInfo(string.Format(Strings.ProcessBookViewModel_LogStepCompleted, processable.Name, libraryBook.Book));
 	}
 
 	#endregion

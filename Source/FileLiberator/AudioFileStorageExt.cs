@@ -1,5 +1,6 @@
 ﻿using AaxDecrypter;
 using DataLayer;
+using FileManager.Resources;
 using LibationFileManager;
 using LibationFileManager.Templates;
 using System;
@@ -18,7 +19,7 @@ public static class AudioFileStorageExt
 	public static string GetDestinationDirectory(this AudioFileStorage _, LibraryBook libraryBook, Configuration? config = null)
 	{
 		if (AudibleFileStorage.BooksDirectory is not { } books)
-			throw new InvalidOperationException("Books directory is not set.");
+			throw new InvalidOperationException(CoreStrings.BooksDirectoryNotSet);
 
 		config ??= Configuration.Instance;
 		if (libraryBook.Book.IsEpisodeChild() && config.SavePodcastsToParentFolder)
@@ -44,7 +45,7 @@ public static class AudioFileStorageExt
 	/// </summary>
 	public static string GetBooksDirectoryFilename(this AudioFileStorage _, LibraryBook libraryBook, string extension, bool returnFirstExisting = false)
 		=> AudibleFileStorage.BooksDirectory is { } books ? Templates.File.GetFilename(libraryBook.ToDto(), books, extension, null, returnFirstExisting)
-		: throw new InvalidOperationException("Books directory is not set.");
+		: throw new InvalidOperationException(CoreStrings.BooksDirectoryNotSet);
 
 	/// <summary>
 	/// A file name from the file template, in a directory the caller has already chosen.

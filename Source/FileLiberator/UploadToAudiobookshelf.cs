@@ -1,6 +1,7 @@
 using ApplicationServices;
 using DataLayer;
 using Dinah.Core.ErrorHandling;
+using FileManager.Resources;
 using FileManager;
 using LibationFileManager;
 using System;
@@ -18,7 +19,7 @@ public class UploadToAudiobookshelf : Processable, IProcessable<UploadToAudioboo
 {
 	internal enum UploadFailureKind { Cancellation, Network, Other }
 
-	public override string Name => "Upload to Audiobookshelf";
+	public override string Name => CoreStrings.Step_UploadToAudiobookshelf;
 
 	public enum UploadOutcome { Uploaded, AlreadyExists, NoFilesFound, Failed, Cancelled }
 
@@ -111,15 +112,15 @@ public class UploadToAudiobookshelf : Processable, IProcessable<UploadToAudioboo
 		var errors = new List<string>();
 
 		if (!config.AudiobookshelfEnabled)
-			errors.Add("Audiobookshelf upload is turned off.");
+			errors.Add(CoreStrings.Upload_TurnedOff);
 		if (string.IsNullOrWhiteSpace(config.AudiobookshelfServerUrl))
-			errors.Add("Server URL is not set.");
+			errors.Add(CoreStrings.Upload_NoServerUrl);
 		if (string.IsNullOrWhiteSpace(config.AudiobookshelfApiToken))
-			errors.Add("API token is not set.");
+			errors.Add(CoreStrings.Upload_NoApiToken);
 		if (string.IsNullOrWhiteSpace(config.AudiobookshelfLibraryId))
-			errors.Add("No library is selected.");
+			errors.Add(CoreStrings.Upload_NoLibrary);
 		if (string.IsNullOrWhiteSpace(config.AudiobookshelfFolderId))
-			errors.Add("No folder is selected.");
+			errors.Add(CoreStrings.Upload_NoFolder);
 
 		return errors;
 	}
@@ -139,14 +140,14 @@ public class UploadToAudiobookshelf : Processable, IProcessable<UploadToAudioboo
 			var files = GetFilesToUpload(libraryBook);
 			if (files.Count == 0)
 			{
-				const string message = "No audio files found on disk to upload";
+				var message = CoreStrings.Upload_NoAudioFiles;
 				OnStatusUpdate(message);
 				Serilog.Log.Logger.Warning("No audio files found on disk to upload for {Book}", libraryBook.LogFriendly());
 				OnOutcomeDetermined(UploadOutcome.NoFilesFound, message);
 				return new StatusHandler();
 			}
 
-			OnStatusUpdate($"Uploading {files.Count} file(s) to Audiobookshelf...");
+			OnStatusUpdate(string.Format(files.Count == 1 ? CoreStrings.Upload_UploadingOneFile : CoreStrings.Upload_UploadingFiles, files.Count));
 
 			var title = libraryBook.Book.TitleWithSubtitle;
 			var author = libraryBook.Book.AuthorNames;
@@ -180,14 +181,14 @@ public class UploadToAudiobookshelf : Processable, IProcessable<UploadToAudioboo
 			if (result == AudiobookshelfApiService.UploadResult.Success)
 			{
 				OnStreamingTimeRemaining(TimeSpan.Zero);
-				const string message = "Upload to Audiobookshelf completed successfully";
+				var message = CoreStrings.Upload_Completed;
 				OnStatusUpdate(message);
 				OnOutcomeDetermined(UploadOutcome.Uploaded, message);
 				return new StatusHandler();
 			}
 			else if (result == AudiobookshelfApiService.UploadResult.AlreadyExists)
 			{
-				const string message = "Book already exists on Audiobookshelf; skipping upload";
+				var message = CoreStrings.Upload_AlreadyExists;
 				OnStatusUpdate(message);
 				Serilog.Log.Logger.Information("Book already exists on Audiobookshelf, skipping upload: {Book}", libraryBook.LogFriendly());
 				OnOutcomeDetermined(UploadOutcome.AlreadyExists, message);
@@ -195,17 +196,16 @@ public class UploadToAudiobookshelf : Processable, IProcessable<UploadToAudioboo
 			}
 			else
 			{
-				const string message = "Upload to Audiobookshelf failed; book remains liberated on disk";
-				OnStatusUpdate(message);
+				OnStatusUpdate(CoreStrings.Upload_Failed);
 				Serilog.Log.Logger.Error("Audiobookshelf upload failed for {Book}, but continuing as soft-failure", libraryBook.LogFriendly());
 				// Soft-fail: log the error but do not mark the book as failed
-				OnOutcomeDetermined(UploadOutcome.Failed, message + ". See log for details.");
+				OnOutcomeDetermined(UploadOutcome.Failed, CoreStrings.Upload_FailedSeeLog);
 				return new StatusHandler();
 			}
 		}
 		catch (Exception) when (cancellationToken.IsCancellationRequested)
 		{
-			const string message = "Upload to Audiobookshelf cancelled";
+			var message = CoreStrings.Upload_Cancelled;
 			OnStatusUpdate(message);
 			Serilog.Log.Logger.Information("Upload to Audiobookshelf cancelled for {Book}", libraryBook.LogFriendly());
 			OnOutcomeDetermined(UploadOutcome.Cancelled, message);
@@ -255,16 +255,15 @@ public class UploadToAudiobookshelf : Processable, IProcessable<UploadToAudioboo
 
 	internal static string FormatUploadFailure(Exception ex)
 	{
-		var kind = ClassifyUploadFailure(ex);
-		var category = kind switch
+		var format = ClassifyUploadFailure(ex) switch
 		{
-			UploadFailureKind.Cancellation => "cancelled or timed out",
-			UploadFailureKind.Network => "network failure",
-			_ => "failure"
+			UploadFailureKind.Cancellation => CoreStrings.Upload_CancelledOrTimedOut,
+			UploadFailureKind.Network => CoreStrings.Upload_NetworkFailure,
+			_ => CoreStrings.Upload_Failure
 		};
 
 		var detail = ex.GetBaseException().Message.ReplaceLineEndings(" ").Trim();
-		return $"Audiobookshelf upload {category}: {detail}. See log for details.";
+		return string.Format(format, detail);
 	}
 
 	private static bool ContainsException<T>(Exception ex) where T : Exception

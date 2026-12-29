@@ -1,3 +1,4 @@
+using FileManager.Resources;
 using System;
 using System.Threading.Tasks;
 
@@ -29,16 +30,12 @@ public static class Mkb79AuthImporter
 	/// </summary>
 	public static string DuplicateMessage(Mkb79ImportResult result)
 	{
-		var locale = result.Account?.Locale?.Name ?? "[unknown]";
+		var locale = result.Account?.Locale?.Name ?? $"[{CoreStrings.UnknownMarketplace}]";
 
 		if (result.ClaimedBy is { } claimedBy && claimedBy.Locale?.Name != locale)
-			return $"The '{locale}' marketplace is already scanned by the account "
-				+ $"{AccountCredentialStatus.FormatAccountLabel(claimedBy)}, as an additional marketplace. "
-				+ "Nothing was imported.";
+			return string.Format(CoreStrings.Mkb79Import_AlreadyScanned, locale, AccountCredentialStatus.FormatAccountLabel(claimedBy));
 
-		return "An account with that account id and country already exists."
-			+ $"{Environment.NewLine}Account ID: {result.Account?.AccountId}"
-			+ $"{Environment.NewLine}Country: {locale}";
+		return string.Format(CoreStrings.Mkb79Import_AccountExists, result.Account?.AccountId, locale);
 	}
 
 	/// <summary>
@@ -52,7 +49,7 @@ public static class Mkb79AuthImporter
 			return new Mkb79ImportResult(
 				Mkb79ImportOutcome.InvalidFile,
 				null,
-				"File did not contain valid mkb79/audible-cli account data.");
+				CoreStrings.Mkb79Import_InvalidFile);
 		}
 
 		var account = await mkbAuth.ToAccountAsync();

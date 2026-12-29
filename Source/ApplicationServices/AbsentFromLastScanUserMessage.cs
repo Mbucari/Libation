@@ -1,4 +1,5 @@
 using Dinah.Core;
+using FileManager.Resources;
 
 namespace ApplicationServices;
 
@@ -13,10 +14,10 @@ namespace ApplicationServices;
 public static class AbsentFromLastScanUserMessage
 {
 	/// <summary>The reason, short enough to head a list of skip reasons.</summary>
-	public const string Label = "Absent from your last library scan";
+	public static string Label => CoreStrings.AbsentFromLastScan_Label;
 
 	/// <summary>What to do about it.</summary>
-	public const string Advice = "run Scan, or `libationcli scan`, then try again";
+	public static string Advice => CoreStrings.AbsentFromLastScan_Advice;
 
 	/// <summary>The line a CLI run prints in place of attempting them.</summary>
 	public static string BuildCliSkippedSummary(int count)

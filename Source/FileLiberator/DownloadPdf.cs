@@ -3,6 +3,7 @@ using DataLayer;
 using Dinah.Core;
 using Dinah.Core.ErrorHandling;
 using Dinah.Core.Net.Http;
+using FileManager.Resources;
 using FileManager;
 using LibationFileManager;
 using System;
@@ -15,7 +16,7 @@ namespace FileLiberator;
 
 public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDownload
 {
-	public override string Name => "Download Pdf";
+	public override string Name => CoreStrings.Step_DownloadPdf;
 
 	/// <summary>
 	/// A supplement is delivered through a content license, the same request the audiobook download makes, so
@@ -91,7 +92,7 @@ public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDown
 			Serilog.Log.Logger.Error(ex, "Error downloading PDF");
 
 			var result = new StatusHandler();
-			result.AddError($"Error downloading PDF. See log for details. Error summary: {ex.Message}");
+			result.AddError(string.Format(CoreStrings.DownloadPdf_Error, ex.Message));
 
 			return result;
 		}
@@ -121,15 +122,11 @@ public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDown
 	/// </summary>
 	private async Task<StatusHandler> noSupplementAvailableAsync(LibraryBook libraryBook)
 	{
-		const string explanation = "Audible has no PDF for this title, although the library listing says it has one. "
-			+ "Its PDF will not be asked for again; mark the PDF 'Download Pending' to try once more.";
-
 		Serilog.Log.Logger.Information(
-			"Audible granted a license for {libraryBook} that carried no supplement link, so it has no PDF to download. {explanation}",
-			libraryBook.LogFriendly(),
-			explanation);
+			"Audible granted a license for {libraryBook} that carried no supplement link, so it has no PDF to download. Its PDF will not be asked for again.",
+			libraryBook.LogFriendly());
 
-		OnStatusUpdate(explanation);
+		OnStatusUpdate(CoreStrings.DownloadPdf_NoPdf);
 		await libraryBook.UpdatePdfStatusAsync(LiberatedStatus.Error);
 
 		return new StatusHandler();
@@ -149,7 +146,7 @@ public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDown
 		catch (Exception ex)
 		{
 			Serilog.Log.Logger.Error(ex, "Error downloading PDF");
-			return new StatusHandler { $"Error downloading PDF. See log for details. Error summary: {ex.Message}" };
+			return new StatusHandler { string.Format(CoreStrings.DownloadPdf_Error, ex.Message) };
 		}
 
 		var result = verifyDownload(actualDownloadedFilePath);
@@ -260,19 +257,19 @@ public class DownloadPdf : Processable, IProcessable<DownloadPdf>, ILicensedDown
 	internal static StatusHandler verifyDownload(string actualDownloadedFilePath)
 	{
 		if (!File.Exists(actualDownloadedFilePath))
-			return new StatusHandler { "Downloaded PDF cannot be found" };
+			return new StatusHandler { CoreStrings.DownloadPdf_CannotBeFound };
 
 		var firstBytes = readFirstBytes(actualDownloadedFilePath);
 
 		if (firstBytes.Length == 0)
-			return new StatusHandler { "Downloaded PDF is empty" };
+			return new StatusHandler { CoreStrings.DownloadPdf_IsEmpty };
 
 		if (Path.GetExtension(actualDownloadedFilePath).EqualsInsensitive(".pdf")
 			&& !firstBytes.AsSpan().StartsWith("%PDF"u8))
-			return new StatusHandler { "What Audible returned is not a PDF. Nothing was saved; the PDF is still marked as not downloaded." };
+			return new StatusHandler { CoreStrings.DownloadPdf_NotAPdf };
 
 		if (firstBytes[0] is (byte)'{' or (byte)'[' or (byte)'<')
-			return new StatusHandler { "Audible returned a document instead of the supplement. Nothing was saved; the PDF is still marked as not downloaded." };
+			return new StatusHandler { CoreStrings.DownloadPdf_NotTheSupplement };
 
 		return new StatusHandler();
 	}

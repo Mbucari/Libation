@@ -1,4 +1,5 @@
 using AudibleApi;
+using FileManager.Resources;
 using LibationFileManager;
 using System;
 
@@ -57,8 +58,8 @@ public static class WidevineRecommendation
 	/// <summary>One line for logs and CLI when <see cref="ShouldRecommendWidevine(ApiErrorException, Configuration)"/> applies.</summary>
 	public static string BuildLogSummary(string bookTitleWithSubtitle, string? accountId = null)
 	{
-		var accountSuffix = string.IsNullOrWhiteSpace(accountId) ? "" : $" for account '{accountId}'";
-		return $"{bookTitleWithSubtitle}: Standard (ADRM) license unavailable. "
-			+ $"Libation enabled Widevine DRM and marked account{accountSuffix} for re-registration. Sign in to complete setup.";
+		return string.IsNullOrWhiteSpace(accountId)
+			? string.Format(CoreStrings.WidevineRecommendation_Summary, bookTitleWithSubtitle)
+			: string.Format(CoreStrings.WidevineRecommendation_SummaryAccount, bookTitleWithSubtitle, accountId);
 	}
 }

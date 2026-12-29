@@ -1,4 +1,5 @@
 using Dinah.Core.Security;
+using FileManager.Resources;
 
 namespace AudibleUtilities;
 
@@ -19,8 +20,9 @@ public static class MasterKeyExport
 		if (!IdentityTokenStorageWiring.IsOsSecretStoreAvailable(out var unavailableReason))
 		{
 			throw new InvalidOperationException(
-				"Cannot export the encryption master key because the OS secret store is unavailable."
-				+ (string.IsNullOrWhiteSpace(unavailableReason) ? "" : " " + unavailableReason));
+				string.IsNullOrWhiteSpace(unavailableReason)
+				? CoreStrings.MasterKeyExport_StoreUnavailable
+				: string.Format(CoreStrings.MasterKeyExport_StoreUnavailableReason, unavailableReason));
 		}
 
 		var store = OsSecretStore.Create(IdentityTokenStorageWiring.ApplicationName);
@@ -31,8 +33,7 @@ public static class MasterKeyExport
 		catch (SecretProtectionException ex)
 		{
 			throw new InvalidOperationException(
-				"Cannot export the encryption master key because it was not found. "
-				+ "Encrypt tokens on this machine at least once (Settings -> Important, store tokens encrypted) so a key exists, then try again.",
+				CoreStrings.MasterKeyExport_KeyNotFound,
 				ex);
 		}
 	}

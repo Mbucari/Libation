@@ -1,5 +1,6 @@
 using DataLayer;
 using Dinah.Core;
+using FileManager.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,13 +17,13 @@ public sealed record DeferredDownload(
 	DateTimeOffset RetryAfter,
 	string? Reason)
 {
-	/// <summary>The label used in the log, the CLI summary and the GUI's skipped-titles breakdown.</summary>
+	/// <summary>The label used in the CLI summary and the GUI's skipped-titles breakdown.</summary>
 	public string KindLabel => Kind switch
 	{
-		DownloadFailureKind.LicenseDenied => "Audible denied a download license",
-		DownloadFailureKind.AssetUnavailable => "Audible has no downloadable audio yet",
-		DownloadFailureKind.ServiceInterruption => "A possible Audible service interruption",
-		_ => "A previous failure"
+		DownloadFailureKind.LicenseDenied => CoreStrings.DeferredDownload_LicenseDenied,
+		DownloadFailureKind.AssetUnavailable => CoreStrings.DeferredDownload_AssetUnavailable,
+		DownloadFailureKind.ServiceInterruption => CoreStrings.DeferredDownload_ServiceInterruption,
+		_ => CoreStrings.DeferredDownload_PreviousFailure
 	};
 }
 

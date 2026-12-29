@@ -1,4 +1,4 @@
-using Dinah.Core;
+using FileManager.Resources;
 using System;
 using System.Collections.Generic;
 
@@ -19,12 +19,15 @@ public class LibraryScanIncompleteException : Exception
 
 	internal static LibraryScanIncompleteException ForFailedAccounts(IReadOnlyCollection<string> failedAccounts)
 		=> new(
-			$"{"account".PluralizeWithCount(failedAccounts.Count)} could not be scanned, so Libation cannot tell which books are no longer in your library: "
-			+ string.Join(", ", failedAccounts),
+			string.Format(
+				failedAccounts.Count == 1 ? CoreStrings.LibraryScanIncomplete_OneAccountFailed : CoreStrings.LibraryScanIncomplete_AccountsFailed,
+				failedAccounts.Count,
+				string.Join(", ", failedAccounts)),
 			failedAccounts);
 
 	internal static LibraryScanIncompleteException ForEmptyScan(int existingBookCount)
 		=> new(
-			$"The library scan returned no books while Libation still holds {"book".PluralizeWithCount(existingBookCount)}. "
-			+ "Treating that as an empty Audible library would offer to remove books you still own.");
+			string.Format(
+				existingBookCount == 1 ? CoreStrings.LibraryScanIncomplete_EmptyOneBook : CoreStrings.LibraryScanIncomplete_EmptyBooks,
+				existingBookCount));
 }

@@ -1,5 +1,5 @@
 ﻿using DataLayer;
-using Dinah.Core;
+using FileManager.Resources;
 using LibationFileManager;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ public class BulkSetDownloadStatus
 	public int Count => actionSets.Count;
 
 	public IEnumerable<string> Messages => actionSets.Select(a => a.message);
-	public string AggregateMessage => $"Are you sure you want to set {Messages.Aggregate((a, b) => $"{a} and {b}")}?";
+	public string AggregateMessage => string.Format(CoreStrings.BulkSetDownloadStatus_AreYouSure, Messages.Aggregate((a, b) => string.Format(CoreStrings.BulkSetDownloadStatus_And, a, b)));
 
 	private readonly List<LibraryBook> _libraryBooks;
 	private readonly bool _setDownloaded;
@@ -66,7 +66,7 @@ public class BulkSetDownloadStatus
 
 			if (books2change.Any())
 				actionSets.Add((
-					$"{"book".PluralizeWithCount(books2change.Count)} to 'Downloaded'",
+					string.Format(books2change.Count == 1 ? CoreStrings.BulkSetDownloadStatus_OneBookToDownloaded : CoreStrings.BulkSetDownloadStatus_BooksToDownloaded, books2change.Count),
 					LiberatedStatus.Liberated,
 					books2change,
 					false));
@@ -80,7 +80,7 @@ public class BulkSetDownloadStatus
 
 			if (pdfs2change.Any())
 				actionSets.Add((
-					$"{"PDF".PluralizeWithCount(pdfs2change.Count)} to 'Downloaded'",
+					string.Format(pdfs2change.Count == 1 ? CoreStrings.BulkSetDownloadStatus_OnePdfToDownloaded : CoreStrings.BulkSetDownloadStatus_PdfsToDownloaded, pdfs2change.Count),
 					LiberatedStatus.Liberated,
 					pdfs2change,
 					true));
@@ -103,7 +103,7 @@ public class BulkSetDownloadStatus
 
 			if (books2change.Any())
 				actionSets.Add((
-					$"{"book".PluralizeWithCount(books2change.Count)} to 'Download Pending'",
+					string.Format(books2change.Count == 1 ? CoreStrings.BulkSetDownloadStatus_OneBookToPending : CoreStrings.BulkSetDownloadStatus_BooksToPending, books2change.Count),
 					LiberatedStatus.NotLiberated,
 					books2change,
 					false));
@@ -118,7 +118,7 @@ public class BulkSetDownloadStatus
 
 			if (pdfs2change.Any())
 				actionSets.Add((
-					$"{"PDF".PluralizeWithCount(pdfs2change.Count)} to 'Download Pending'",
+					string.Format(pdfs2change.Count == 1 ? CoreStrings.BulkSetDownloadStatus_OnePdfToPending : CoreStrings.BulkSetDownloadStatus_PdfsToPending, pdfs2change.Count),
 					LiberatedStatus.NotLiberated,
 					pdfs2change,
 					true));

@@ -3,6 +3,7 @@ using AAXClean.Codecs;
 using DataLayer;
 using Dinah.Core.ErrorHandling;
 using Dinah.Core.Net.Http;
+using FileManager.Resources;
 using FileManager;
 using LibationFileManager;
 using System;
@@ -15,7 +16,7 @@ namespace FileLiberator;
 
 public class ConvertToMp3 : AudioDecodable, IProcessable<ConvertToMp3>
 {
-	public override string Name => "Convert to Mp3";
+	public override string Name => CoreStrings.Step_ConvertToMp3;
 	private Mp4Operation? Mp4Operation;
 	private readonly AaxDecrypter.AverageSpeed averageSpeed = new();
 	private static string Mp3FileName(string m4bPath) => Path.ChangeExtension(m4bPath ?? "", ".mp3");
@@ -133,7 +134,7 @@ public class ConvertToMp3 : AudioDecodable, IProcessable<ConvertToMp3>
 			if (!cancellationToken.IsCancellationRequested)
 			{
 				Serilog.Log.Error(ex, "AAXClean error");
-				return new StatusHandler { "Conversion failed" };
+				return new StatusHandler { CoreStrings.ConvertToMp3_Failed };
 			}
 			return new StatusHandler { "Cancelled" };
 		}
@@ -159,7 +160,7 @@ public class ConvertToMp3 : AudioDecodable, IProcessable<ConvertToMp3>
 		CancellationToken cancellationToken)
 	{
 		if (scratchDirectory is null)
-			throw new DirectoryNotFoundException("Could not create the DecryptInProgress directory. Check the InProgress folder setting.");
+			throw new DirectoryNotFoundException(CoreStrings.ConvertToMp3_NoInProgress);
 
 		LongPath tempPath = Path.Combine(scratchDirectory, $"{Guid.NewGuid():N}.mp3.tmp");
 		bool moved = false;

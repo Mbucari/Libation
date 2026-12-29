@@ -15,6 +15,7 @@ using LibationAvalonia.Views;
 using LibationFileManager;
 using LibationUiBase;
 using LibationUiBase.Forms;
+using System.Runtime.CompilerServices;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -80,6 +81,7 @@ public class App : Application
 				return;
 			}
 
+			TranslateSharedText();
 			BadBookActionDialogBase.ShowAsyncImpl = (owner, message, caption) =>
 				Dialogs.BadBookActionDialog.ShowAsync(owner as Window, message, caption);
 
@@ -97,6 +99,13 @@ public class App : Application
 
 		base.OnFrameworkInitializationCompleted();
 	}
+
+	/// <summary>
+	/// The text Libation shares with Classic and the CLI is English unless an app asks for translations. Kept out of
+	/// the caller so that no type new in FileManager is named before the recovery check above. See issue #2001.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void TranslateSharedText() => FileManager.Resources.CoreStrings.Culture = null;
 
 	/// <summary>
 	/// Reports the rollback and shuts down. When the restored install is worth going back into, the user is

@@ -1,3 +1,4 @@
+using FileManager.Resources;
 using System;
 
 namespace AudibleUtilities;
@@ -39,18 +40,16 @@ public sealed class AmazonAccountMismatchException : Exception
 		var label = string.IsNullOrWhiteSpace(account.AccountName) || string.Equals(account.AccountName, account.AccountId, StringComparison.OrdinalIgnoreCase)
 			? $"'{account.AccountId}'"
 			: $"'{account.AccountName}' ({account.AccountId})";
-		var locale = account.Locale?.Name ?? "unknown";
+		var locale = account.Locale?.Name ?? CoreStrings.UnknownMarketplace;
 
-		var msg =
-			$"Signed into a different Amazon account than expected for {label} ({locale}). " +
-			"Your browser may already be signed into another Amazon account — try signing in again using a private/incognito window.";
+		var msg = string.Format(CoreStrings.AccountMismatch_DifferentAccount, label, locale);
 
 		if (matchedOtherAccount is not null)
 		{
 			var otherLabel = string.IsNullOrWhiteSpace(matchedOtherAccount.AccountName) || string.Equals(matchedOtherAccount.AccountName, matchedOtherAccount.AccountId, StringComparison.OrdinalIgnoreCase)
 				? $"'{matchedOtherAccount.AccountId}'"
 				: $"'{matchedOtherAccount.AccountName}' ({matchedOtherAccount.AccountId})";
-			msg += $" (This sign-in matched another Libation account: {otherLabel}.)";
+			msg = string.Format(CoreStrings.AccountMismatch_MatchedOther, msg, otherLabel);
 		}
 
 		return msg;

@@ -5,3 +5,4 @@ Docker/gui/libationcli text eol=lf
 # The resx reader keeps line breaks inside values as they are in the file, so a checkout that
 # converted them to CRLF would change the text. Keep these files LF everywhere.
 Source/LibationUiBase/Resources/Strings*.resx text eol=lf
+Source/FileManager/Resources/CoreStrings*.resx text eol=lf

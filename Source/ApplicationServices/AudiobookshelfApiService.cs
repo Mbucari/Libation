@@ -1,3 +1,4 @@
+using FileManager.Resources;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -46,7 +47,7 @@ public static class AudiobookshelfApiService
 	public static string NormalizeServerUrl(string? serverUrl)
 	{
 		if (string.IsNullOrWhiteSpace(serverUrl))
-			throw new ArgumentException("Server URL is required.", nameof(serverUrl));
+			throw new ArgumentException(CoreStrings.Audiobookshelf_ServerUrlRequired, nameof(serverUrl));
 
 		var trimmed = serverUrl.Trim();
 
@@ -59,7 +60,7 @@ public static class AudiobookshelfApiService
 			|| string.IsNullOrWhiteSpace(uri.Host))
 		{
 			throw new ArgumentException(
-				"Server URL must be an absolute http(s) address, for example http://localhost:13378 or https://abs.example.com",
+				CoreStrings.Audiobookshelf_ServerUrlMustBeAbsolute,
 				nameof(serverUrl));
 		}
 
@@ -124,13 +125,13 @@ public static class AudiobookshelfApiService
 		catch (TaskCanceledException ex)
 		{
 			throw new HttpRequestException(
-				$"Timed out connecting to Audiobookshelf at {normalizedUrl}. Check the Server URL and that the server is running.",
+				string.Format(CoreStrings.Audiobookshelf_TimedOut, normalizedUrl),
 				ex);
 		}
 		catch (HttpRequestException ex)
 		{
 			throw new HttpRequestException(
-				$"Could not reach Audiobookshelf at {normalizedUrl}. Check the Server URL, network, and that the server is running. Details: {ex.Message}",
+				string.Format(CoreStrings.Audiobookshelf_CouldNotReach, normalizedUrl, ex.Message),
 				ex);
 		}
 
@@ -167,29 +168,23 @@ public static class AudiobookshelfApiService
 		if (statusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
 		{
 			return new HttpRequestException(
-				$"Audiobookshelf rejected the API token ({code} {statusCode}). " +
-				$"Check that the token is correct and not expired. Server: {normalizedUrl}");
+				string.Format(CoreStrings.Audiobookshelf_TokenRejected, code, statusCode, normalizedUrl));
 		}
 
 		if (statusCode == HttpStatusCode.NotFound)
 		{
 			return new HttpRequestException(
-				$"Audiobookshelf returned 404 when calling {normalizedUrl}/api/libraries. " +
-				"Server URL should be the Audiobookshelf base address only " +
-				"(for example http://localhost:13378 or https://abs.example.com), " +
-				"not a library or book page from the browser. " +
-				"If Audiobookshelf is served under a subpath, include that subpath " +
-				$"(for example http://host/audiobookshelf). Response: {bodyPreview}");
+				string.Format(CoreStrings.Audiobookshelf_NotFound, normalizedUrl, bodyPreview));
 		}
 
 		return new HttpRequestException(
-			$"Audiobookshelf API returned {code} ({statusCode}) when fetching libraries from {normalizedUrl}. Response: {bodyPreview}");
+			string.Format(CoreStrings.Audiobookshelf_LibrariesError, code, statusCode, normalizedUrl, bodyPreview));
 	}
 
 	private static string SummarizeErrorBody(string errorBody)
 	{
 		if (string.IsNullOrWhiteSpace(errorBody))
-			return "(empty)";
+			return CoreStrings.Audiobookshelf_EmptyResponse;
 
 		var trimmed = errorBody.Trim();
 		const int maxLen = 280;
@@ -216,7 +211,7 @@ public static class AudiobookshelfApiService
 		{
 			return new ConnectResult(
 				Success: false,
-				StatusMessage: "Please enter both server URL and API token.",
+				StatusMessage: CoreStrings.Audiobookshelf_EnterUrlAndToken,
 				NormalizedServerUrl: null,
 				ServerUrlAdjusted: false,
 				Libraries: []);
@@ -234,7 +229,7 @@ public static class AudiobookshelfApiService
 		{
 			return new ConnectResult(
 				Success: false,
-				StatusMessage: $"Connection failed: {ex.Message}",
+				StatusMessage: string.Format(CoreStrings.Audiobookshelf_ConnectionFailed, ex.Message),
 				NormalizedServerUrl: null,
 				ServerUrlAdjusted: false,
 				Libraries: []);
@@ -247,7 +242,7 @@ public static class AudiobookshelfApiService
 			{
 				return new ConnectResult(
 					Success: false,
-					StatusMessage: "No book libraries found. Check your settings.",
+					StatusMessage: CoreStrings.Audiobookshelf_NoBookLibraries,
 					NormalizedServerUrl: normalizedUrl,
 					ServerUrlAdjusted: urlAdjusted,
 					Libraries: []);
@@ -264,7 +259,7 @@ public static class AudiobookshelfApiService
 		{
 			return new ConnectResult(
 				Success: false,
-				StatusMessage: $"Connection failed: {ex.Message}",
+				StatusMessage: string.Format(CoreStrings.Audiobookshelf_ConnectionFailed, ex.Message),
 				NormalizedServerUrl: normalizedUrl,
 				ServerUrlAdjusted: urlAdjusted,
 				Libraries: []);
@@ -273,11 +268,10 @@ public static class AudiobookshelfApiService
 
 	public static string FormatConnectedStatus(int libraryCount, bool urlAdjusted)
 	{
-		var libraryWord = libraryCount == 1 ? "library" : "libraries";
-		var message = $"Connected. Found {libraryCount} {libraryWord}.";
-		if (urlAdjusted)
-			message += " Server URL adjusted to the API base address.";
-		return message;
+		var message = string.Format(
+			libraryCount == 1 ? CoreStrings.Audiobookshelf_ConnectedOneLibrary : CoreStrings.Audiobookshelf_ConnectedLibraries,
+			libraryCount);
+		return urlAdjusted ? $"{message} {CoreStrings.Audiobookshelf_UrlAdjusted}" : message;
 	}
 
 	/// <summary>

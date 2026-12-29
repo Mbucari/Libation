@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using FileManager.Resources;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -54,6 +55,27 @@ public record Replacement
 	public static Replacement CloseAngleBracket(string replacement) => new('>', replacement, "Close Angle Bracket");
 	public static Replacement Pipe(string replacement) => new('|', replacement, "Vertical Line");
 
+	/// <summary>
+	/// <see cref="Description"/> in the UI language, for display. The built-in descriptions stay English in settings
+	/// files, where they are compared on import, and one the user wrote is shown as written. A method, because every
+	/// property of this record is saved to the settings file.
+	/// </summary>
+	public string GetDisplayDescription() => Description switch
+	{
+		"All other invalid characters" => CoreStrings.Replacement_OtherInvalid,
+		"Forward Slash (Filename Only)" => CoreStrings.Replacement_ForwardSlash,
+		"Back Slash (Filename Only)" => CoreStrings.Replacement_BackSlash,
+		"Open Quote" => CoreStrings.Replacement_OpenQuote,
+		"Close Quote" => CoreStrings.Replacement_CloseQuote,
+		"Other Quote" => CoreStrings.Replacement_OtherQuote,
+		"Colon" => CoreStrings.Replacement_Colon,
+		"Asterisk" => CoreStrings.Replacement_Asterisk,
+		"Question Mark" => CoreStrings.Replacement_QuestionMark,
+		"Open Angle Bracket" => CoreStrings.Replacement_OpenAngleBracket,
+		"Close Angle Bracket" => CoreStrings.Replacement_CloseAngleBracket,
+		"Vertical Line" => CoreStrings.Replacement_VerticalLine,
+		_ => Description
+	};
 }
 
 [JsonConverter(typeof(ReplacementCharactersConverter))]

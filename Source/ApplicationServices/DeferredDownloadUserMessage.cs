@@ -1,5 +1,6 @@
 using DataLayer;
 using Dinah.Core;
+using FileManager.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,16 +43,21 @@ public static class DeferredDownloadUserMessage
 		var wait = when - now;
 
 		if (wait <= TimeSpan.Zero)
-			return "on the next run";
+			return CoreStrings.DeferredDownload_OnTheNextRun;
 		if (wait < TimeSpan.FromHours(1))
-			return $"in about {"minute".PluralizeWithCount(Math.Max(1, (int)wait.TotalMinutes))}";
+		{
+			var minutes = Math.Max(1, (int)wait.TotalMinutes);
+			return string.Format(minutes == 1 ? CoreStrings.DeferredDownload_InOneMinute : CoreStrings.DeferredDownload_InMinutes, minutes);
+		}
 
 		// Rounded to hours first, so a wait of exactly one day does not read as 23 or 24 hours depending on
 		// how long the run took to reach this line.
 		var hours = (int)Math.Round(wait.TotalHours);
-		return hours < 24
-			? $"in about {"hour".PluralizeWithCount(hours)}"
-			: $"in about {"day".PluralizeWithCount((int)Math.Round(hours / 24d))} ({when.ToLocalTime():d})";
+		if (hours < 24)
+			return string.Format(hours == 1 ? CoreStrings.DeferredDownload_InOneHour : CoreStrings.DeferredDownload_InHours, hours);
+
+		var days = (int)Math.Round(hours / 24d);
+		return string.Format(days == 1 ? CoreStrings.DeferredDownload_InOneDay : CoreStrings.DeferredDownload_InDays, days, when.ToLocalTime());
 	}
 
 	private static IEnumerable<IGrouping<DownloadFailureKind, DeferredDownload>> GroupByKind(IEnumerable<DeferredDownload> deferred)
