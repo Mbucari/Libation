@@ -2189,6 +2189,21 @@ Check the ones to include in library scans.</value>
     <value>{0} - {1} titles</value>
     <comment>{0} = result.Locale.Name, {1} = result.TitleCount</comment>
   </data>
+  <data name="MessageBoxAlertAdminDialog_GoToGithub" xml:space="preserve">
+    <value>Click to go to github</value>
+  </data>
+  <data name="MessageBoxAlertAdminDialog_OpenLogFilesFolder" xml:space="preserve">
+    <value>Click to open log files folder</value>
+  </data>
+  <data name="MessageBoxAlertAdminDialog_ReportSteps" xml:space="preserve">
+    <value>If you'd like to report this error to an administrator:
+
+Step 1: Go to Libation's "issues" page on github
+Step 2: Find your log files
+Step 3: Click "New issue" button
+Step 4: Drag/drop your log files</value>
+    <comment>"issues" and "New issue" are English labels on GitHub. The crash dialog shows the English in MessageBoxAlertAdminDialog.axaml instead.</comment>
+  </data>
   <data name="MessageBoxViewModel_Abort" xml:space="preserve">
     <value>Abort</value>
   </data>

@@ -51,6 +51,7 @@
 			ColumnDefinitions="Auto,*">
 
 			<TextBlock
+				Name="ReportSteps"
 				Grid.Column="0"
 				Text="If you'd like to report this error to an administrator:&#xa;&#xa;Step 1: Go to Libation's &quot;issues&quot; page on github&#xa;Step 2: Find your log files&#xa;Setp 3: Click &quot;New issue&quot; button&#xa;Step 4: Drag/drop your log files" />
 
@@ -62,11 +63,13 @@
 				Orientation="Vertical">
 				
 				<controls:LinkLabel
+					Name="GithubLink"
 					Margin="10"
 					Tapped="GoToGithub_Tapped"
 					Text="Click to go to github" />
 
 				<controls:LinkLabel
+					Name="LogsLink"
 					Margin="10"
 					Tapped="GoToLogs_Tapped"
 					Text="Click to open log files folder" />

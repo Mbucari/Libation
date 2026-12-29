@@ -54,6 +54,6 @@ Longer text should fit: dialogs wrap, scroll or widen when a label runs long. If
 - A few names shown as-is: log levels, bookmark file formats.
 - The technical details of an error, such as exception messages and stack traces.
 - Messages shown before settings load, such as "Libation is already running", which use the system language.
-- The crash dialog's title and opening line, on purpose. Its paragraph about the log file is translated.
+- The crash dialog's title, opening line and report steps, on purpose. Its paragraph about the log file is translated.
 - Data grid column headers aren't cut to fit. In a long language they clip until the column is widened.
 - Plurals have two forms, one and other. Languages with more forms, or with grammatical gender, may read awkwardly in places.

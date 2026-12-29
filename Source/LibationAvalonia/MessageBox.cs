@@ -91,6 +91,7 @@ public class MessageBox
 		catch { }
 
 		var form = new MessageBoxAlertAdminDialog(text, caption, exception);
+		form.ShowInUiLanguage();
 
 		await DisplayWindow(form, owner);
 	});
