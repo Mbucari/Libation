@@ -8,12 +8,22 @@ on:
     branches: [master]
     paths:
       - Source/**
-      - .github/workflows/**
+      - .github/workflows/build.yml
+      - .github/workflows/build-linux.yml
+      - .github/workflows/build-mac.yml
+      - .github/workflows/build-windows.yml
+      - .github/workflows/docker.yml
+      - .github/workflows/validate.yml
   pull_request:
     branches: [master]
     paths:
       - Source/**
-      - .github/workflows/**
+      - .github/workflows/build.yml
+      - .github/workflows/build-linux.yml
+      - .github/workflows/build-mac.yml
+      - .github/workflows/build-windows.yml
+      - .github/workflows/docker.yml
+      - .github/workflows/validate.yml
 
 # The build, test and Docker jobs only read the repository.
 permissions:
