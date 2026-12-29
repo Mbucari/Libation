@@ -295,6 +295,14 @@ public class InstallUpgradeManagerTests
 		StringAssert.Contains(message.Body, "LibationUiBase");
 	}
 
+	/// <summary>What a FileManager.dll left over from before CoreStrings existed throws at startup.</summary>
+	[TestMethod]
+	public void GetStartupFailureMessage_detects_FileManager_TypeLoadException()
+	{
+		var ex = new TypeLoadException("Could not load type 'FileManager.Resources.CoreStrings' from assembly 'FileManager'.");
+		Assert.AreEqual("In-app upgrade failed", StartupAssemblyBootstrap.GetStartupFailureMessage(ex)?.Title);
+	}
+
 	[TestMethod]
 	public void GetStartupFailureMessage_detects_LibationUiBase_TypeLoadException()
 	{

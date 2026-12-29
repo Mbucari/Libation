@@ -309,13 +309,13 @@ public class ProcessBookViewModel : ReactiveObject
 		// HRESULT 0x80070070 / known messages from the OS when a volume is full (including many SMB shares).
 		catch (Exception ex) when (DiskSpaceHelper.IsDiskFullException(ex))
 		{
-			Serilog.Log.Logger.Error(ex, "Disk full during {ProcName} for {{@Book}}", procName, LibraryBook.LogFriendly());
+			Serilog.Log.Logger.Error(ex, "Disk full during {ProcName} for {{@Book}}", processable.GetType().Name, LibraryBook.LogFriendly());
 			LogInfo(string.Format(Strings.ProcessBookViewModel_LogDiskFull, procName, LibraryBook.Book));
 			result = ProcessBookResult.DiskFull;
 		}
 		catch (Exception ex)
 		{
-			Serilog.Log.Logger.Error(ex, $"Unhandled exception in {procName} for {{@Book}}", LibraryBook.LogFriendly());
+			Serilog.Log.Logger.Error(ex, $"Unhandled exception in {processable.GetType().Name} for {{@Book}}", LibraryBook.LogFriendly());
 			LogError(procName, ex);
 		}
 
