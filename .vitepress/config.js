@@ -1,3 +1,4 @@
+process.env.VITE_EXTRA_EXTENSIONS = 'asc'
 import { defineConfig } from "vitepress";
 
 // https://vitepress.dev/reference/site-config

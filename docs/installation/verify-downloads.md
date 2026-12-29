@@ -44,7 +44,7 @@ Get-FileHash .\<asset-file> -Algorithm SHA256
 
 A checksum alone without a signature does not by itself prove who built it. To verify that the release files were build by LibationOrg, verify the signature in the accompanying `SHA256SUMS.txt.asc` file.
 
-### Add the <a href="/LibationOrg_public.asc" target="_blank" rel="noopener">LibationOrg public key</a> to your keyring
+### Add the [LibationOrg public key](/LibationOrg_public.asc) to your keyring
 
 _only if it's not already in your keychain_
 ```bash
