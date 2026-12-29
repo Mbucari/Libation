@@ -2920,7 +2920,7 @@ Order</value>
     <comment>Configuration.DownloadCoverArt [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_DownloadEpisodes" xml:space="preserve">
-    <value>Download episodes? (eg: podcasts). When unchecked, episodes already in Libation will not be downloaded.</value>
+    <value>Download episodes? (eg: podcasts) When unchecked, episodes already in Libation will not be downloaded.</value>
     <comment>Configuration.DownloadEpisodes [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_DownloadSpeedLimit" xml:space="preserve">
@@ -2972,9 +2972,9 @@ Order</value>
     <comment>Configuration.ImportPlusTitles [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_InProgress" xml:space="preserve">
-    <value>Temporary location of files while they're in process of being downloaded and decrypted.&#xD;
+    <value>Temporary location of files while they're in the process of being downloaded and decrypted.&#xD;
 When decryption is complete, the final file will be in Books location&#xD;
-Recommend not using a folder which is backed up real time. Eg: Dropbox, iCloud, Google Drive</value>
+Recommend not using a folder which is backed up in real time. Eg: Dropbox, iCloud, Google Drive</value>
     <comment>Configuration.InProgress [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_LameBitrate" xml:space="preserve">
@@ -3082,7 +3082,7 @@ Recommend not using a folder which is backed up real time. Eg: Dropbox, iCloud, 
     <comment>Configuration.SplitFilesByChapter [Description]. The English must match it.</comment>
   </data>
   <data name="Setting_StripAudibleBrandAudio" xml:space="preserve">
-    <value>Strip audible branding from the start and end of audiobooks.&#xD;
+    <value>Strip Audible branding from the start and end of audiobooks.&#xD;
 (e.g. "This is Audible")</value>
     <comment>Configuration.StripAudibleBrandAudio [Description]. The English must match it.</comment>
   </data>

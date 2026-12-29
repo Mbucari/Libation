@@ -24,7 +24,7 @@
     <comment>Used in place of an account name.</comment>
   </data>
   <data name="AccountDecrypt_ConvertToPlaintext" xml:space="preserve">
-    <value>Or convert to plaintext: Settings -&gt; Important, uncheck "Store authentication tokens encrypted", convert existing tokens when prompted, then copy the updated AccountsSettings.json again.</value>
+    <value>Or convert to plaintext: Settings -&gt; Important Settings, uncheck "Store authentication tokens encrypted", convert existing tokens when prompted, then copy the updated AccountsSettings.json again.</value>
   </data>
   <data name="AccountDecrypt_CouldNotDecrypt" xml:space="preserve">
     <value>Encrypted authentication tokens in AccountsSettings.json could not be decrypted on this machine.</value>
@@ -37,7 +37,7 @@
     <value>Error Loading Account Settings</value>
   </data>
   <data name="AccountDecrypt_KeepEncrypted" xml:space="preserve">
-    <value>Keep tokens encrypted: on the machine that created the file, export the master key (Settings -&gt; Important -&gt; Export encryption key..., or LibationCli export-master-key libation-master.key), then copy that file into the Docker/config folder next to AccountsSettings.json (or set LIBATION_MASTER_KEY_FILE / LIBATION_MASTER_KEY).</value>
+    <value>Keep tokens encrypted: on the machine that created the file, export the master key (Settings -&gt; Important Settings -&gt; Export encryption key..., or LibationCli export-master-key libation-master.key), then copy that file into the Docker/config folder next to AccountsSettings.json (or set LIBATION_MASTER_KEY_FILE / LIBATION_MASTER_KEY).</value>
   </data>
   <data name="AccountDecrypt_KeyDoesNotTravel" xml:space="preserve">
     <value>The encryption key is stored in the OS secret store where the tokens were encrypted (for example Windows DPAPI) and does not travel when you copy the file to Docker or another computer.</value>
@@ -58,7 +58,7 @@ The previous account settings file was archived at '{1}'</value>
     <comment>{0} = error message without its final full stop</comment>
   </data>
   <data name="AccountMismatch_DifferentAccount" xml:space="preserve">
-    <value>Signed into a different Amazon account than expected for {0} ({1}). Your browser may already be signed into another Amazon account — try signing in again using a private/incognito window.</value>
+    <value>Signed into a different Amazon account than expected for {0} ({1}). Your browser may already be signed into another Amazon account. Try signing in again using a private/incognito window.</value>
     <comment>{0} = account, {1} = its marketplace</comment>
   </data>
   <data name="AccountMismatch_MatchedOther" xml:space="preserve">
@@ -356,7 +356,7 @@ The previous account settings file was archived at '{1}'</value>
     <comment>The start of a sentence, see DownloadDecrypt_FieldNotKnown.</comment>
   </data>
   <data name="DownloadDecrypt_AlreadyExists" xml:space="preserve">
-    <value>Cannot find decrypt. Final audio file already exists</value>
+    <value>Nothing to decrypt. Final audio file already exists</value>
   </data>
   <data name="DownloadDecrypt_Failed" xml:space="preserve">
     <value>Decrypt failed</value>
@@ -475,8 +475,8 @@ The iPhone option cannot use Widevine.</value>
     <value>For all liberated audiobooks in your library, scan
 Audible's servers to see if a higher-quality audio
 format exists. If a better quality format is found,
-you can choose to mark those books for re
--download.</value>
+you can choose to mark those books for
+re-download.</value>
   </data>
   <data name="Help_ImportPlusTitles" xml:space="preserve">
     <value>When enabled, books from the Audible Plus catalog (titles you stream or borrow under your membership, not purchased) are imported into Libation.
@@ -489,9 +489,9 @@ for both channels, so you can save on storage size and
 decrease encoding time by only using one audio channel.</value>
   </data>
   <data name="Help_LocateAudiobooks" xml:space="preserve">
-    <value>Scan the contents a folder to find audio files that
+    <value>Scan the contents of a folder to find audio files that
 match books in Libation's database. This is useful
-if you moved your Books folder or re-installed 
+if you moved your Books folder or re-installed
 Libation and want it to be able to find your
 already downloaded audiobooks.
 
@@ -545,13 +545,13 @@ book storage location.</value>
   <data name="Help_RequestSpatial" xml:space="preserve">
     <value>If selected, Libation will request audiobooks in the
 Dolby Atmos 'Spatial Audio' format. Audiobooks which
-don't have a spatial audio version will be download
+don't have a spatial audio version will be downloaded
 as usual based on your other audio format settings.</value>
   </data>
   <data name="Help_Request_xHE_AAC" xml:space="preserve">
     <value>If selected, Libation will request audiobooks in the
 xHE-AAC codec. This codec is generally better quality
-than AAC-LC codec (which is what you'll get if this
+than the AAC-LC codec (which is what you'll get if this
 option isn't enabled), but it isn't as commonly
 supported by media players, so you may have some
 difficulty playing these audiobooks.</value>
@@ -604,7 +604,7 @@ downloaded after the setting is changed.</value>
   <data name="Help_UseWidevine" xml:space="preserve">
     <value>Some audiobooks are only delivered in the highest
 available quality with special, third-party content
-protection. Enabling this option will allows you to
+protection. Enabling this option will allow you to
 request audiobooks in the xHE-AAC codec, which is
 often higher quality than the standard AAC-LC codec.</value>
   </data>
@@ -695,7 +695,7 @@ Something may have gone wrong, so Libation left these books unchecked. If you no
     <comment>{0} = download page address</comment>
   </data>
   <data name="MasterKeyExport_KeyNotFound" xml:space="preserve">
-    <value>Cannot export the encryption master key because it was not found. Encrypt tokens on this machine at least once (Settings -&gt; Important, store tokens encrypted) so a key exists, then try again.</value>
+    <value>Cannot export the encryption master key because it was not found. Encrypt tokens on this machine at least once (Settings -&gt; Important Settings, store tokens encrypted) so a key exists, then try again.</value>
   </data>
   <data name="MasterKeyExport_StoreUnavailable" xml:space="preserve">
     <value>Cannot export the encryption master key because the OS secret store is unavailable.</value>
@@ -905,7 +905,7 @@ Country: {1}</value>
     <value>All series to which the book belongs (if any)</value>
   </data>
   <data name="TemplateTag_SeriesNumber" xml:space="preserve">
-    <value>Number order in series (alias for &lt;first series[{#}]&gt;</value>
+    <value>Number order in series (alias for &lt;first series[{#}]&gt;)</value>
     <comment>The part in &lt;&gt; is a template tag. Keep it as it is.</comment>
   </data>
   <data name="TemplateTag_Tag" xml:space="preserve">
@@ -1021,11 +1021,11 @@ Do you want Libation to mark your accounts to prompt for login before the next d
     <value>Widevine Re-registration Required</value>
   </data>
   <data name="WidevineRecommendation_Summary" xml:space="preserve">
-    <value>{0}: Standard (ADRM) license unavailable. Libation enabled Widevine DRM and marked account for re-registration. Sign in to complete setup.</value>
+    <value>{0}: Standard (ADRM) license unavailable. Libation enabled Widevine DRM and marked the account for re-registration. Sign in to complete setup.</value>
     <comment>{0} = book title</comment>
   </data>
   <data name="WidevineRecommendation_SummaryAccount" xml:space="preserve">
-    <value>{0}: Standard (ADRM) license unavailable. Libation enabled Widevine DRM and marked account for account '{1}' for re-registration. Sign in to complete setup.</value>
+    <value>{0}: Standard (ADRM) license unavailable. Libation enabled Widevine DRM and marked account '{1}' for re-registration. Sign in to complete setup.</value>
     <comment>{0} = book title, {1} = account</comment>
   </data>
 </root>
