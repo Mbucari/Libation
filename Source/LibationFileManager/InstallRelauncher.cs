@@ -5,11 +5,11 @@ using System.IO;
 namespace LibationFileManager;
 
 /// <summary>
-/// Starts a fresh copy of Libation after startup has repaired the install folder underneath the running one.
+/// Starts a fresh copy of Libation when the running one cannot carry on by itself: after startup repaired the
+/// install folder underneath it, or to show the UI in another language.
 /// <para/>
-/// The running process cannot simply carry on: it has already loaded the assemblies that the rollback just
-/// replaced on disk. Restarting is the only way to pick up the restored files, so the user is asked whether
-/// to do it now.
+/// After a repair, the process has already loaded the assemblies that the rollback just replaced on disk.
+/// Restarting is the only way to pick up the restored files, so the user is asked whether to do it now.
 /// </summary>
 public static class InstallRelauncher
 {
@@ -22,6 +22,16 @@ public static class InstallRelauncher
 	/// </summary>
 	public const string RelaunchedEnvironmentVariable = "LIBATION_RELAUNCHED_AFTER_ROLLBACK";
 
+	/// <summary>Set on the child of <see cref="TryRestart"/>, which starts while this process is still closing.</summary>
+	public const string RestartedEnvironmentVariable = "LIBATION_RESTARTED";
+
+	/// <summary>
+	/// How long a process started by <see cref="TryRestart"/> should wait for the one before it to exit and let
+	/// go of the single-instance lock. Zero in a process that was started any other way.
+	/// </summary>
+	public static TimeSpan PreviousInstanceTimeout
+		=> Environment.GetEnvironmentVariable(RestartedEnvironmentVariable) == "1" ? TimeSpan.FromSeconds(30) : TimeSpan.Zero;
+
 	/// <summary>True when this process was started by <see cref="TryRelaunch"/>.</summary>
 	public static bool WasRelaunched
 		=> Environment.GetEnvironmentVariable(RelaunchedEnvironmentVariable) == "1";
@@ -29,14 +39,23 @@ public static class InstallRelauncher
 	/// <summary>
 	/// Overridable so tests can assert on the decision to relaunch without starting a process.
 	/// </summary>
-	public static Func<string, bool> StartProcess { get; set; } = StartDetached;
+	public static Func<ProcessStartInfo, bool> StartProcess { get; set; } = startInfo => Process.Start(startInfo) is not null;
 
 	/// <summary>
-	/// Starts a new Libation process. Best effort: if it does not work the user can start Libation
-	/// themselves, which is what the message tells them to do anyway.
+	/// Starts a new Libation process after a rollback. Best effort: if it does not work the user can start
+	/// Libation themselves, which is what the message tells them to do anyway.
 	/// </summary>
 	/// <returns>True when a new process was started.</returns>
-	public static bool TryRelaunch()
+	public static bool TryRelaunch() => TryStart(RelaunchedEnvironmentVariable);
+
+	/// <summary>
+	/// Starts a new Libation process to replace this one, which the user has just closed. The new one waits for
+	/// this one to exit before it opens the database. Best effort, like <see cref="TryRelaunch"/>.
+	/// </summary>
+	/// <returns>True when a new process was started.</returns>
+	public static bool TryRestart() => TryStart(RestartedEnvironmentVariable);
+
+	private static bool TryStart(string markerVariable)
 	{
 		try
 		{
@@ -47,7 +66,20 @@ public static class InstallRelauncher
 				return false;
 			}
 
-			var started = StartProcess(executable);
+			// UseShellExecute must stay false: setting an environment variable for the child is not allowed
+			// with the shell, and the marker is what stops a restart loop.
+			var startInfo = new ProcessStartInfo(executable)
+			{
+				// A rollback has just rewritten the install folder, so start from it rather than inheriting a stale one.
+				WorkingDirectory = Configuration.ProcessDirectory,
+				UseShellExecute = false,
+			};
+			// The child inherits this process's variables, so drop the marker this process was started with.
+			startInfo.Environment.Remove(RelaunchedEnvironmentVariable);
+			startInfo.Environment.Remove(RestartedEnvironmentVariable);
+			startInfo.Environment[markerVariable] = "1";
+
+			var started = StartProcess(startInfo);
 			StartupLog.Information(started
 				? $"Restarting Libation from {executable}"
 				: $"Could not restart Libation from {executable}");
@@ -59,20 +91,5 @@ public static class InstallRelauncher
 			StartupLog.Error(ex, "Could not restart Libation");
 			return false;
 		}
-	}
-
-	private static bool StartDetached(string executable)
-	{
-		// UseShellExecute must stay false: setting an environment variable for the child is not allowed
-		// with the shell, and the marker is what stops a restart loop.
-		var startInfo = new ProcessStartInfo(executable)
-		{
-			// The install folder was just rewritten, so start from it rather than inheriting a stale one.
-			WorkingDirectory = Configuration.ProcessDirectory,
-			UseShellExecute = false,
-		};
-		startInfo.Environment[RelaunchedEnvironmentVariable] = "1";
-
-		return Process.Start(startInfo) is not null;
 	}
 }

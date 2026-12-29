@@ -43,7 +43,7 @@ Text left inline elsewhere still works. It just stays English in every language.
 
 1. Copy `Strings.resx` to `Strings.<language>.resx` in the same folder, for example `Strings.pt-BR.resx`, and `CoreStrings.resx` to `CoreStrings.<language>.resx` in its folder.
 2. Translate each `<value>`. Leave `{0}`-style holes in place, though you can move them within the text. The `<comment>` says what each one is.
-3. Build. The translation lands in a `<language>` folder next to the app, and Settings > Important Settings > Language lists it. A new choice takes effect on the next start. By default Libation follows the system language.
+3. Build. The translation lands in a `<language>` folder next to the app, and Settings > Important Settings > Language lists it. A new choice takes effect on the next start, and Libation offers to restart. By default Libation follows the system language.
 
 Untranslated entries fall back to English. Dates and numbers follow the system's regional settings, not the chosen language.
 

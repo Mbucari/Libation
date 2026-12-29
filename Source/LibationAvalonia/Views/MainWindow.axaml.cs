@@ -166,6 +166,12 @@ public partial class MainWindow : ReactiveWindow<MainVM>
 
 	private async void MainWindow_Opened(object? sender, EventArgs e)
 	{
+		if (ViewModel is MainVM vm)
+			await vm.OfferRestartAfterAsync(ShowStartupDialogsAsync);
+	}
+
+	private async Task ShowStartupDialogsAsync()
+	{
 		await MessageBox.VerboseLoggingWarning_ShowIfTrue();
 
 		var books = Configuration.Instance.Books?.Path;
