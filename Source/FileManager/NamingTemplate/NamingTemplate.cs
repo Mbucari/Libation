@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FileManager.Resources;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -20,10 +21,10 @@ public class NamingTemplate
 	private readonly List<TagCollection> _tagCollections;
 	private readonly List<ITemplateTag> _tagsInUse = [];
 
-	public const string ErrorNullIsInvalid = "Null template is invalid.";
-	public const string WarningEmpty = "Template is empty.";
-	public const string WarningWhiteSpace = "Template is white space.";
-	public const string WarningNoTags = "Should use tags. Eg: <title>";
+	public static string ErrorNullIsInvalid => CoreStrings.NamingTemplate_ErrorNull;
+	public static string WarningEmpty => CoreStrings.NamingTemplate_WarningEmpty;
+	public static string WarningWhiteSpace => CoreStrings.NamingTemplate_WarningWhiteSpace;
+	public static string WarningNoTags => CoreStrings.NamingTemplate_WarningNoTags;
 
 	/// <summary>
 	/// Invoke the <see cref="NamingTemplate"/>
@@ -147,12 +148,12 @@ public class NamingTemplate
 
 				if (lastParent?.Parent is null)
 				{
-					_warnings.Add($"Missing <{closingPropertyTag.TemplateTag.TagName}-> open conditional.");
+					_warnings.Add(string.Format(CoreStrings.NamingTemplate_MissingOpen, closingPropertyTag.TemplateTag.TagName));
 					break;
 				}
 				else if (lastParent.Name != closingPropertyTag.TemplateTag.TagName)
 				{
-					_warnings.Add($"Missing <-{lastParent.Name}> closing conditional.");
+					_warnings.Add(string.Format(CoreStrings.NamingTemplate_MissingClose, lastParent.Name));
 					break;
 				}
 
@@ -174,7 +175,7 @@ public class NamingTemplate
 		while (currentNode is not null)
 		{
 			if (currentNode.IsConditional)
-				_warnings.Add($"Missing <-{currentNode.Name}> closing conditional.");
+				_warnings.Add(string.Format(CoreStrings.NamingTemplate_MissingClose, currentNode.Name));
 			currentNode = currentNode.Parent;
 		}
 

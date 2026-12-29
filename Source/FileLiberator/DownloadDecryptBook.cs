@@ -5,6 +5,7 @@ using DataLayer;
 using Dinah.Core;
 using Dinah.Core.ErrorHandling;
 using Dinah.Core.Net.Http;
+using FileManager.Resources;
 using FileManager;
 using LibationFileManager;
 using LibationFileManager.Templates;
@@ -21,7 +22,7 @@ namespace FileLiberator;
 
 public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptBook>, ILicensedDownload
 {
-	public override string Name => "Download & Decrypt";
+	public override string Name => CoreStrings.Step_DownloadAndDecrypt;
 	private CancellationTokenSource? cancellationTokenSource;
 	private AudiobookDownloadBase? abDownloader;
 
@@ -58,7 +59,7 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 		try
 		{
 			if (libraryBook.Book.AudioExists)
-				return new StatusHandler { "Cannot find decrypt. Final audio file already exists" };
+				return new StatusHandler { CoreStrings.DownloadDecrypt_AlreadyExists };
 
 			DownloadValidation(libraryBook);
 
@@ -89,7 +90,7 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 				if (result.Failure is { } failure && DiskSpaceHelper.IsDiskFullException(failure))
 					ExceptionDispatchInfo.Throw(failure);
 
-				var status = new StatusHandler { "Decrypt failed" };
+				var status = new StatusHandler { CoreStrings.DownloadDecrypt_Failed };
 				if (result.Failure is not null)
 					status.AddError(result.Failure.Message);
 				return status;
@@ -417,7 +418,7 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 	private static void DownloadValidation(LibraryBook libraryBook)
 	{
 		string errorString(string field)
-			=> $"{errorTitle()}\r\nCannot download book. {field} is not known. Try re-importing the account which owns this book.";
+			=> string.Format(CoreStrings.DownloadDecrypt_FieldNotKnown, errorTitle(), field);
 
 		string errorTitle()
 		{
@@ -431,10 +432,10 @@ public class DownloadDecryptBook : AudioDecodable, IProcessable<DownloadDecryptB
 		;
 
 		if (string.IsNullOrWhiteSpace(libraryBook.Account))
-			throw new InvalidOperationException(errorString("Account"));
+			throw new InvalidOperationException(errorString(CoreStrings.DownloadDecrypt_Account));
 
 		if (string.IsNullOrWhiteSpace(libraryBook.Book.Locale))
-			throw new InvalidOperationException(errorString("Locale"));
+			throw new InvalidOperationException(errorString(CoreStrings.DownloadDecrypt_Locale));
 	}
 	#endregion
 

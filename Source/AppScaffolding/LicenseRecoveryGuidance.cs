@@ -1,6 +1,7 @@
 using AudibleApi;
 using AudibleUtilities;
 using DataLayer;
+using FileManager.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,8 +13,8 @@ public static class LicenseRecoveryGuidance
 {
 	public const string ReleasesUrl = LibationScaffolding.RepositoryUrl + "/releases/latest";
 	public const string DocumentationUrl = LibationScaffolding.WebsiteUrl + "/docs/advanced/device-registration#how-to-register-an-account-again";
-	public const string Explanation = "Audible changed something in early September 2026. This is our recommended workaround; we cannot be certain every step is necessary.";
-	public const string Fallback = "If it still fails, wait 24 to 48 hours (sometimes a few days): Audible also imposes temporary rate limits and has outages. You may still be able to play the title in Audible's app or website. If problems persist after several days, report an issue on Libation's GitHub with logs.";
+	public static string Explanation => CoreStrings.LicenseRecovery_Explanation;
+	public static string Fallback => CoreStrings.LicenseRecovery_Fallback;
 
 	public static (Locale? Locale, bool HasAdditionalMarketplaces) GetAccountContext(LibraryBook book)
 	{
@@ -45,9 +46,11 @@ public static class LicenseRecoveryGuidance
 	{
 		var steps = new List<string>();
 		if (updateStatus != VersionCheckOutcome.UpToDate)
-			steps.Add((updateStatus == VersionCheckOutcome.UpdateAvailable
-				? "Upgrade to the latest Libation: "
-				: "If you're not on the latest version, upgrade: ") + ReleasesUrl);
+			steps.Add(string.Format(
+				updateStatus == VersionCheckOutcome.UpdateAvailable
+				? CoreStrings.LicenseRecovery_UpgradeToTheLatest
+				: CoreStrings.LicenseRecovery_IfNotOnTheLatest,
+				ReleasesUrl));
 		if (cli)
 		{
 			var localeParam = string.IsNullOrWhiteSpace(locale?.Name) ? "<registration-region>" : locale.Name;
@@ -59,12 +62,11 @@ public static class LicenseRecoveryGuidance
 		}
 		else
 		{
-			var extra = hasAdditionalMarketplaces
-				? " (Your library and configured additional marketplaces under Marketplaces are preserved.)"
-				: " (This preserves your library and account configuration.)";
-			steps.Add($"Go to Settings > Accounts, uncheck the \"Signed in?\" checkbox for the affected account, and click Save.{extra}");
-			steps.Add("Scan and sign in when prompted to establish a fresh device registration.");
-			steps.Add("Retry the download (mark it Download Pending if needed).");
+			steps.Add(hasAdditionalMarketplaces
+				? CoreStrings.LicenseRecovery_UncheckSignedInMarketplaces
+				: CoreStrings.LicenseRecovery_UncheckSignedIn);
+			steps.Add(CoreStrings.LicenseRecovery_ScanAndSignIn);
+			steps.Add(CoreStrings.LicenseRecovery_RetryTheDownload);
 		}
 		return string.Join(Environment.NewLine + Environment.NewLine, steps.Select((step, index) => $"{index + 1}. {step}"));
 	}

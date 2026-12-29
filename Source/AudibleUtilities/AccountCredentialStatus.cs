@@ -1,5 +1,6 @@
 using AudibleApi.Common;
 using Dinah.Core;
+using FileManager.Resources;
 
 namespace AudibleUtilities;
 
@@ -64,7 +65,7 @@ public static class AccountCredentialStatus
 	public static string FormatAccountLabel(Account? account)
 	{
 		if (account is null)
-			return "an Audible account";
+			return CoreStrings.AccountCredentialStatus_AnAudibleAccount;
 
 		return string.IsNullOrWhiteSpace(account.AccountName) || account.AccountName.EqualsInsensitive(account.AccountId)
 			? $"'{account.AccountId}'"

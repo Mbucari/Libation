@@ -4,6 +4,7 @@ using DataLayer;
 using Dinah.Core;
 using Dinah.Core.Logging;
 using DtoImporterService;
+using FileManager.Resources;
 using FileManager;
 using LibationFileManager;
 using Newtonsoft.Json.Linq;
@@ -156,17 +157,15 @@ public static class LibraryCommands
 
 		var lines = setAside
 			.GroupBy(b => (b.Account, b.Book.Book.Locale))
-			.Select(g => $"{AccountCredentialStatus.FormatAccountLabel(g.Key.Account)}, {g.Key.Locale}: {"book".PluralizeWithCount(g.Count())}");
+			.Select(g => string.Format(
+				g.Count() == 1 ? CoreStrings.LibraryCommands_MarketplaceOneBook : CoreStrings.LibraryCommands_MarketplaceBooks,
+				AccountCredentialStatus.FormatAccountLabel(g.Key.Account),
+				g.Key.Locale,
+				g.Count()));
 
 		return new(
 			inactiveBooks.Except(setAside.Select(b => b.Book)).ToList(),
-			$"""
-			The scan found no books at all for:
-
-			{string.Join(Environment.NewLine, lines)}
-
-			Something may have gone wrong, so Libation left these books unchecked. If you no longer own them, check them yourself.
-			""");
+			string.Format(CoreStrings.LibraryCommands_NoBooksFoundFor, string.Join(Environment.NewLine, lines)));
 	}
 
 	/// <summary>

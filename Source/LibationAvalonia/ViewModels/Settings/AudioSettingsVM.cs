@@ -15,18 +15,18 @@ public class AudioSettingsVM : ViewModelBase
 {
 	private string _chapterTitleTemplate;
 	public EnumDisplay<SampleRate> SelectedSampleRate { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
-	public NAudio.Lame.EncoderQuality SelectedEncoderQuality { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
+	public EnumDisplay<NAudio.Lame.EncoderQuality> SelectedEncoderQuality { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 
 	public AvaloniaList<EnumDisplay<SampleRate>> SampleRates { get; }
 			= new(Enum.GetValues<SampleRate>()
 			.Where(r => r >= SampleRate.Hz_8000 && r <= SampleRate.Hz_48000)
 			.Select(v => new EnumDisplay<SampleRate>(v, string.Format(Strings.AudioSettingsVM_Hz, ((int)v)))));
 
-	public AvaloniaList<NAudio.Lame.EncoderQuality> EncoderQualities { get; }
+	public AvaloniaList<EnumDisplay<NAudio.Lame.EncoderQuality>> EncoderQualities { get; }
 	= new([
-		NAudio.Lame.EncoderQuality.High,
-		NAudio.Lame.EncoderQuality.Standard,
-		NAudio.Lame.EncoderQuality.Fast,
+		new(NAudio.Lame.EncoderQuality.High),
+		new(NAudio.Lame.EncoderQuality.Standard),
+		new(NAudio.Lame.EncoderQuality.Fast),
 		]);
 
 
@@ -59,7 +59,7 @@ public class AudioSettingsVM : ViewModelBase
 		SpatialAudioCodec = SpatialAudioCodecs.SingleOrDefault(s => s.Value == config.SpatialAudioCodec) ?? SpatialAudioCodecs[0];
 		FileDownloadQuality = DownloadQualities.SingleOrDefault(s => s.Value == config.FileDownloadQuality) ?? DownloadQualities[0];
 		SelectedSampleRate = SampleRates.SingleOrDefault(s => s.Value == config.MaxSampleRate) ?? SampleRates[0];
-		SelectedEncoderQuality = config.LameEncoderQuality;
+		SelectedEncoderQuality = EncoderQualities.SingleOrDefault(q => q.Value == config.LameEncoderQuality) ?? EncoderQualities[0];
 		UseWidevine = config.UseWidevine;
 		RequestSpatial = config.RequestSpatial;
 		Request_xHE_AAC = config.Request_xHE_AAC;
@@ -93,7 +93,7 @@ public class AudioSettingsVM : ViewModelBase
 		config.LameBitrate = LameBitrate;
 		config.LameVBRQuality = LameVBRQuality;
 
-		config.LameEncoderQuality = SelectedEncoderQuality;
+		config.LameEncoderQuality = SelectedEncoderQuality?.Value ?? config.LameEncoderQuality;
 		config.MaxSampleRate = SelectedSampleRate?.Value ?? config.MaxSampleRate;
 		config.FileDownloadQuality = FileDownloadQuality?.Value ?? config.FileDownloadQuality;
 		config.SpatialAudioCodec = SpatialAudioCodec?.Value ?? config.SpatialAudioCodec;
@@ -132,7 +132,7 @@ public class AudioSettingsVM : ViewModelBase
 		LameMatchSource = config.LameMatchSourceBR;
 		LameBitrate = config.LameBitrate;
 		LameVBRQuality = config.LameVBRQuality;
-		SelectedEncoderQuality = config.LameEncoderQuality;
+		SelectedEncoderQuality = EncoderQualities.SingleOrDefault(q => q.Value == config.LameEncoderQuality) ?? EncoderQualities[0];
 		SelectedSampleRate = SampleRates.SingleOrDefault(s => s.Value == config.MaxSampleRate) ?? SampleRates[0];
 		FileDownloadQuality = DownloadQualities.SingleOrDefault(s => s.Value == config.FileDownloadQuality) ?? DownloadQualities[0];
 		UseWidevine = config.UseWidevine;

@@ -1,4 +1,5 @@
 using AaxDecrypter;
+using FileManager.Resources;
 using FileManager;
 using LibationFileManager.Templates;
 using Newtonsoft.Json;
@@ -354,7 +355,7 @@ public static class ConversionSettingsTransfer
 	private static List<PendingChange> Parse(string json, ImportContext context)
 	{
 		if (string.IsNullOrWhiteSpace(json))
-			throw new InvalidConversionSettingsException("The file is empty.");
+			throw new InvalidConversionSettingsException(CoreStrings.ConversionSettings_FileIsEmpty);
 
 		JObject root;
 		try
@@ -362,11 +363,11 @@ public static class ConversionSettingsTransfer
 			using var stringReader = new StringReader(json);
 			using var jsonReader = new JsonTextReader(stringReader) { DateParseHandling = DateParseHandling.None };
 			if (JToken.ReadFrom(jsonReader, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error }) is not JObject parsedRoot)
-				throw new InvalidConversionSettingsException("The file is not a Libation conversion settings file.");
+				throw new InvalidConversionSettingsException(CoreStrings.ConversionSettings_NotASettingsFile);
 			while (jsonReader.Read())
 			{
 				if (jsonReader.TokenType != JsonToken.Comment)
-					throw new InvalidConversionSettingsException("The file contains unexpected content after the settings document.");
+					throw new InvalidConversionSettingsException(CoreStrings.ConversionSettings_UnexpectedContent);
 			}
 			root = parsedRoot;
 		}
@@ -376,20 +377,20 @@ public static class ConversionSettingsTransfer
 		}
 		catch (Newtonsoft.Json.JsonException ex)
 		{
-			throw new InvalidConversionSettingsException($"The file is not valid JSON: {ex.Message}");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_NotValidJson, ex.Message));
 		}
 
 		foreach (var property in root.Properties())
 		{
 			if (property.Name is not (FormatProperty or VersionProperty or SettingsProperty))
-				throw new InvalidConversionSettingsException($"Unknown top-level property '{property.Name}'. This is not a Libation conversion settings file.");
+				throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_UnknownTopLevelProperty, property.Name));
 		}
 
 		if (root[FormatProperty]?.Type is not JTokenType.String || (string?)root[FormatProperty] != FormatName)
-			throw new InvalidConversionSettingsException($"The file is not a Libation conversion settings file (expected \"{FormatProperty}\": \"{FormatName}\").");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_ExpectedFormat, FormatProperty, FormatName));
 
 		if (root[VersionProperty] is not JValue { Type: JTokenType.Integer } versionToken)
-			throw new InvalidConversionSettingsException($"The file is missing a valid \"{VersionProperty}\".");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MissingVersion, VersionProperty));
 		long version;
 		try
 		{
@@ -397,15 +398,15 @@ public static class ConversionSettingsTransfer
 		}
 		catch (OverflowException)
 		{
-			throw new InvalidConversionSettingsException($"The file was created by a newer version of Libation (format version {versionToken}; this version supports version {FormatVersion}).");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_NewerVersion, versionToken, FormatVersion));
 		}
 		if (version > FormatVersion)
-			throw new InvalidConversionSettingsException($"The file was created by a newer version of Libation (format version {version}; this version supports version {FormatVersion}).");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_NewerVersion, version, FormatVersion));
 		if (version != FormatVersion)
-			throw new InvalidConversionSettingsException($"Unsupported settings format version {version}. This version of Libation supports version {FormatVersion}.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_UnsupportedVersion, version, FormatVersion));
 
 		if (root[SettingsProperty] is not JObject settings)
-			throw new InvalidConversionSettingsException($"The file is missing the \"{SettingsProperty}\" object.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MissingSettings, SettingsProperty));
 
 		var changes = new List<PendingChange>();
 		var presentNames = new HashSet<string>(StringComparer.Ordinal);
@@ -425,14 +426,14 @@ public static class ConversionSettingsTransfer
 		}
 
 		if (unknownNames.Count > 0)
-			context.AddNote($"Skipped unknown setting(s): {string.Join(", ", unknownNames)}.");
+			context.AddNote(string.Format(CoreStrings.ConversionSettings_SkippedUnknown, string.Join(", ", unknownNames)));
 
 		var missingNames = SettingDefinitions
 			.Select(setting => setting.Name)
 			.Where(name => !presentNames.Contains(name))
 			.ToList();
 		if (missingNames.Count > 0)
-			context.AddNote($"Kept current values for setting(s) not in the file: {string.Join(", ", missingNames)}.");
+			context.AddNote(string.Format(CoreStrings.ConversionSettings_KeptCurrent, string.Join(", ", missingNames)));
 
 		return changes;
 	}
@@ -446,7 +447,7 @@ public static class ConversionSettingsTransfer
 			var normalized = NormalizeFolderSeparators(text);
 			if (!string.Equals(text, normalized, StringComparison.Ordinal))
 			{
-				context.AddNote($"Normalized folder separators in '{name}' to '/'.");
+				context.AddNote(string.Format(CoreStrings.ConversionSettings_NormalizedSeparators, name));
 				text = normalized;
 			}
 		}
@@ -455,7 +456,9 @@ public static class ConversionSettingsTransfer
 		{
 			var details = template is null ? "" : string.Join(" ", template.Errors);
 			throw new InvalidConversionSettingsException(
-				$"Setting '{name}' is not a valid template.{(string.IsNullOrWhiteSpace(details) ? "" : " " + details)}");
+				string.IsNullOrWhiteSpace(details)
+				? string.Format(CoreStrings.ConversionSettings_InvalidTemplate, name)
+				: string.Format(CoreStrings.ConversionSettings_InvalidTemplateDetails, name, details));
 		}
 		return text;
 	}
@@ -463,20 +466,20 @@ public static class ConversionSettingsTransfer
 	private static ReplacementCharacters ParseReplacementCharacters(JToken token, string settingName, ImportContext context)
 	{
 		if (token is not JObject obj)
-			throw new InvalidConversionSettingsException($"Setting '{settingName}' must be an object with a \"Replacement\" array.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBeObjectWithReplacement, settingName));
 
 		foreach (var property in obj.Properties())
 		{
 			if (property.Name != nameof(Replacement))
-				throw new InvalidConversionSettingsException($"Setting '{settingName}' contains unknown property '{property.Name}'.");
+				throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_UnknownProperty, settingName, property.Name));
 		}
 
 		if (obj[nameof(Replacement)] is not JArray array)
-			throw new InvalidConversionSettingsException($"Setting '{settingName}' must contain a \"Replacement\" array.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustContainReplacement, settingName));
 
 		if (array.Count < Replacement.FIXED_COUNT || array.Count > MaxReplacementEntries)
 			throw new InvalidConversionSettingsException(
-				$"Setting '{settingName}' must contain between {Replacement.FIXED_COUNT} and {MaxReplacementEntries} entries.");
+				string.Format(CoreStrings.ConversionSettings_EntryCount, settingName, Replacement.FIXED_COUNT, MaxReplacementEntries));
 
 		var fixedDefaults = ReplacementCharacters.Default(ntfs: false).Replacements;
 		var entries = new List<Replacement>(array.Count);
@@ -486,12 +489,12 @@ public static class ConversionSettingsTransfer
 		{
 			var entryName = $"{settingName}[{i}]";
 			if (array[i] is not JObject item)
-				throw new InvalidConversionSettingsException($"{entryName} must be an object.");
+				throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_EntryMustBeObject, entryName));
 
 			foreach (var property in item.Properties())
 			{
 				if (property.Name is not (nameof(Replacement.CharacterToReplace) or nameof(Replacement.ReplacementString) or nameof(Replacement.Description)))
-					throw new InvalidConversionSettingsException($"{entryName} contains unknown property '{property.Name}'.");
+					throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_EntryUnknownProperty, entryName, property.Name));
 			}
 
 			var character = ParseReplacementChar(item, entryName);
@@ -502,7 +505,7 @@ public static class ConversionSettingsTransfer
 			{
 				if (character != fixedDefaults[i].CharacterToReplace || description != fixedDefaults[i].Description)
 					throw new InvalidConversionSettingsException(
-						$"{entryName} must be the required \"{fixedDefaults[i].Description}\" replacement.");
+						string.Format(CoreStrings.ConversionSettings_EntryMustBeRequired, entryName, fixedDefaults[i].Description));
 
 				seenChars.Add(character);
 				var safeText = EnsureSafeFixedReplacement(i, character, description, replacementText, context);
@@ -511,9 +514,9 @@ public static class ConversionSettingsTransfer
 			else
 			{
 				if (character == default || char.IsControl(character))
-					throw new InvalidConversionSettingsException($"{entryName}.{nameof(Replacement.CharacterToReplace)} must be a printable character.");
+					throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBePrintable, $"{entryName}.{nameof(Replacement.CharacterToReplace)}"));
 				if (!seenChars.Add(character))
-					throw new InvalidConversionSettingsException($"{entryName}.{nameof(Replacement.CharacterToReplace)} '{character}' is listed more than once.");
+					throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_ListedTwice, $"{entryName}.{nameof(Replacement.CharacterToReplace)}", character));
 
 				if (ReplacementCharacters.ContainsInvalidFilenameChar(replacementText))
 				{
@@ -521,12 +524,12 @@ public static class ConversionSettingsTransfer
 					if (fallback is null)
 					{
 						context.AddWarning(
-							$"Replacement for character {DescribeEntry(character, description)} contains characters that cannot be used in filenames on this system and was skipped.");
+							string.Format(CoreStrings.ConversionSettings_ReplacementSkipped, DescribeEntry(character, description)));
 						continue;
 					}
 
 					context.AddWarning(
-						$"Replacement for character {DescribeEntry(character, description)} contains characters that cannot be used in filenames on this system; using {DescribeText(fallback)} instead.");
+						string.Format(CoreStrings.ConversionSettings_ReplacementChanged, DescribeEntry(character, description), DescribeText(fallback)));
 					replacementText = fallback;
 				}
 
@@ -545,7 +548,7 @@ public static class ConversionSettingsTransfer
 		var fallback = FindSafeFixedDefault(index)
 			?? (IsSafeReplacementText("_") ? "_" : string.Empty);
 		context.AddWarning(
-			$"Replacement for character {DescribeEntry(character, description)} contains characters that cannot be used in filenames on this system; using {DescribeText(fallback)} instead.");
+			string.Format(CoreStrings.ConversionSettings_ReplacementChanged, DescribeEntry(character, description), DescribeText(fallback)));
 		return fallback;
 	}
 
@@ -590,42 +593,42 @@ public static class ConversionSettingsTransfer
 		=> $"'{character}' ({description})";
 
 	private static string DescribeText(string text)
-		=> text.Length == 0 ? "(empty)" : $"'{text}'";
+		=> text.Length == 0 ? CoreStrings.ConversionSettings_EmptyText : $"'{text}'";
 
 	private static char ParseReplacementChar(JObject item, string entryName)
 	{
 		var token = item[nameof(Replacement.CharacterToReplace)]
-			?? throw new InvalidConversionSettingsException($"{entryName} is missing \"{nameof(Replacement.CharacterToReplace)}\".");
+			?? throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_EntryIsMissing, entryName, nameof(Replacement.CharacterToReplace)));
 		if (token.Type is not JTokenType.String || token.Value<string>() is not { Length: 1 } text)
-			throw new InvalidConversionSettingsException($"{entryName}.{nameof(Replacement.CharacterToReplace)} must be a single character.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBeSingleCharacter, $"{entryName}.{nameof(Replacement.CharacterToReplace)}"));
 		return text[0];
 	}
 
 	private static string ParseString(JObject obj, string name, string? owner = null)
 	{
 		var prefix = owner is null ? "" : owner + ".";
-		var token = obj[name] ?? throw new InvalidConversionSettingsException($"Missing setting '{prefix}{name}'.");
+		var token = obj[name] ?? throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MissingSetting, $"{prefix}{name}"));
 		return ParseSettingString(token, $"{prefix}{name}");
 	}
 
 	private static string ParseSettingString(JToken token, string name)
 	{
 		if (token.Type is not JTokenType.String || token.Value<string>() is not string value)
-			throw new InvalidConversionSettingsException($"Setting '{name}' must be a string.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBeString, name));
 		return value;
 	}
 
 	private static bool ParseBool(JToken token, string name)
 	{
 		if (token.Type is not JTokenType.Boolean)
-			throw new InvalidConversionSettingsException($"Setting '{name}' must be true or false.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBeBool, name));
 		return token.Value<bool>();
 	}
 
 	private static int ParseInt(JToken token, string name, int min, int max)
 	{
 		if (token.Type is not JTokenType.Integer)
-			throw new InvalidConversionSettingsException($"Setting '{name}' must be a whole number between {min} and {max}.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBeWholeNumber, name, min, max));
 
 		long value;
 		try
@@ -634,21 +637,21 @@ public static class ConversionSettingsTransfer
 		}
 		catch (OverflowException)
 		{
-			throw new InvalidConversionSettingsException($"Setting '{name}' must be a whole number between {min} and {max}.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBeWholeNumber, name, min, max));
 		}
 
 		if (value < min || value > max)
-			throw new InvalidConversionSettingsException($"Setting '{name}' must be between {min} and {max} (got {value}).");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_OutOfRange, name, min, max, value));
 		return (int)value;
 	}
 
 	private static T ParseEnum<T>(JToken token, string name) where T : struct, Enum
 	{
 		if (token.Type is not JTokenType.String || token.Value<string>() is not string text)
-			throw new InvalidConversionSettingsException($"Setting '{name}' must be one of: {string.Join(", ", Enum.GetNames<T>())}.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_MustBeOneOf, name, string.Join(", ", Enum.GetNames<T>())));
 
 		if (!Enum.GetNames<T>().Contains(text, StringComparer.Ordinal))
-			throw new InvalidConversionSettingsException($"Setting '{name}' has an unsupported value \"{text}\". Expected one of: {string.Join(", ", Enum.GetNames<T>())}.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_UnsupportedValue, name, text, string.Join(", ", Enum.GetNames<T>())));
 		return Enum.Parse<T>(text);
 	}
 
@@ -660,7 +663,7 @@ public static class ConversionSettingsTransfer
 		var supportedNames = supported.Select(r => r.ToString()).ToArray();
 
 		if (token.Type is not JTokenType.String || token.Value<string>() is not string text || !supportedNames.Contains(text, StringComparer.Ordinal))
-			throw new InvalidConversionSettingsException($"Setting '{name}' has an unsupported value. Expected one of: {string.Join(", ", supportedNames)}.");
+			throw new InvalidConversionSettingsException(string.Format(CoreStrings.ConversionSettings_UnsupportedValueExpected, name, string.Join(", ", supportedNames)));
 		return Enum.Parse<AAXClean.SampleRate>(text);
 	}
 

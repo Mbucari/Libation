@@ -26,6 +26,11 @@ namespace TemplatesTests
 
 	public static class Shared
 	{
+		// DataRow needs constants, and the app reads this text from CoreStrings
+		public const string WarningNoTags = "Should use tags. Eg: <title>";
+		public const string WarningNoChapterNumberTag = "Should include chapter number tag in template used for naming files which are split by chapter. Ie: <ch#> or <ch# 0>";
+		public const string ErrorFullPathIsInvalid = @"No colons or full paths allowed. Eg: should not start with C:\";
+
 		static Shared()
 		{
 			LibationFileManager.Configuration.CreateMockInstance().Books = Path.GetFullPath("Books");
@@ -1240,7 +1245,7 @@ namespace Templates_Folder_Tests
 		public void valid_tests(string template) => Tests(template, Win32NtAndUnix, Array.Empty<string>());
 
 		[TestMethod]
-		[DataRow([@"C:\", new[] { PlatformID.Win32NT }, Templates.ErrorFullPathIsInvalid])]
+		[DataRow([@"C:\", new[] { PlatformID.Win32NT }, ErrorFullPathIsInvalid])]
 		public void Tests(string? template, PlatformID[] platformIds, params string[] expected)
 		{
 			if (!platformIds.Contains(Environment.OSVersion.Platform))
@@ -1301,8 +1306,8 @@ namespace Templates_Folder_Tests
 		public void valid_tests(string template) => Tests(template, Array.Empty<string>());
 
 		[TestMethod]
-		[DataRow(@"no tags", NamingTemplate.WarningNoTags)]
-		[DataRow("<ch#> chapter tag", NamingTemplate.WarningNoTags)]
+		[DataRow(@"no tags", WarningNoTags)]
+		[DataRow("<ch#> chapter tag", WarningNoTags)]
 		public void Tests(string? template, params string[] expected)
 		{
 			Templates.TryGetTemplate<Templates.FolderTemplate>(template, out var folderTemplate);
@@ -1468,10 +1473,10 @@ namespace Templates_ChapterFile_Tests
 		public void valid_tests(string template) => Tests(template, null, Array.Empty<string>());
 
 		[TestMethod]
-		[DataRow(@"no tags", null, NamingTemplate.WarningNoTags, Templates.WarningNoChapterNumberTag)]
-		[DataRow(@"<id>\foo\bar", PlatformID.Win32NT, Templates.WarningNoChapterNumberTag)]
-		[DataRow(@"<id>/foo/bar", PlatformID.Unix, Templates.WarningNoChapterNumberTag)]
-		[DataRow("<chapter count> -- chapter tag but not ch# or ch_#", null, NamingTemplate.WarningNoTags, Templates.WarningNoChapterNumberTag)]
+		[DataRow(@"no tags", null, WarningNoTags, WarningNoChapterNumberTag)]
+		[DataRow(@"<id>\foo\bar", PlatformID.Win32NT, WarningNoChapterNumberTag)]
+		[DataRow(@"<id>/foo/bar", PlatformID.Unix, WarningNoChapterNumberTag)]
+		[DataRow("<chapter count> -- chapter tag but not ch# or ch_#", null, WarningNoTags, WarningNoChapterNumberTag)]
 		public void Tests(string? template, PlatformID? platformId, params string[] expected)
 		{
 			if (platformId is not null && Environment.OSVersion.Platform != platformId)

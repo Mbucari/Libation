@@ -1,4 +1,5 @@
 using AudibleApi;
+using FileManager.Resources;
 using System;
 using System.Collections.Generic;
 
@@ -9,15 +10,15 @@ namespace AudibleUtilities;
 /// </summary>
 public static class NonJsonResponseExceptionExtensions
 {
-	public const string LibraryScanFailedCaption = "Library scan failed";
+	public static string LibraryScanFailedCaption => CoreStrings.HtmlResponse_LibraryScanFailed;
 
-	private static readonly string[] ThingsToTryBullets =
+	private static string[] ThingsToTryBullets =>
 	[
-		"Scan again after a few minutes.",
-		"Sign in to Audible in a browser on the same network.",
-		"Disable VPN or proxy and scan again.",
-		"Remove and re-add the account in Libation.",
-		"If it still fails, check the log for Full body: near the error and attach it to a bug report.",
+		CoreStrings.HtmlResponse_ScanAgain,
+		CoreStrings.HtmlResponse_SignInInABrowser,
+		CoreStrings.HtmlResponse_DisableVpn,
+		CoreStrings.HtmlResponse_ReAddAccount,
+		CoreStrings.HtmlResponse_CheckTheLog,
 	];
 
 	public static IEnumerable<string> GetExplainerLines(this NonJsonResponseException ex)
@@ -25,7 +26,7 @@ public static class NonJsonResponseExceptionExtensions
 		ArgumentNullException.ThrowIfNull(ex);
 		yield return getIntro(ex);
 		yield return string.Empty;
-		yield return "Things to try:";
+		yield return CoreStrings.ThingsToTry;
 		foreach (var bullet in ThingsToTryBullets)
 			yield return "• " + bullet;
 	}
@@ -64,6 +65,6 @@ public static class NonJsonResponseExceptionExtensions
 
 	private static string getIntro(NonJsonResponseException ex)
 		=> ex.HtmlTitle is null
-			? "Audible returned an HTML page instead of the expected library data."
-			: $"Audible returned an HTML page ({ex.HtmlTitle}) instead of the expected library data.";
+			? CoreStrings.HtmlResponse_Intro
+			: string.Format(CoreStrings.HtmlResponse_IntroWithTitle, ex.HtmlTitle);
 }

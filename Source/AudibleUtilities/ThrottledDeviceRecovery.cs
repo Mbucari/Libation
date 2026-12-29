@@ -1,4 +1,5 @@
 using AudibleApi;
+using FileManager.Resources;
 using LibationFileManager;
 using System;
 using System.Collections.Generic;
@@ -97,11 +98,8 @@ public static class ThrottledDeviceRecovery
 			MarkedAccounts: markedAccounts);
 	}
 
-	public const string WidevinePromptTitle = "Widevine Re-registration Required";
-	public const string WidevinePromptMessage =
-		"In order to enable Widevine content, Libation will need to log into your accounts again with a fresh device registration.\r\n\r\n" +
-		"Do you want Libation to mark your accounts to prompt for login before the next download?\r\n\r\n" +
-		"(All of your account settings and marketplaces will be preserved.)";
+	public static string WidevinePromptTitle => CoreStrings.WidevinePrompt_Title;
+	public static string WidevinePromptMessage => CoreStrings.WidevinePrompt_Message;
 
 	/// <summary>
 	/// Sets DeviceRegistrationKind to CurrentAndroid and marks only accounts that lack Widevine-capable

@@ -1,4 +1,5 @@
 using AudibleApi.Authorization;
+using FileManager.Resources;
 
 namespace AudibleUtilities;
 
@@ -8,17 +9,17 @@ namespace AudibleUtilities;
 /// </summary>
 public static class AccountSettingsDecryptFailure
 {
-	public const string LoadErrorCaption = "Error Loading Account Settings";
+	public static string LoadErrorCaption => CoreStrings.AccountDecrypt_ErrorLoading;
 
 	public const string FaqUrl
 		= "https://getlibation.com/docs/frequently-asked-questions#docker-finds-no-new-books-failed-to-decrypt-existingaccesstoken";
 
-	private static readonly string[] ThingsToTryBullets =
+	private static string[] ThingsToTryBullets =>
 	[
-		"Keep tokens encrypted: on the machine that created the file, export the master key (Settings -> Important -> Export encryption key..., or LibationCli export-master-key libation-master.key), then copy that file into the Docker/config folder next to AccountsSettings.json (or set LIBATION_MASTER_KEY_FILE / LIBATION_MASTER_KEY).",
-		"Or convert to plaintext: Settings -> Important, uncheck \"Store authentication tokens encrypted\", convert existing tokens when prompted, then copy the updated AccountsSettings.json again.",
-		"Or re-authenticate on this machine/container with LibationCli login-external or import-account.",
-		$"Details: {FaqUrl}",
+		CoreStrings.AccountDecrypt_KeepEncrypted,
+		CoreStrings.AccountDecrypt_ConvertToPlaintext,
+		CoreStrings.AccountDecrypt_ReAuthenticate,
+		string.Format(CoreStrings.AccountDecrypt_Details, FaqUrl),
 	];
 
 	/// <summary>
@@ -57,12 +58,12 @@ public static class AccountSettingsDecryptFailure
 	{
 		ArgumentNullException.ThrowIfNull(ex);
 
-		yield return "Encrypted authentication tokens in AccountsSettings.json could not be decrypted on this machine.";
-		yield return "The encryption key is stored in the OS secret store where the tokens were encrypted (for example Windows DPAPI) and does not travel when you copy the file to Docker or another computer.";
+		yield return CoreStrings.AccountDecrypt_CouldNotDecrypt;
+		yield return CoreStrings.AccountDecrypt_KeyDoesNotTravel;
 		if (TryFindInTree(ex, out var decryptEx) && decryptEx is not null)
-			yield return $"Underlying error: {decryptEx.Message.TrimEnd('.')}.";
+			yield return string.Format(CoreStrings.AccountDecrypt_UnderlyingError, decryptEx.Message.TrimEnd('.'));
 		yield return string.Empty;
-		yield return "Things to try:";
+		yield return CoreStrings.ThingsToTry;
 		foreach (var bullet in ThingsToTryBullets)
 			yield return "• " + bullet;
 	}
@@ -78,12 +79,6 @@ public static class AccountSettingsDecryptFailure
 		ArgumentNullException.ThrowIfNull(ex);
 		ArgumentException.ThrowIfNullOrWhiteSpace(backupPath);
 
-		return $"""
-			{GetExplainerBody(ex)}
-
-			Libation created a new, empty account settings file so the app can start. You will need to re-add your Audible account(s) (or copy a plaintext AccountsSettings.json) before scanning or downloading.
-
-			The previous account settings file was archived at '{backupPath}'
-			""";
+		return string.Format(CoreStrings.AccountDecrypt_Recovered, GetExplainerBody(ex), backupPath);
 	}
 }

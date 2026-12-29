@@ -3,6 +3,7 @@ using Dinah.Core;
 using FileManager;
 using LibationUiBase;
 using LibationUiBase.Forms;
+using LibationUiBase.Resources;
 using System;
 
 namespace LibationAvalonia.Dialogs;
@@ -27,6 +28,18 @@ public partial class MessageBoxAlertAdminDialog : DialogWindow
 		this.Title = caption;
 		ExceptionMessage = ExceptionDisplay.FormatMessageAndStackTrace(exception);
 		DataContext = this;
+	}
+
+	/// <summary>
+	/// Shows the dialog's own text in the UI language. The crash handler doesn't call this and gets the English in the
+	/// XAML, because it must work even when Strings can't be loaded. See issue #2001.
+	/// </summary>
+	public void ShowInUiLanguage()
+	{
+		ReportSteps.Text = Strings.MessageBoxAlertAdminDialog_ReportSteps;
+		GithubLink.Text = Strings.MessageBoxAlertAdminDialog_GoToGithub;
+		LogsLink.Text = Strings.MessageBoxAlertAdminDialog_OpenLogFilesFolder;
+		OkButton.Content = Strings.MessageBox_OK;
 	}
 
 	private async void GoToGithub_Tapped(object sender, Avalonia.Input.TappedEventArgs e)

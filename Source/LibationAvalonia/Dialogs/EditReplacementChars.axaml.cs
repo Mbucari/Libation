@@ -131,9 +131,12 @@ public partial class EditReplacementChars : DialogWindow
 		{
 			CharacterToReplace = replacement.CharacterToReplace == default ? "" : replacement.CharacterToReplace.ToString();
 			ReplacementText = replacement.ReplacementString;
-			Description = replacement.Description;
+			Description = replacement.GetDisplayDescription();
 			Mandatory = replacement.Mandatory;
+			original = replacement;
 		}
+
+		private readonly Replacement? original;
 
 		public string ReplacementText { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
 		public string Description { get => field; set => this.RaiseAndSetIfChanged(ref field, value); }
@@ -142,7 +145,8 @@ public partial class EditReplacementChars : DialogWindow
 		public bool IsDefault => !Mandatory && string.IsNullOrEmpty(CharacterToReplace);
 		public bool Mandatory { get; }
 
+		/// <summary>An unedited description goes back as it was, so settings files don't depend on the UI language.</summary>
 		public Replacement ToReplacement()
-			=> new(Character, ReplacementText, Description) { Mandatory = Mandatory };
+			=> new(Character, ReplacementText, Description == original?.GetDisplayDescription() ? original.Description : Description) { Mandatory = Mandatory };
 	}
 }

@@ -7,6 +7,7 @@ using Avalonia.Styling;
 using Dinah.Core;
 using LibationFileManager;
 using LibationFileManager.Templates;
+using LibationUiBase;
 using LibationUiBase.Forms;
 using ReactiveUI;
 using System;
@@ -82,7 +83,8 @@ public partial class EditTemplateDialog : DialogWindow
 		{
 			config = configuration;
 			TemplateEditor = templates;
-			Description = templates.TemplateDescription;
+			// Each template class is named after its setting
+			Description = SettingsText.Label(templates.EditingTemplate.GetType().Name);
 			ListItems
 			= new AvaloniaList<Tuple<string, string, string>>(
 				TemplateEditor

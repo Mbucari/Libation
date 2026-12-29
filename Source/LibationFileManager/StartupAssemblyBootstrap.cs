@@ -195,23 +195,23 @@ public static class StartupAssemblyBootstrap
 		{
 			if (current is TypeLoadException typeLoadException)
 			{
-				if (ContainsLibationUiBaseReference(typeLoadException.TypeName)
-					|| ContainsLibationUiBaseReference(typeLoadException.Message))
+				if (ContainsSharedAssemblyReference(typeLoadException.TypeName)
+					|| ContainsSharedAssemblyReference(typeLoadException.Message))
 					return true;
 			}
 
 			if (current is ReflectionTypeLoadException reflectionTypeLoadException)
 			{
-				if (ContainsLibationUiBaseReference(reflectionTypeLoadException.Message))
+				if (ContainsSharedAssemblyReference(reflectionTypeLoadException.Message))
 					return true;
 
 				if (reflectionTypeLoadException.LoaderExceptions?.Any(e =>
-					e is not null && (ContainsLibationUiBaseReference(e.Message) || ContainsLibationUiBaseReference((e as TypeLoadException)?.TypeName))) == true)
+					e is not null && (ContainsSharedAssemblyReference(e.Message) || ContainsSharedAssemblyReference((e as TypeLoadException)?.TypeName))) == true)
 					return true;
 			}
 
 			if (current is FileLoadException { FileName: { Length: > 0 } fileName }
-				&& fileName.Contains("LibationUiBase", StringComparison.OrdinalIgnoreCase))
+				&& ContainsSharedAssemblyReference(fileName))
 				return true;
 		}
 
@@ -471,9 +471,14 @@ public static class StartupAssemblyBootstrap
 		return $"{Environment.NewLine}This install is inside {syncStatus.Description}. Sync clients replace and restore files underneath Libation, which can undo part of an upgrade by itself. Install to an ordinary local folder instead.{Environment.NewLine}";
 	}
 
-	private static bool ContainsLibationUiBaseReference(string? text)
+	/// <summary>
+	/// The Libation assemblies that startup asks for types a stale copy may lack: LibationUiBase, FileManager and
+	/// LibationFileManager.
+	/// </summary>
+	private static bool ContainsSharedAssemblyReference(string? text)
 		=> !string.IsNullOrWhiteSpace(text)
-		&& text.Contains("LibationUiBase", StringComparison.OrdinalIgnoreCase);
+		&& (text.Contains("LibationUiBase", StringComparison.OrdinalIgnoreCase)
+			|| text.Contains("FileManager", StringComparison.OrdinalIgnoreCase));
 
 	public static bool IsMissingDependencyAssembly(Exception ex)
 	{

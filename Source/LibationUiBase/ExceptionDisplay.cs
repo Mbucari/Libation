@@ -42,11 +42,7 @@ public static class ExceptionDisplay
 				if (omitted > 0)
 				{
 					sb.AppendLine();
-					sb.Append(omitted);
-					sb.Append(Strings.ExceptionDisplay_InnerException);
-					if (omitted != 1)
-						sb.Append('s');
-					sb.AppendLine(Strings.ExceptionDisplay_Omitted);
+					sb.AppendLine(string.Format(omitted == 1 ? Strings.ExceptionDisplay_OneOmitted : Strings.ExceptionDisplay_SomeOmitted, omitted));
 				}
 
 				var startTail = Math.Max(FirstInnerCount, n - TailInnerCount);

@@ -8,8 +8,10 @@ using System.Reflection;
 using AudibleApi;
 using Dinah.Core;
 using LibationFileManager;
+using FileManager.Resources;
 using LibationUiBase.Resources;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NAudio.Lame;
 
 namespace LibationUiBase.Tests;
 
@@ -31,6 +33,9 @@ public class SettingsTextTests
 		typeof(Configuration.Theme),
 	];
 
+	/// <summary>The LAME qualities Settings offers. The enum has more members, for tuning LAME itself.</summary>
+	private static readonly EncoderQuality[] EncoderQualitiesShownInTheUi = [EncoderQuality.High, EncoderQuality.Standard, EncoderQuality.Fast];
+
 	private static Dictionary<string, string> EnglishEntries(string prefix)
 		=> Strings.ResourceManager.GetResourceSet(CultureInfo.InvariantCulture, true, true)!
 			.Cast<DictionaryEntry>()
@@ -48,6 +53,7 @@ public class SettingsTextTests
 				.Where(v => !v.Equals(Configuration.KnownDirectories.None))
 				.Select(v => (Key: $"Enum_{t.Name}_{v}", English: v.GetDescription() ?? v.ToString())))
 			.Concat(DeviceRegistrationProfile.AllProfiles.Select(p => (Key: $"Enum_DeviceRegistrationKind_{p.Kind}", English: p.Description)))
+			.Concat(EncoderQualitiesShownInTheUi.Select(q => (Key: $"Enum_{nameof(EncoderQuality)}_{q}", English: q.ToString())))
 			.ToDictionary(e => e.Key, e => e.English);
 
 	[TestMethod]
@@ -57,6 +63,23 @@ public class SettingsTextTests
 	[TestMethod]
 	public void Every_enum_value_shown_in_the_ui_has_the_same_english_in_strings()
 		=> CollectionAssert.AreEquivalent(ExpectedEnums(), EnglishEntries("Enum_"));
+
+	/// <summary>GetHelpText returns nothing for a name it doesn't know, so a renamed setting would lose its tooltip silently.</summary>
+	[TestMethod]
+	public void Every_help_text_belongs_to_a_setting_or_command()
+	{
+		string[] commands = ["FindBetterQualityBooks", "LocateAudiobooks", "LocateAudiobooksDialog"];
+		var known = typeof(Configuration).GetProperties().Select(p => p.Name).Concat(commands).ToHashSet();
+		var helpTexts = CoreStrings.ResourceManager.GetResourceSet(CultureInfo.InvariantCulture, true, true)!
+			.Cast<DictionaryEntry>()
+			.Select(e => (string)e.Key)
+			.Where(key => key.StartsWith("Help_", StringComparison.Ordinal))
+			.Select(key => key["Help_".Length..])
+			.ToList();
+
+		Assert.AreNotEqual(0, helpTexts.Count);
+		CollectionAssert.AreEqual(Array.Empty<string>(), helpTexts.Where(name => !known.Contains(name)).ToList());
+	}
 
 	[TestMethod]
 	public void English_labels_read_the_same_as_their_attributes()

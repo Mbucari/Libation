@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FileManager.Resources;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -21,9 +22,9 @@ public interface ITemplate
 
 public abstract class Templates
 {
-	public const string ErrorFullPathIsInvalid = @"No colons or full paths allowed. Eg: should not start with C:\";
-	public const string WarningNoChapterNumberTag = "Should include chapter number tag in template used for naming files which are split by chapter. Ie: <ch#> or <ch# 0>";
-	public const string WarningNoIdTag = "Should include <id> (ASIN) in either the folder or file template so Libation can locate your files later.";
+	public static string ErrorFullPathIsInvalid => CoreStrings.Templates_ErrorFullPath;
+	public static string WarningNoChapterNumberTag => CoreStrings.Templates_WarningNoChapterNumber;
+	public static string WarningNoIdTag => CoreStrings.Templates_WarningNoId;
 
 	//Assigning the properties in the static constructor will require all
 	//Templates users to have a valid configuration file. To allow tests
@@ -403,7 +404,7 @@ public abstract class Templates
 
 	public class FolderTemplate : Templates, ITemplate
 	{
-		public static string Name { get; } = "Folder Template";
+		public static string Name => CoreStrings.Templates_FolderTemplate;
 		public static string Description { get; } = Configuration.GetDescription(nameof(Configuration.FolderTemplate));
 		public static string DefaultTemplate { get; } = "<title short> [<id>]";
 		public static IEnumerable<TagCollection> TagCollections { get; } = [filePropertyTags, audioFilePropertyTags, conditionalTags, folderConditionalTags, combinedConditionalTags];
@@ -422,7 +423,7 @@ public abstract class Templates
 
 	public class FileTemplate : Templates, ITemplate
 	{
-		public static string Name { get; } = "File Template";
+		public static string Name => CoreStrings.Templates_FileTemplate;
 		public static string Description { get; } = Configuration.GetDescription(nameof(Configuration.FileTemplate));
 		public static string DefaultTemplate { get; } = "<title> [<id>]";
 		public static IEnumerable<TagCollection> TagCollections { get; } = [filePropertyTags, audioFilePropertyTags, conditionalTags, combinedConditionalTags];
@@ -430,7 +431,7 @@ public abstract class Templates
 
 	public class ChapterFileTemplate : Templates, ITemplate
 	{
-		public static string Name { get; } = "Chapter File Template";
+		public static string Name => CoreStrings.Templates_ChapterFileTemplate;
 		public static string Description { get; } = Configuration.GetDescription(nameof(Configuration.ChapterFileTemplate));
 		public static string DefaultTemplate { get; } = "<title> [<id>] - <ch# 0> - <ch title>";
 		public static IEnumerable<TagCollection> TagCollections { get; }
@@ -444,7 +445,7 @@ public abstract class Templates
 
 	public class ChapterTitleTemplate : Templates, ITemplate
 	{
-		public static string Name { get; } = "Chapter Title Template";
+		public static string Name => CoreStrings.Templates_ChapterTitleTemplate;
 		public static string Description { get; } = Configuration.GetDescription(nameof(Configuration.ChapterTitleTemplate));
 		public static string DefaultTemplate => "<ch#> - <title short>: <ch title>";
 		public static IEnumerable<TagCollection> TagCollections { get; } = chapterPropertyTags.Append(conditionalTags).Append(combinedConditionalTags);
