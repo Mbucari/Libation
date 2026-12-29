@@ -55,7 +55,7 @@ public class MoveWithProgressAtomicTests
 		var ok = await new MoveWithProgress().MoveByCopyAsync(src, Dest, overwrite: false, CancellationToken.None);
 
 		Assert.IsTrue(ok);
-		CollectionAssert.AreEqual(expected, File.ReadAllBytes(Dest.FullName));
+		Assert.IsTrue(expected.AsSpan().SequenceEqual(File.ReadAllBytes(Dest.FullName)));
 		Assert.IsFalse(File.Exists(src.FullName), "source removed after a successful move");
 		Assert.AreEqual(0, PartialFiles().Length);
 	}
@@ -166,7 +166,7 @@ public class MoveWithProgressAtomicTests
 
 		Assert.IsTrue(renameAttempted);
 		Assert.IsTrue(ok);
-		CollectionAssert.AreEqual(expected, File.ReadAllBytes(Dest.FullName));
+		Assert.IsTrue(expected.AsSpan().SequenceEqual(File.ReadAllBytes(Dest.FullName)));
 		Assert.IsFalse(File.Exists(src.FullName));
 		Assert.AreEqual(0, PartialFiles().Length);
 	}
@@ -183,7 +183,7 @@ public class MoveWithProgressAtomicTests
 		var ok = await mover.MoveAsync(src.FullName, Dest.FullName, overwrite: false, CancellationToken.None);
 
 		Assert.IsTrue(ok);
-		CollectionAssert.AreEqual(expected, File.ReadAllBytes(Dest.FullName));
+		Assert.IsTrue(expected.AsSpan().SequenceEqual(File.ReadAllBytes(Dest.FullName)));
 		Assert.AreEqual(1024, reported);
 		Assert.IsFalse(File.Exists(src.FullName));
 	}

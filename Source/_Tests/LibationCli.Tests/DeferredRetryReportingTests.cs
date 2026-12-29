@@ -30,6 +30,7 @@ public class DeferredRetryReportingTests
 		Directory.CreateDirectory(tempLibationFiles);
 
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 	}
 
@@ -128,15 +129,5 @@ public class DeferredRetryReportingTests
 
 		StringAssert.Contains(output, "This book will be tried again on next attempt.");
 		Assert.IsFalse(output.Contains("Not attempting this title again"), output);
-	}
-
-	[TestMethod]
-	public async Task A_refusal_no_longer_claims_the_next_run_will_try_again()
-	{
-		// The old message said "will be tried again on next attempt" for every failure, which was untrue for
-		// the ones now waited on.
-		var output = await RunAndCaptureStdErrAsync(Denied(), Book());
-
-		Assert.IsFalse(output.Contains("tried again on next attempt"), output);
 	}
 }

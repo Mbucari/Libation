@@ -29,6 +29,7 @@ public class SearchIndexUpdateGuardTests
 
 		// A fresh Configuration resolves LibationFiles from this variable, so the index lands in the temp dir.
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 
 		SearchEngineCommands.UpdateFailed += recordFailure;

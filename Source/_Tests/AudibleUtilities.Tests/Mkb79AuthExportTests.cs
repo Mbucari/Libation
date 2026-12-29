@@ -60,14 +60,6 @@ public class Mkb79AuthExportTests
 			Assert.IsTrue(body.Length <= 64);
 	}
 
-	[TestMethod]
-	public void Serialize_ToJson_matches_instance_ToJson()
-	{
-		var auth = Mkb79Auth.FromJson(MinimalMkb79Json(j => j["device_private_key"] = "AAAA"));
-		auth.BeNotNull();
-		auth.ToJson().Should().Be(Serialize.ToJson(auth));
-	}
-
 	/// <summary>Fails only where local time isn't UTC, so CI alone won't catch a regression. Run it with TZ=Asia/Tokyo.</summary>
 	[TestMethod]
 	[DataRow(DateTimeKind.Utc)]

@@ -12,8 +12,7 @@ namespace DownloadAttemptFailureStoreTests;
 
 /// <summary>
 /// Exercises the record of refused downloads against a real SQLite database in a temp directory, which also
-/// proves the new migration applies to a fresh database and that the store's queries work on the shipping
-/// provider.
+/// proves that the store's queries work on the shipping provider.
 /// </summary>
 [TestClass]
 [DoNotParallelize]
@@ -29,6 +28,7 @@ public class DownloadAttemptFailureStoreTests
 
 		// A fresh Configuration resolves LibationFiles from this variable, so the database lands in the temp dir.
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 	}
 
@@ -69,8 +69,6 @@ public class DownloadAttemptFailureStoreTests
 		deferred[0].Reason.Should().Be("Ownership: not owned");
 		Assert.AreEqual(failedAt.UtcTicks, deferred[0].LastFailedAt.UtcTicks);
 		Assert.AreEqual(failedAt.AddDays(1).UtcTicks, deferred[0].RetryAfter.UtcTicks);
-
-		File.Exists(Path.Combine(tempLibationFiles, "LibationContext.db")).Should().BeTrue();
 	}
 
 	[TestMethod]
@@ -166,7 +164,7 @@ public class DownloadAttemptFailureStoreTests
 	public void GetAll_reports_an_unreadable_database_instead_of_claiming_there_are_no_failures()
 	{
 		Configuration.Instance.PostgresqlConnectionString
-			= "Host=127.0.0.1;Port=1;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
+			= "Host=/no-such-socket;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
 
 		Exception? thrown = null;
 		try
@@ -282,7 +280,7 @@ public class DownloadAttemptFailureStoreTests
 	{
 		// This is bookkeeping to make downloading quieter. It must never be the reason a download stops.
 		Configuration.Instance.PostgresqlConnectionString
-			= "Host=127.0.0.1;Port=1;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
+			= "Host=/no-such-socket;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
 
 		var book = Book();
 

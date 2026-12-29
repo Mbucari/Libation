@@ -284,7 +284,7 @@ public class UploadToAudiobookshelfTests
 	}
 
 	[TestMethod]
-	public async Task ProcessAsync_raises_the_no_files_found_outcome()
+	public async Task ProcessAsync_raises_and_explains_the_no_files_found_outcome()
 	{
 		var booksDirectory = CreateEmptyBooksDirectory();
 		try
@@ -294,33 +294,12 @@ public class UploadToAudiobookshelfTests
 			var sut = UploadToAudiobookshelf.Create(config);
 
 			UploadToAudiobookshelf.UploadOutcome? outcome = null;
-			sut.OutcomeDetermined += (_, e) => outcome = e.Outcome;
+			string? message = null;
+			sut.OutcomeDetermined += (_, e) => (outcome, message) = (e.Outcome, e.Message);
 
 			await sut.ProcessAsync(LibraryBookWith(LiberatedStatus.Liberated));
 
 			Assert.AreEqual(UploadToAudiobookshelf.UploadOutcome.NoFilesFound, outcome);
-		}
-		finally
-		{
-			Directory.Delete(booksDirectory, recursive: true);
-		}
-	}
-
-	[TestMethod]
-	public async Task ProcessAsync_explains_the_no_files_found_outcome()
-	{
-		var booksDirectory = CreateEmptyBooksDirectory();
-		try
-		{
-			var config = ConfiguredForAudiobookshelf();
-			config.Books = booksDirectory;
-			var sut = UploadToAudiobookshelf.Create(config);
-
-			string? message = null;
-			sut.OutcomeDetermined += (_, e) => message = e.Message;
-
-			await sut.ProcessAsync(LibraryBookWith(LiberatedStatus.Liberated));
-
 			message.Should().BeNotNull();
 		}
 		finally

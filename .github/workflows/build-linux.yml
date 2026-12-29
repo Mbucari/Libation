@@ -12,8 +12,6 @@ on:
       dotnet-version:
         type: string
         required: true
-      run-unit-tests:
-        type: boolean
       publish-r2r:
         type: boolean
       retention-days:
@@ -52,11 +50,6 @@ jobs:
         with:
           dotnet-version: ${{ inputs.dotnet-version }}
           dotnet-quality: "ga"
-
-      - name: Unit test
-        if: ${{ inputs.run-unit-tests }}
-        working-directory: ./Source
-        run: dotnet test
 
       - name: Publish
         id: publish

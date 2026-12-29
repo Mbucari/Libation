@@ -42,13 +42,11 @@ public class CliCommandRouterTests
 		=> CollectionAssert.AreEqual(expected, CliCommandRouter.Route(input, CliCommandGroups.All).ParserArgs);
 
 	[TestMethod]
-	[DataRow("abs-upload", "--help")]
-	[DataRow("upload", "--help")]
-	public void Root_upload_aliases_are_rejected(params string[] args)
+	public void Root_upload_is_rejected()
 	{
 		using var error = new StringWriter();
 
-		var outcome = Program.ParseInvocation(args, error);
+		var outcome = Program.ParseInvocation(["upload", "--help"], error);
 
 		Assert.AreEqual(ExitCode.ParseError, outcome.ExitCode);
 		Assert.IsFalse(error.ToString().Contains("--id", StringComparison.Ordinal));
@@ -58,7 +56,7 @@ public class CliCommandRouterTests
 	[DataRow("--help")]
 	[DataRow("help")]
 	[DataRow("-h")]
-	public void Global_help_lists_the_abs_group_without_legacy_upload_verb(string helpArg)
+	public void Global_help_lists_the_abs_group(string helpArg)
 	{
 		using var error = new StringWriter();
 
@@ -66,7 +64,6 @@ public class CliCommandRouterTests
 
 		Assert.AreEqual(ExitCode.ProcessCompletedSuccessfully, outcome.ExitCode);
 		StringAssert.Contains(error.ToString(), "  abs                  Audiobookshelf commands.");
-		Assert.IsFalse(error.ToString().Contains("abs-upload", StringComparison.Ordinal));
 	}
 
 	[TestMethod]

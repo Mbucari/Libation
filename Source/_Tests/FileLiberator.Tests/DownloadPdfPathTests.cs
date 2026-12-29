@@ -29,6 +29,7 @@ public class DownloadPdfPathTests
 		Directory.CreateDirectory(booksDir);
 
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		var config = Configuration.CreateMockInstance();
 		config.Books = booksDir;
 

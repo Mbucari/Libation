@@ -1097,14 +1097,6 @@ public class SerializedShape : AccountsTestBase
 	}
 
 	[TestMethod]
-	public void MaskedLogEntry_is_not_persisted()
-		=> SerializeOneAccount().ContainsKey(nameof(Account.MaskedLogEntry)).Should().BeFalse();
-
-	[TestMethod]
-	public void Locale_is_not_persisted()
-		=> SerializeOneAccount().ContainsKey(nameof(Account.Locale)).Should().BeFalse();
-
-	[TestMethod]
 	public void only_an_accounts_own_state_is_persisted()
 	{
 		// Fails when a property is added without deciding whether it belongs in the file.

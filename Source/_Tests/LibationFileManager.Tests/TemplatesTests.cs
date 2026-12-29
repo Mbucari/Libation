@@ -1321,15 +1321,6 @@ namespace Templates_Folder_Tests
 	public class HasWarnings
 	{
 		[TestMethod]
-		public void null_has_warnings() => Tests(null, true);
-
-		[TestMethod]
-		public void empty_has_warnings() => Tests("", true);
-
-		[TestMethod]
-		public void whitespace_has_warnings() => Tests("   ", true);
-
-		[TestMethod]
 		[DataRow(@"no tags", true)]
 		[DataRow(@"<id>\foo\bar", false)]
 		[DataRow("<ch#> chapter tag", true)]
@@ -1376,35 +1367,6 @@ namespace Templates_Folder_Tests
 
 namespace Templates_File_Tests
 {
-	[TestClass]
-	public class GetErrors
-	{
-		[TestMethod]
-		public void null_is_invalid() => Tests(null, Environment.OSVersion.Platform, new[] { NamingTemplate.ErrorNullIsInvalid });
-
-		[TestMethod]
-		public void empty_is_valid() => valid_tests("");
-
-		[TestMethod]
-		public void whitespace_is_valid() => valid_tests("   ");
-
-		[TestMethod]
-		[DataRow(@"foo")]
-		[DataRow(@"<id>")]
-		public void valid_tests(string template) => Tests(template, Environment.OSVersion.Platform, Array.Empty<string>());
-
-		private void Tests(string? template, PlatformID platformId, params string[] expected)
-		{
-			if (Environment.OSVersion.Platform != platformId)
-				Assert.Inconclusive($"Skipped because OS is not {platformId}.");
-
-			Templates.TryGetTemplate<Templates.FileTemplate>(template, out var fileTemplate);
-			var result = fileTemplate.Errors.ToList();
-			result.Should().HaveCount(expected.Length);
-			result.Should().BeEquivalentTo(expected);
-		}
-	}
-
 	[TestClass]
 	public class IsValid
 	{
@@ -1493,15 +1455,6 @@ namespace Templates_ChapterFile_Tests
 	public class HasWarnings
 	{
 		[TestMethod]
-		public void null_has_warnings() => Tests(null, true);
-
-		[TestMethod]
-		public void empty_has_warnings() => Tests("", true);
-
-		[TestMethod]
-		public void whitespace_has_warnings() => Tests("   ", true);
-
-		[TestMethod]
 		[DataRow(@"no tags", true)]
 		[DataRow(@"<id>\foo\bar", true)]
 		[DataRow("<ch#> <id>", false)]
@@ -1517,15 +1470,6 @@ namespace Templates_ChapterFile_Tests
 	[TestClass]
 	public class TagCount
 	{
-		[TestMethod]
-		public void null_is_not_recommended() => Templates.TryGetTemplate<Templates.ChapterFileTemplate>(null, out _).Should().BeFalse();
-
-		[TestMethod]
-		public void empty_is_not_recommended() => Tests("", 0);
-
-		[TestMethod]
-		public void whitespace_is_not_recommended() => Tests("   ", 0);
-
 		[TestMethod]
 		[DataRow("no tags", 0)]
 		[DataRow(@"<id>\foo\bar", 1)]

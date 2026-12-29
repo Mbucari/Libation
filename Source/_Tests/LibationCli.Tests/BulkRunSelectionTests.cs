@@ -35,6 +35,7 @@ public class BulkRunSelectionTests
 		Directory.CreateDirectory(tempLibationFiles);
 
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 
 		originalOut = Console.Out;

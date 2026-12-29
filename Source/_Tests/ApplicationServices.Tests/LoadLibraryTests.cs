@@ -22,6 +22,7 @@ public class LoadLibraryTests
 		Directory.CreateDirectory(directory);
 		previousDirectory = Environment.GetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR);
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, directory);
+		MigratedDatabase.CreateIn(directory);
 		Configuration.CreateMockInstance();
 
 		var (shared, second, narrator) = (new Contributor("Shared Author", "A1"), new Contributor("Second Author"), new Contributor("Narrator"));

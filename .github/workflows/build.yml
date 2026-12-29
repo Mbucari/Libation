@@ -16,7 +16,7 @@ on:
         required: true
       run-unit-tests:
         type: boolean
-        description: "Whether to run unit tests prior to publishing."
+        description: "Whether to run the unit tests, once per operating system."
       publish-r2r:
         type: boolean
         description: "Whether to publish assemblies as ReadyToRun."
@@ -53,13 +53,49 @@ permissions:
   contents: read
 
 jobs:
+  # The tests don't depend on the architecture or package being built, so they run once per operating
+  # system next to the builds, not again in each of them.
+  test:
+    if: ${{ inputs.run-unit-tests }}
+    name: "test (${{ matrix.os }})"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: ${{ inputs.dotnet-version }}
+          dotnet-quality: "ga"
+
+      # The runner's C: drive, where packages and temp files go by default, is much slower than D:.
+      - name: Keep NuGet packages and temp files on D
+        if: ${{ runner.os == 'Windows' }}
+        run: |
+          echo "NUGET_PACKAGES=$env:RUNNER_TEMP/nuget" >> $env:GITHUB_ENV
+          echo "TEMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+          echo "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+
+      - name: Restore
+        working-directory: ./Source
+        run: dotnet restore
+
+      - name: Unit test
+        working-directory: ./Source
+        run: dotnet test --no-restore
+
   windows:
     if: ${{ inputs.build-windows }}
     uses: ./.github/workflows/build-windows.yml
     with:
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
-      run-unit-tests: ${{ inputs.run-unit-tests }}
       publish-r2r: ${{ inputs.publish-r2r }}
       build-installer: ${{ inputs.release }}
       retention-days: ${{ inputs.retention-days }}
@@ -73,7 +109,6 @@ jobs:
     with:
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
-      run-unit-tests: ${{ inputs.run-unit-tests }}
       publish-r2r: ${{ inputs.publish-r2r }}
       retention-days: ${{ inputs.retention-days }}
       architecture: ${{ matrix.architecture }}
@@ -94,7 +129,6 @@ jobs:
     with:
       libation-version: ${{ inputs.libation-version }}
       dotnet-version: ${{ inputs.dotnet-version }}
-      run-unit-tests: ${{ inputs.run-unit-tests }}
       publish-r2r: ${{ inputs.publish-r2r }}
       retention-days: ${{ inputs.retention-days }}
       architecture: ${{ matrix.architecture }}
