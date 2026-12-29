@@ -116,23 +116,31 @@ public class DirectoryCreatorTests
 	{
 		var path = NewPath();
 		var dead = Path.Combine(path, "dead");
+		using var reached = new ManualResetEventSlim();
 		using var answer = new ManualResetEventSlim();
 		var asked = 0;
 		void find(string p)
 		{
 			if (!DirectoryCreator.IsSameOrInside(p, dead)) return;
 			Interlocked.Increment(ref asked);
+			reached.Set();
 			answer.Wait();
 		}
-		bool isNotResponding(string p) => DirectoryCreator.IsNotResponding(p, Timeout, _ => { }, find);
+		bool isNotResponding(string p, TimeSpan timeout) => DirectoryCreator.IsNotResponding(p, timeout, _ => { }, find);
 
-		Assert.IsTrue(isNotResponding(Path.Combine(dead, "one", "1.m4b")));
-		Assert.IsTrue(isNotResponding(Path.Combine(dead, "two", "2.m4b")));
+		// A busy computer can take longer than Timeout to get to the dead folder, so wait for that first
+		var first = Task.Run(() => isNotResponding(Path.Combine(dead, "one", "1.m4b"), LongTimeout));
+		Assert.IsTrue(reached.Wait(LongTimeout));
+
+		Assert.IsTrue(isNotResponding(Path.Combine(dead, "one", "1.m4b"), Timeout));
+		Assert.IsTrue(isNotResponding(Path.Combine(dead, "two", "2.m4b"), Timeout));
 		Assert.AreEqual(1, asked);
-		Assert.IsFalse(isNotResponding(Path.Combine(path, "alive", "3.m4b")));
+		Assert.IsFalse(isNotResponding(Path.Combine(path, "alive", "3.m4b"), LongTimeout));
+		Assert.IsFalse(first.IsCompleted);
 
 		answer.Set();
 		Assert.IsTrue(DirectoryCreator.WhenAnswered(dead).Wait(LongTimeout));
+		Assert.IsFalse(first.GetAwaiter().GetResult(), "it has answered in time");
 	}
 
 	[TestMethod]
