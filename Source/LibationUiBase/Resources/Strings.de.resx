@@ -1058,14 +1058,8 @@ Bibliotheksscan nicht gefunden wurde</value>
     <value>System</value>
     <comment>Configuration.Theme.System. The English must match its [Description], or its name if it has none.</comment>
   </data>
-  <data name="ExceptionDisplay_InnerException" xml:space="preserve">
-    <value> InnerException</value>
-  </data>
   <data name="ExceptionDisplay_InnerException2" xml:space="preserve">
     <value>InnerException: </value>
-  </data>
-  <data name="ExceptionDisplay_Omitted" xml:space="preserve">
-    <value> ausgelassen.</value>
   </data>
   <data name="ExceptionDisplay_OneOmitted" xml:space="preserve">
     <value>{0} InnerException ausgelassen.</value>
@@ -3460,8 +3454,20 @@ Libation löschen</value>
   <data name="TrashBinUi_TrashBin2" xml:space="preserve">
     <value>Papierkorb</value>
   </data>
-  <data name="UiLanguage_SystemDefault" xml:space="preserve">
-    <value>Systemstandard</value>
+  <data name="UiLanguage_RestartCaption" xml:space="preserve">
+    <value>Sprache geändert</value>
+  </data>
+  <data name="UiLanguage_RestartLater" xml:space="preserve">
+    <value>Libation wechselt beim nächsten Start zu {0}. Ein Neustart ist gerade nicht möglich, weil die Warteschlange noch läuft.</value>
+    <comment>{0} = the language's own name, such as Deutsch</comment>
+  </data>
+  <data name="UiLanguage_RestartNow" xml:space="preserve">
+    <value>Libation muss neu starten, um zu {0} zu wechseln. Jetzt neu starten?</value>
+    <comment>{0} = the language's own name, such as Deutsch</comment>
+  </data>
+  <data name="UiLanguage_SystemDefaultWithLanguage" xml:space="preserve">
+    <value>Systemstandard ({0})</value>
+    <comment>{0} = the own name of the language that the system setting leads to, such as English</comment>
   </data>
   <data name="UpgradeNotificationDialog_DonTRemindMeAboutThis" xml:space="preserve">
     <value>Nicht mehr an diese
