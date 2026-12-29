@@ -253,7 +253,7 @@ static class Program
 
 		if (!setup.RunSetupIfNeededAsync().GetAwaiter().GetResult())
 		{
-			MessageBox.Show("Initial set up cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			MessageBox.Show("Initial setup cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 			Application.Exit();
 			Environment.Exit(-1);
 		}

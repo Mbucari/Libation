@@ -180,7 +180,7 @@ public partial class BookRecordsDialog : Form
 		catch (Exception ex)
 		{
 			Serilog.Log.Error(ex, ex.Message);
-			MessageBox.Show(this, $"Libation was unable to to reload records", "Reload Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			MessageBox.Show(this, $"Libation was unable to reload records", "Reload Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally { setControlEnabled(sender, true); }
 	}
@@ -236,7 +236,7 @@ public partial class BookRecordsDialog : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBoxLib.ShowAdminAlert(this, "Error attempting to export your library.", "Error exporting", ex);
+			MessageBoxLib.ShowAdminAlert(this, "Error attempting to export book records.", "Error exporting", ex);
 		}
 	}
 

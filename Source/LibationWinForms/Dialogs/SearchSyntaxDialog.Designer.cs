@@ -64,7 +64,7 @@
 			label1.Name = "label1";
 			label1.Size = new System.Drawing.Size(410, 30);
 			label1.TabIndex = 0;
-			label1.Text = "Full Lucene query syntax is supported\r\nFields with similar names are synomyns (eg: Author, Authors, AuthorNames)";
+			label1.Text = "Full Lucene query syntax is supported\r\nFields with similar names are synonyms (eg: Author, Authors, AuthorNames)";
 			// 
 			// label2
 			// 
