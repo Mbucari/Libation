@@ -74,6 +74,11 @@ jobs:
           dotnet-version: ${{ inputs.dotnet-version }}
           dotnet-quality: "ga"
 
+      # The runner's C: drive, where the packages go by default, is much slower than D:.
+      - name: Unpack NuGet packages on D
+        if: ${{ runner.os == 'Windows' }}
+        run: echo "NUGET_PACKAGES=$env:RUNNER_TEMP/nuget" >> $env:GITHUB_ENV
+
       - name: Restore
         working-directory: ./Source
         run: dotnet restore
