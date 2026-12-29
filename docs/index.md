@@ -14,6 +14,7 @@ Platform-specific installation guides:
 - **[Linux Installation](/docs/installation/linux)** - Install Libation on Linux (includes [Snap](/docs/installation/linux#snap) notes)
 - **[Mac Installation](/docs/installation/mac)** - Install Libation on macOS
 - **[Docker Installation](/docs/installation/docker)** - Run Libation in a Docker container
+- **[Verifying Downloads](/docs/installation/verify-downloads)** - Check release downloads against the SHA-256 manifest
 
 ## Features
 

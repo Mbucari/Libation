@@ -98,6 +98,30 @@ jobs:
           path: artifacts
           pattern: "Libation-Classic.*"
           merge-multiple: true
+          
+      - name: Generate SHA-256 checksums
+        working-directory: artifacts
+        run: |
+          find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -printf '%f\0' \
+            | LC_ALL=C sort -z \
+            | xargs -0 -r sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          
+      - name: Sign SHA-256 checksums
+        if: ${{ env.PGP_SIGNING_KEY != '' && env.PGP_SIGNING_KEY_PASSPHRASE != '' }}
+        working-directory: artifacts
+        env:
+          PGP_SIGNING_KEY: ${{ secrets.PGP_SIGNING_KEY }}
+          PGP_SIGNING_KEY_PASSPHRASE: ${{ secrets.PGP_SIGNING_KEY_PASSPHRASE }}
+        run: |
+          if ! command -v gpg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq gnupg
+          fi
+          printf '%s\n' "$PGP_SIGNING_KEY" | gpg --batch --import
+          printf '%s' "$PGP_SIGNING_KEY_PASSPHRASE" | gpg --batch --yes \
+            --pinentry-mode loopback --passphrase-fd 0 \
+            --armor --detach-sign SHA256SUMS.txt
 
       - name: Release
         id: release

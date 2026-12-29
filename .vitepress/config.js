@@ -24,6 +24,19 @@ export default defineConfig({
         ignored: ["**/Source/**", "**/.vs/**", "**/bin/**", "**/obj/**"],
       },
     },
+    plugins: [
+      {
+        name: 'serve-asc-as-text',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url?.endsWith('.asc')) {
+              res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+            }
+            next()
+          })
+        }
+      }
+    ]
   },
   title: "Libation",
   description:
@@ -80,6 +93,10 @@ export default defineConfig({
           { text: "Linux", link: "/docs/installation/linux" },
           { text: "Mac", link: "/docs/installation/mac" },
           { text: "Docker", link: "/docs/installation/docker" },
+          {
+            text: "Verifying Downloads",
+            link: "/docs/installation/verify-downloads",
+          },
         ],
       },
       {
