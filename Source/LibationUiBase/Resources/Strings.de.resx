@@ -1,0 +1,3731 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutDialog_AboutLibation" xml:space="preserve">
+    <value>Über Libation</value>
+  </data>
+  <data name="AboutDialog_Acknowledgements" xml:space="preserve">
+    <value>Danksagung</value>
+  </data>
+  <data name="AboutDialog_AdditionalContributionsBy" xml:space="preserve">
+    <value>Weitere Beiträge von:</value>
+  </data>
+  <data name="AboutDialog_CheckForUpgrade" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="AboutDialog_Donate" xml:space="preserve">
+    <value>Spenden</value>
+  </data>
+  <data name="AboutDialog_IncludePreReleases" xml:space="preserve">
+    <value>Vorabversionen einbeziehen</value>
+  </data>
+  <data name="AboutDialog_IncludePreReleasesTip" xml:space="preserve">
+    <value>Bei dieser Suche auch Vorabversionen (Alphas, Betas und Release Candidates) berücksichtigen, ohne die Einstellungen zu ändern.</value>
+  </data>
+  <data name="AboutDialog_LibationIsUpToDateCheck" xml:space="preserve">
+    <value>Libation ist auf dem neuesten Stand. Erneut suchen.</value>
+  </data>
+  <data name="AboutDialog_LibationV" xml:space="preserve">
+    <value>Libation {0} v{1}</value>
+    <comment>{0} = AppScaffolding.LibationScaffolding.Variety, {1} = AppScaffolding.LibationScaffolding.BuildVersion</comment>
+  </data>
+  <data name="AboutDialog_NewerPreReleaseAvailable" xml:space="preserve">
+    <value>Eine neuere Vorabversion (v{0}) ist verfügbar. Aktiviere „{1}“ und suche erneut, um sie zu sehen.</value>
+    <comment>{0} = pre-release version number, {1} = AboutDialog_IncludePreReleases</comment>
+  </data>
+  <data name="AboutDialog_UnableToCheckForUpdatesTry" xml:space="preserve">
+    <value>Die Suche nach Updates ist fehlgeschlagen. Versuche es später erneut.</value>
+  </data>
+  <data name="AboutDialog_VersionIsAvailable" xml:space="preserve">
+    <value>Version {0:3} ist verfügbar</value>
+    <comment>{0} = p.LatestRelease</comment>
+  </data>
+  <data name="AboutDialog_ViewReleaseNotes" xml:space="preserve">
+    <value>Versionshinweise anzeigen</value>
+  </data>
+  <data name="AccountsDialog_AccountHasNotBeenAuthenticatedYet" xml:space="preserve">
+    <value>Das Konto wurde noch nicht authentifiziert. Starte einen Scan, um dich anzumelden.</value>
+  </data>
+  <data name="AccountsDialog_AccountIdCannotBeBlankPlease" xml:space="preserve">
+    <value>Die Konto-ID darf nicht leer sein. Bitte gib für alle Konten eine Konto-ID ein.</value>
+  </data>
+  <data name="AccountsDialog_AccountIsSignedInWithCurrent" xml:space="preserve">
+    <value>Das Konto ist mit aktuellen Anmeldedaten angemeldet. Entferne das Häkchen und speichere, um beim nächsten Scannen oder Befreien eine neue Anmeldung zu verlangen.</value>
+  </data>
+  <data name="AccountsDialog_AccountIsSignedInWithLegacy" xml:space="preserve">
+    <value>Das Konto ist mit veralteten Anmeldedaten angemeldet. Entferne das Häkchen und speichere, um beim nächsten Scannen oder Befreien auf moderne Anmeldedaten umzusteigen.</value>
+  </data>
+  <data name="AccountsDialog_AccountNicknameOptional" xml:space="preserve">
+    <value>Kontobezeichnung
+(optional)</value>
+  </data>
+  <data name="AccountsDialog_AccountNotAuthenticated" xml:space="preserve">
+    <value>Konto nicht authentifiziert</value>
+  </data>
+  <data name="AccountsDialog_AccountRequiresAFreshSignIn" xml:space="preserve">
+    <value>Das Konto erfordert eine neue Anmeldung. Setze das Häkchen und speichere, um die bestehende Registrierung zu behalten.</value>
+  </data>
+  <data name="AccountsDialog_AnErrorOccurredWhileExportingAccount" xml:space="preserve">
+    <value>Beim Exportieren des Kontos ist ein Fehler aufgetreten:&#xD;
+{0}</value>
+    <comment>{0} = account.AccountName</comment>
+  </data>
+  <data name="AccountsDialog_AnErrorOccurredWhileImportingAn" xml:space="preserve">
+    <value>Beim Importieren eines Kontos ist ein Fehler aufgetreten. Datei:&#xD;
+{0}&#xD;
+&#xD;
+Ist die Datei verschlüsselt?</value>
+    <comment>{0} = selectedFile</comment>
+  </data>
+  <data name="AccountsDialog_AudibleAccounts" xml:space="preserve">
+    <value>Audible-Konten</value>
+  </data>
+  <data name="AccountsDialog_AudibleEmailLogin" xml:space="preserve">
+    <value>Audible-
+E-Mail/Login</value>
+  </data>
+  <data name="AccountsDialog_AuthenticateThisAccountEGLibrary" xml:space="preserve">
+    <value>Authentifiziere dieses Konto (z. B. durch einen Bibliotheksscan), bevor du es nach audible-cli exportierst.</value>
+  </data>
+  <data name="AccountsDialog_BlankAccount" xml:space="preserve">
+    <value>Konto fehlt</value>
+  </data>
+  <data name="AccountsDialog_BlankRegion" xml:space="preserve">
+    <value>Region fehlt</value>
+  </data>
+  <data name="AccountsDialog_CannotAddDuplicateAccount" xml:space="preserve">
+    <value>Konto kann nicht doppelt hinzugefügt werden</value>
+  </data>
+  <data name="AccountsDialog_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="AccountsDialog_ErrorAttemptingToSaveAccounts" xml:space="preserve">
+    <value>Fehler beim Speichern der Konten</value>
+  </data>
+  <data name="AccountsDialog_ErrorExportingAccount" xml:space="preserve">
+    <value>Fehler beim Exportieren des Kontos</value>
+  </data>
+  <data name="AccountsDialog_ErrorImportingAccount" xml:space="preserve">
+    <value>Fehler beim Importieren des Kontos</value>
+  </data>
+  <data name="AccountsDialog_ErrorSavingAccounts" xml:space="preserve">
+    <value>Fehler beim Speichern der Konten</value>
+  </data>
+  <data name="AccountsDialog_Export" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="AccountsDialog_ExportAccountAuthorizationToAudibleCli" xml:space="preserve">
+    <value>Kontoautorisierung nach audible-cli exportieren</value>
+  </data>
+  <data name="AccountsDialog_ImportFromAudibleCli" xml:space="preserve">
+    <value>Aus audible-cli importieren</value>
+  </data>
+  <data name="AccountsDialog_IncludeInLibraryScan" xml:space="preserve">
+    <value>Beim Scan
+berücksichtigen?</value>
+  </data>
+  <data name="AccountsDialog_InvalidImportFile" xml:space="preserve">
+    <value>Ungültige Importdatei.</value>
+  </data>
+  <data name="AccountsDialog_JSONFilesJson" xml:space="preserve">
+    <value>JSON-Dateien (*.json)</value>
+  </data>
+  <data name="AccountsDialog_Locale" xml:space="preserve">
+    <value>Region</value>
+  </data>
+  <data name="AccountsDialog_Marketplaces" xml:space="preserve">
+    <value>Marktplätze</value>
+  </data>
+  <data name="AccountsDialog_PleaseSelectALocaleIE" xml:space="preserve">
+    <value>Bitte wähle für alle Konten eine Region aus.</value>
+  </data>
+  <data name="AccountsDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="AccountsDialog_SaveSoverImage" xml:space="preserve">
+    <value>Konto exportieren</value>
+  </data>
+  <data name="AccountsDialog_SelectTheAudibleCliAccountJson" xml:space="preserve">
+    <value>Wähle die audible-cli-Datei [Konto].json aus</value>
+  </data>
+  <data name="AccountsDialog_SignedIn" xml:space="preserve">
+    <value>Angemeldet?</value>
+  </data>
+  <data name="AccountsDialog_Success" xml:space="preserve">
+    <value>Erfolgreich!</value>
+  </data>
+  <data name="AccountsDialog_SuccessfullyExportedTo" xml:space="preserve">
+    <value>{0} wurde erfolgreich exportiert nach&#xD;
+&#xD;
+{1}</value>
+    <comment>{0} = account.AccountName, {1} = selectedFile</comment>
+  </data>
+  <data name="AccountsDialog_ThisAccountHasnTBeenAuthenticated" xml:space="preserve">
+    <value>Dieses Konto wurde noch nicht authentifiziert. Scanne zuerst deine Bibliothek, um dich bei deinem Konto anzumelden, und versuche den Export dann erneut.</value>
+  </data>
+  <data name="AccountsDialog_UnsavedChanges" xml:space="preserve">
+    <value>Nicht gespeicherte Änderungen</value>
+  </data>
+  <data name="AccountsDialog_YouHaveUnsavedChangesCloseWithout" xml:space="preserve">
+    <value>Es gibt nicht gespeicherte Änderungen. Ohne Speichern schließen?</value>
+  </data>
+  <data name="App_AboutLibation" xml:space="preserve">
+    <value>Über Libation</value>
+  </data>
+  <data name="App_Cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="App_ErrorLoadingLibrary" xml:space="preserve">
+    <value>Fehler beim Laden der Bibliothek</value>
+  </data>
+  <data name="App_InitialSetUpCancelled" xml:space="preserve">
+    <value>Die Ersteinrichtung wurde abgebrochen.</value>
+  </data>
+  <data name="App_LibationCouldNotLoadYourLibrary" xml:space="preserve">
+    <value>Libation konnte deine Bibliothek nicht laden. Die Bibliotheksansicht bleibt deshalb in dieser Sitzung leer. Ein Neustart von Libation behebt das Problem möglicherweise. Wenn es weiterhin auftritt, sind vielleicht deine Bibliotheksdatenbank oder der Arbeitsspeicher oder Datenträger deines Computers beschädigt.</value>
+  </data>
+  <data name="App_LibationIsAlreadyRunning" xml:space="preserve">
+    <value>Libation läuft bereits</value>
+  </data>
+  <data name="App_LibationIsAlreadyRunningPleaseUse" xml:space="preserve">
+    <value>Libation läuft bereits.&#xD;
+&#xD;
+Bitte verwende das bereits geöffnete Libation-Fenster. Wenn mehrere Instanzen von Libation gleichzeitig auf denselben Ordner zugreifen, kann deine Bibliothek beschädigt werden.</value>
+  </data>
+  <data name="AudibleAppLinkMessage_AudibleUsernamesCantSignIn" xml:space="preserve">
+    <value>Mit einem Audible-Benutzernamen kannst du dich auf dieser Seite nicht anmelden. Sie akzeptiert nur Amazon-Konten.&#xD;
+&#xD;
+Schließe dieses Fenster, öffne Einstellungen &gt; Konten und setze die Region dieses Kontos auf die passende pre-amazon-Region (pre-amazon - us, pre-amazon - uk oder pre-amazon - germany). Trage deinen Audible-Benutzernamen unter „Audible-E-Mail/Login“ ein. Scanne die Bibliothek dann erneut.</value>
+    <comment>Keep the locale names (pre-amazon - us, ...) as they are, since the Locale list shows them untranslated. Write "Audible email/login" as AccountsDialog_AudibleEmailLogin is translated, on one line.</comment>
+  </data>
+  <data name="AudibleAppLinkMessage_ChangeTheAccountsLocaleTo" xml:space="preserve">
+    <value>Region des Kontos ändern, um die Anmeldung zu wechseln</value>
+  </data>
+  <data name="AudibleAppLinkMessage_ThisPageOnlyAcceptsAudible" xml:space="preserve">
+    <value>Diese Seite akzeptiert nur Audible-Benutzernamen.&#xD;
+&#xD;
+Um dich mit einem Amazon-Konto anzumelden, schließe dieses Fenster, öffne Einstellungen &gt; Konten und wähle für dieses Konto eine Region, die nicht mit pre-amazon beginnt. Scanne die Bibliothek dann erneut.</value>
+    <comment>Keep "pre-amazon" as it is, since the Locale list shows the locale names untranslated.</comment>
+  </data>
+  <data name="AudioSettingsVM_Hz" xml:space="preserve">
+    <value>{0:N0} Hz</value>
+    <comment>{0} = ((int)v)</comment>
+  </data>
+  <data name="Audio_AudiobookFixUps" xml:space="preserve">
+    <value>Hörbuch-Korrekturen</value>
+  </data>
+  <data name="Audio_Bitrate" xml:space="preserve">
+    <value>Bitrate</value>
+  </data>
+  <data name="Audio_DownloadClipsNotesAndBookmarksAs" xml:space="preserve">
+    <value>Clips, Notizen und Lesezeichen herunterladen als</value>
+  </data>
+  <data name="Audio_DownloadMyBooksAsMP3Files" xml:space="preserve">
+    <value>Meine Bücher als .MP3-Dateien herunterladen (bei Bedarf umwandeln)</value>
+  </data>
+  <data name="Audio_DownloadMyBooksInTheOriginal" xml:space="preserve">
+    <value>Meine Bücher im originalen Audioformat herunterladen (verlustfrei)</value>
+  </data>
+  <data name="Audio_DownsampleToMonoRecommended" xml:space="preserve">
+    <value>Auf Mono heruntermischen? (Empfohlen)</value>
+  </data>
+  <data name="Audio_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Audio_EncoderQuality" xml:space="preserve">
+    <value>Encoder-Qualität:</value>
+  </data>
+  <data name="Audio_Higher" xml:space="preserve">
+    <value>Höher</value>
+  </data>
+  <data name="Audio_Kbps" xml:space="preserve">
+    <value> kbit/s</value>
+  </data>
+  <data name="Audio_Lower" xml:space="preserve">
+    <value>Niedriger</value>
+  </data>
+  <data name="Audio_MatchSourceBitrate" xml:space="preserve">
+    <value>Bitrate der Quelle übernehmen?</value>
+  </data>
+  <data name="Audio_MaxAudioSampleRate" xml:space="preserve">
+    <value>Maximale Abtastrate:</value>
+  </data>
+  <data name="Audio_Mp3EncodingOptions" xml:space="preserve">
+    <value>MP3-Kodierungsoptionen</value>
+  </data>
+  <data name="Audio_Quality" xml:space="preserve">
+    <value>Qualität</value>
+  </data>
+  <data name="Audio_RestrictEncoderToConstantBitrate" xml:space="preserve">
+    <value>Encoder auf konstante Bitrate beschränken?</value>
+  </data>
+  <data name="Audio_Target" xml:space="preserve">
+    <value>Ziel</value>
+  </data>
+  <data name="Audio_UsingLAMEEncoding" xml:space="preserve">
+    <value>Verwendet die L.A.M.E.-Kodierungs-Engine</value>
+  </data>
+  <data name="AudiobookshelfSettingsVM_ConnectRefresh" xml:space="preserve">
+    <value>Verbinden / Aktualisieren</value>
+  </data>
+  <data name="AudiobookshelfSettingsVM_Connecting" xml:space="preserve">
+    <value>Verbindung wird hergestellt...</value>
+  </data>
+  <data name="AudiobookshelfSettingsVM_WarningTheAPITokenIsStored" xml:space="preserve">
+    <value>Warnung: Das API-Token wird im Klartext in Settings.json gespeichert.</value>
+  </data>
+  <data name="Audiobookshelf_YourABSAPIToken" xml:space="preserve">
+    <value>Dein ABS-API-Token</value>
+  </data>
+  <data name="AutoScanAuthPrompt_AnAudibleAccount" xml:space="preserve">
+    <value>ein Audible-Konto</value>
+  </data>
+  <data name="AutoScanAuthPrompt_AutoScanPausedLoginRequired" xml:space="preserve">
+    <value>Automatischer Scan angehalten - Anmeldung erforderlich</value>
+  </data>
+  <data name="AutoScanAuthPrompt_LibationCouldNotRefreshTheAudible" xml:space="preserve">
+    <value>Libation konnte die Audible-Bibliothek für {0} nicht aktualisieren, weil {1}.
+
+Der automatische Scan im Hintergrund wurde angehalten. Melde dich über Import &gt; Bibliothek scannen bei diesem Konto an, um die regelmäßigen Scans fortzusetzen.</value>
+    <comment>{0} = account, {1} = cause</comment>
+  </data>
+  <data name="AutoScanAuthPrompt_ThatAccountHasNeverBeenLogged" xml:space="preserve">
+    <value>dieses Konto noch nie angemeldet war oder die gespeicherten Anmeldedaten fehlen</value>
+  </data>
+  <data name="AutoScanAuthPrompt_ThatAccountRequiresAFreshLogin" xml:space="preserve">
+    <value>dieses Konto eine neue Anmeldung und Geräteregistrierung erfordert</value>
+  </data>
+  <data name="AutoScanAuthPrompt_TheStoredLoginForThatAccount" xml:space="preserve">
+    <value>die gespeicherte Anmeldung für dieses Konto abgelaufen ist</value>
+  </data>
+  <data name="AvaloniaLoginChoiceEager_AudibleLogin" xml:space="preserve">
+    <value>Audible-Anmeldung</value>
+  </data>
+  <data name="AyceButton_FREEAddToLibrary" xml:space="preserve">
+    <value>GRATIS&#xD;
+&#xD;
+Zur&#xD;
+Bibliothek</value>
+  </data>
+  <data name="AyceButton_RemoveFromLibrary" xml:space="preserve">
+    <value>Aus&#xD;
+Bibliothek&#xD;
+entfernen</value>
+  </data>
+  <data name="BackupRequest_AlreadyDownloaded" xml:space="preserve">
+    <value>Bereits heruntergeladen</value>
+  </data>
+  <data name="BackupRequest_DeferredGroupNextAttempt" xml:space="preserve">
+    <value>- {0} ({1}). Nächster Versuch: {2}.</value>
+    <comment>{0} = reason, {1} = title count, e.g. "3 titles", {2} = when</comment>
+  </data>
+  <data name="BackupRequest_DownloadATitleOnItsOwn" xml:space="preserve">
+    <value>lade einen Titel einzeln herunter, um es sofort zu versuchen</value>
+  </data>
+  <data name="BackupRequest_DownloadNotQueued" xml:space="preserve">
+    <value>Download nicht eingereiht</value>
+  </data>
+  <data name="BackupRequest_LibationFoundNoTitlesThatNeed" xml:space="preserve">
+    <value>Libation hat keine Titel gefunden, die heruntergeladen werden müssen.
+
+Titel, die bereits heruntergeladen sind oder beim letzten Bibliotheksscan fehlten, werden nicht eingereiht.</value>
+  </data>
+  <data name="BackupRequest_MarkItDownloadPendingToTry" xml:space="preserve">
+    <value>markiere ihn als „Download ausstehend“, um es erneut zu versuchen</value>
+  </data>
+  <data name="BackupRequest_None" xml:space="preserve">
+    <value>keine</value>
+  </data>
+  <data name="BackupRequest_NoneOfTheCouldBeQueued" xml:space="preserve">
+    <value>Kein Titel konnte zum Herunterladen eingereiht werden (angefordert: {0}).</value>
+    <comment>{0} = title count, e.g. "3 titles"</comment>
+  </data>
+  <data name="BackupRequest_PreviouslyFailedToDownload" xml:space="preserve">
+    <value>Download zuvor fehlgeschlagen</value>
+  </data>
+  <data name="BackupRequest_TitlesWaitingToRetryAfterA" xml:space="preserve">
+    <value>Titel, die nach einem kürzlichen Fehler auf einen neuen Versuch warten</value>
+  </data>
+  <data name="BackupRequest_WhyLibationIsWaiting" xml:space="preserve">
+    <value>Warum Libation wartet:</value>
+  </data>
+  <data name="BadBookActionDialog_Abort" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="BadBookActionDialog_ApplyToAllRemainingBooksIn" xml:space="preserve">
+    <value>Auf alle übrigen Bücher in dieser Warteschlange anwenden</value>
+  </data>
+  <data name="BadBookActionDialog_Ignore" xml:space="preserve">
+    <value>Ignorieren</value>
+  </data>
+  <data name="BadBookActionDialog_RememberThisChoiceInSettings" xml:space="preserve">
+    <value>Diese Auswahl in den Einstellungen merken</value>
+  </data>
+  <data name="BadBookActionDialog_Retry" xml:space="preserve">
+    <value>Wiederholen</value>
+  </data>
+  <data name="BookDataViewModel_Kbps" xml:space="preserve">
+    <value>{0} kbit/s</value>
+    <comment>{0} = bitrate</comment>
+  </data>
+  <data name="BookDetailsDialog_Book" xml:space="preserve">
+    <value>Buch</value>
+  </data>
+  <data name="BookDetailsDialog_BookDetails" xml:space="preserve">
+    <value>Buchdetails</value>
+  </data>
+  <data name="BookDetailsDialog_BookRating" xml:space="preserve">
+    <value>&#xD;
+Bewertung des Buchs:&#xD;
+{0}</value>
+    <comment>{0} = bookRating</comment>
+  </data>
+  <data name="BookDetailsDialog_Details" xml:space="preserve">
+    <value>Titel: {0}
+Autor(en): {1}
+Sprecher: {2}
+Länge: {3}
+Kategorie: {4}
+Kaufdatum: {5:d}
+Sprache: {6}
+Audible-ID: {7}</value>
+    <comment>{0} = title, {1} = authors, {2} = narrators, {3} = length, {4} = categories, {5} = purchase date, {6} = language, {7} = Audible ID</comment>
+  </data>
+  <data name="BookDetailsDialog_DownloadPending" xml:space="preserve">
+    <value>Download ausstehend</value>
+  </data>
+  <data name="BookDetailsDialog_Downloaded" xml:space="preserve">
+    <value>Heruntergeladen</value>
+  </data>
+  <data name="BookDetailsDialog_EditTags" xml:space="preserve">
+    <value>Tags bearbeiten</value>
+  </data>
+  <data name="BookDetailsDialog_Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="BookDetailsDialog_HrMin" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+    <comment>{0} = hours, {1} = minutes</comment>
+  </data>
+  <data name="BookDetailsDialog_LiberatedStatusWhetherTheBookPdf" xml:space="preserve">
+    <value>Befreiungsstatus: ob das Buch/PDF heruntergeladen wurde</value>
+  </data>
+  <data name="BookDetailsDialog_MyRating" xml:space="preserve">
+    <value>&#xD;
+Meine Bewertung:&#xD;
+{0}</value>
+    <comment>{0} = myRating</comment>
+  </data>
+  <data name="BookDetailsDialog_OpenInAudibleBrowser" xml:space="preserve">
+    <value>In Audible
+öffnen
+(Browser)</value>
+  </data>
+  <data name="BookDetailsDialog_PDF" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="BookDetailsDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="BookDetailsDialog_Series" xml:space="preserve">
+    <value>&#xD;
+Serie: {0}</value>
+    <comment>{0} = seriesNames</comment>
+  </data>
+  <data name="BookDetailsDialog_TagsAreSeparatedByASpace" xml:space="preserve">
+    <value>Tags werden durch Leerzeichen getrennt. Jedes Tag kann Buchstaben, Ziffern und Unterstriche enthalten</value>
+  </data>
+  <data name="BookDetailsDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
+    <value>Beim nächsten Mal erneut herunterladen: auf „Download ausstehend“ setzen
+Nicht herunterladen: auf „Heruntergeladen“ setzen</value>
+  </data>
+  <data name="BookRecordsDialog_AllFiles" xml:space="preserve">
+    <value>Alle Dateien (*.*)</value>
+  </data>
+  <data name="BookRecordsDialog_BookRecordsDialog" xml:space="preserve">
+    <value>Clips und Lesezeichen</value>
+  </data>
+  <data name="BookRecordsDialog_CSVFilesCsv" xml:space="preserve">
+    <value>CSV-Dateien (*.csv)</value>
+  </data>
+  <data name="BookRecordsDialog_CheckAll" xml:space="preserve">
+    <value>Alle auswählen</value>
+  </data>
+  <data name="BookRecordsDialog_Checked" xml:space="preserve">
+    <value>Ausgewählt</value>
+  </data>
+  <data name="BookRecordsDialog_ClipsAndBookmarks" xml:space="preserve">
+    <value>{0} - Clips und Lesezeichen</value>
+    <comment>{0} = libraryBook.Book.TitleWithSubtitle</comment>
+  </data>
+  <data name="BookRecordsDialog_Created" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="BookRecordsDialog_DeleteChecked" xml:space="preserve">
+    <value>Ausgewählte löschen</value>
+  </data>
+  <data name="BookRecordsDialog_DeletionFailed" xml:space="preserve">
+    <value>Löschen fehlgeschlagen</value>
+  </data>
+  <data name="BookRecordsDialog_End" xml:space="preserve">
+    <value>Ende</value>
+  </data>
+  <data name="BookRecordsDialog_ErrorAttemptingToExportYourLibrary" xml:space="preserve">
+    <value>Beim Exportieren der Clips und Lesezeichen ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="BookRecordsDialog_ErrorExporting" xml:space="preserve">
+    <value>Fehler beim Exportieren</value>
+  </data>
+  <data name="BookRecordsDialog_ExcelWorkbookXlsx" xml:space="preserve">
+    <value>Excel-Arbeitsmappe (*.xlsx)</value>
+  </data>
+  <data name="BookRecordsDialog_ExportAll" xml:space="preserve">
+    <value>Alle exportieren</value>
+  </data>
+  <data name="BookRecordsDialog_ExportChecked" xml:space="preserve">
+    <value>Ausgewählte exportieren</value>
+  </data>
+  <data name="BookRecordsDialog_JSONFilesJson" xml:space="preserve">
+    <value>JSON-Dateien (*.json)</value>
+  </data>
+  <data name="BookRecordsDialog_LibationWasUnableToDeleteThe" xml:space="preserve">
+    <value>Libation konnte die {0} ausgewählten Einträge nicht löschen</value>
+    <comment>{0} = records.Count</comment>
+  </data>
+  <data name="BookRecordsDialog_LibationWasUnableToReloadRecords" xml:space="preserve">
+    <value>Libation konnte die Einträge nicht neu laden</value>
+  </data>
+  <data name="BookRecordsDialog_Modified" xml:space="preserve">
+    <value>Geändert</value>
+  </data>
+  <data name="BookRecordsDialog_Note" xml:space="preserve">
+    <value>Notiz</value>
+  </data>
+  <data name="BookRecordsDialog_Records" xml:space="preserve">
+    <value>{0} - Einträge</value>
+    <comment>Suggested file name. {0} = book title. Leave out characters a file name can't have, like a colon.</comment>
+  </data>
+  <data name="BookRecordsDialog_ReloadAll" xml:space="preserve">
+    <value>Alle neu laden</value>
+  </data>
+  <data name="BookRecordsDialog_ReloadFailed" xml:space="preserve">
+    <value>Neu laden fehlgeschlagen</value>
+  </data>
+  <data name="BookRecordsDialog_ReplaceFile" xml:space="preserve">
+    <value>Datei ersetzen</value>
+  </data>
+  <data name="BookRecordsDialog_Start" xml:space="preserve">
+    <value>Beginn</value>
+  </data>
+  <data name="BookRecordsDialog_ThisFileAlreadyExistsReplaceIt" xml:space="preserve">
+    <value>Diese Datei ist bereits vorhanden. Ersetzen?&#xD;
+{0}</value>
+    <comment>{0} = path of the file</comment>
+  </data>
+  <data name="BookRecordsDialog_Title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="BookRecordsDialog_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="BookRecordsDialog_UncheckAll" xml:space="preserve">
+    <value>Alle abwählen</value>
+  </data>
+  <data name="BookRecordsDialog_WhereToExportBookRecords" xml:space="preserve">
+    <value>Speicherort für den Export der Einträge</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_AudibleSaysThisAccountIsBeing" xml:space="preserve">
+    <value>Audible meldet, dass dieses Konto gedrosselt wird. Das kann auch bei einer alten Geräteregistrierung vorkommen. Versuche zuerst diese Schritte zur Behebung.</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_ContentLicenseDenied" xml:space="preserve">
+    <value>Inhaltslizenz verweigert</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_ThisMayBeATemporaryInterruption" xml:space="preserve">
+    <value>Möglicherweise ist der Dienst nur vorübergehend gestört. Wenn die Audible-App den Titel abspielen kann, versuche diese Schritte, um die Registrierung zu erneuern.</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_ThisTitleIsFromTheAudible" xml:space="preserve">
+    <value>Dieser Titel stammt aus dem Audible-Plus-Katalog. Möglicherweise ist er nicht mehr in Plus enthalten oder Audible begrenzt die Downloads. Prüfe deinen Zugriff in der Audible-App. Wenn der Titel dort läuft, versuche diese Schritte zur Behebung.</value>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_YouWereDeniedAContentLicense" xml:space="preserve">
+    <value>Für {0} wurde dir eine Inhaltslizenz verweigert
+
+Audible hat eine Drosselung wegen der veralteten Geräteregistrierung deines Kontos gemeldet.
+
+Libation hat deine Einstellungen automatisch auf Android-Emulator und Widevine-DRM umgestellt und dein Konto für eine neue Anmeldung vorgemerkt.
+
+Du musst keine Konten löschen. Beim nächsten Scannen oder Befreien wirst du einmalig aufgefordert, dich anzumelden, um das Gerät neu zu registrieren.</value>
+    <comment>{0} = bookTitleWithSubtitle</comment>
+  </data>
+  <data name="ContentLicenseDeniedUserMessage_YouWereDeniedAContentLicense2" xml:space="preserve">
+    <value>Für {0} wurde dir eine Inhaltslizenz verweigert
+
+{1}
+
+{2}
+
+{3}
+
+{4}{5}</value>
+    <comment>{0} = title, {1} = diagnosis, {2} = AppScaffolding.LicenseRecoveryGuidance.Explanation, {3} = AppScaffolding.LicenseRecoveryGuidance.BuildSteps(locale, updateStatus, hasAdditionalMarketplaces: hasAdditionalMarketplaces), {4} = AppScaffolding.LicenseRecoveryGuidance.Fallback, {5} = AppendSuggestion()</comment>
+  </data>
+  <data name="ConversionSettingsUi_CouldNotExport" xml:space="preserve">
+    <value>Die Umwandlungseinstellungen konnten nicht exportiert werden:&#xD;
+{0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="ConversionSettingsUi_CouldNotImport" xml:space="preserve">
+    <value>Die Umwandlungseinstellungen konnten nicht importiert werden. Es wurde nichts geändert.&#xD;
+&#xD;
+{0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="ConversionSettingsUi_CouldNotReadFile" xml:space="preserve">
+    <value>Die Datei mit den Umwandlungseinstellungen konnte nicht gelesen werden. Es wurde nichts geändert.&#xD;
+&#xD;
+{0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="ConversionSettingsUi_ExportButtonText" xml:space="preserve">
+    <value>Umwandlungseinstellungen exportieren...</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportButtonToolTip" xml:space="preserve">
+    <value>Speichere zuerst diesen Einstellungsdialog. Speichere danach die Einstellungen zur Dateiumwandlung in einer JSON-Datei, die auf einem anderen Computer oder von anderen Libation-Nutzern importiert werden kann.</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportCaption" xml:space="preserve">
+    <value>Umwandlungseinstellungen exportieren</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportFailedCaption" xml:space="preserve">
+    <value>Export fehlgeschlagen</value>
+  </data>
+  <data name="ConversionSettingsUi_ExportSucceeded" xml:space="preserve">
+    <value>Die Umwandlungseinstellungen wurden gespeichert in:&#xD;
+{0}&#xD;
+&#xD;
+Gib diese Datei an deine Gruppe weiter oder importiere sie auf einem anderen Computer.</value>
+    <comment>{0} = path of the file</comment>
+  </data>
+  <data name="ConversionSettingsUi_ExportSucceededCaption" xml:space="preserve">
+    <value>Umwandlungseinstellungen exportiert</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportButtonText" xml:space="preserve">
+    <value>Umwandlungseinstellungen importieren...</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportButtonToolTip" xml:space="preserve">
+    <value>Lädt Einstellungen zur Dateiumwandlung aus einer JSON-Datei, die auf einem anderen Computer oder von anderen Libation-Nutzern exportiert wurde. Speichere zuerst diesen Einstellungsdialog, damit nicht gespeicherte Änderungen nicht überschrieben werden.</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportCaption" xml:space="preserve">
+    <value>Umwandlungseinstellungen importieren</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportConfirmBody" xml:space="preserve">
+    <value>Umwandlungseinstellungen aus dieser Datei importieren?&#xD;
+&#xD;
+Dadurch werden deine Namensvorlagen, Ersatzzeichen, Audioqualität und Korrekturoptionen aktualisiert. Einstellungen, die nicht in der Datei stehen, und alle anderen Einstellungen bleiben unverändert.</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportFailedCaption" xml:space="preserve">
+    <value>Import fehlgeschlagen</value>
+  </data>
+  <data name="ConversionSettingsUi_ImportSucceeded" xml:space="preserve">
+    <value>Die Umwandlungseinstellungen wurden importiert aus:&#xD;
+{0}&#xD;
+&#xD;
+Die importierten Einstellungen sind bereits gespeichert und gelten ab dem nächsten Buch, das du befreist.</value>
+    <comment>{0} = path of the file</comment>
+  </data>
+  <data name="ConversionSettingsUi_ImportSucceededCaption" xml:space="preserve">
+    <value>Umwandlungseinstellungen importiert</value>
+  </data>
+  <data name="ConversionSettingsUi_Notes" xml:space="preserve">
+    <value>Hinweise:</value>
+    <comment>Heading of a list</comment>
+  </data>
+  <data name="ConversionSettingsUi_SectionDescription" xml:space="preserve">
+    <value>Teile Namensvorlagen, Ersatzzeichen, Audioqualität und Korrekturoptionen als JSON-Datei. Pfade, Konten, Token, Audiobookshelf-Zugangsdaten und Fensteranordnung sind nie enthalten. Exportiert werden die gespeicherten Einstellungen. Speichere diesen Dialog also vor dem Export.</value>
+  </data>
+  <data name="ConversionSettingsUi_SectionLabel" xml:space="preserve">
+    <value>Einstellungen zur Dateiumwandlung</value>
+  </data>
+  <data name="ConversionSettingsUi_Warnings" xml:space="preserve">
+    <value>Warnungen:</value>
+    <comment>Heading of a list</comment>
+  </data>
+  <data name="Counted_Books" xml:space="preserve">
+    <value>{0} Bücher</value>
+    <comment>{0} = count, never 1</comment>
+  </data>
+  <data name="Counted_OneBook" xml:space="preserve">
+    <value>{0} Buch</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="Counted_OneTitle" xml:space="preserve">
+    <value>{0} Titel</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="Counted_Titles" xml:space="preserve">
+    <value>{0} Titel</value>
+    <comment>{0} = count, never 1</comment>
+  </data>
+  <data name="CrashLogMessage_LibationCouldNotConfirmThatThis" xml:space="preserve">
+    <value>Libation konnte nicht bestätigen, dass dieser Fehler gespeichert wurde.
+Bitte füge deiner Fehlermeldung den folgenden Text bei.</value>
+  </data>
+  <data name="CrashLogMessage_TheErrorWasSubmittedToLibation" xml:space="preserve">
+    <value>Der Fehler wurde an das Protokoll von Libation übergeben.
+Bitte hänge das aktuelle Libation-Protokoll an und füge den folgenden Text bei.</value>
+  </data>
+  <data name="CrashLogMessage_TheErrorWasSubmittedToLibation2" xml:space="preserve">
+    <value>Der Fehler wurde an das Protokoll von Libation übergeben.
+Bitte hänge das aktuelle Protokoll an:
+{0}
+Bitte füge auch den folgenden Text bei.</value>
+    <comment>{0} = currentLogFile</comment>
+  </data>
+  <data name="CrashLogMessage_TheErrorWasWrittenToPlease" xml:space="preserve">
+    <value>Der Fehler wurde gespeichert in:
+{0}
+Bitte hänge diese Datei an, wenn du das Problem meldest.</value>
+    <comment>{0} = crashLogFile</comment>
+  </data>
+  <data name="DataGridMyRatingColumn_ClickToChangeRatings" xml:space="preserve">
+    <value>Klicken, um die Bewertung zu ändern</value>
+  </data>
+  <data name="DescriptionDisplayDialog_DescriptionDisplay" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="DeviceRegistrationSettingsUi_ChangingThisDoesNotConvertExisting" xml:space="preserve">
+    <value>Bestehende Konten werden durch diese Änderung nicht umgestellt. Entferne das Konto, speichere oder schließe den Kontendialog und füge das Konto dann wieder hinzu (oder führe login-external aus), um es neu zu registrieren.</value>
+  </data>
+  <data name="DeviceRegistrationSettingsUi_DeviceRegistrationExperimental" xml:space="preserve">
+    <value>Geräteregistrierung (experimentell)</value>
+  </data>
+  <data name="DeviceRegistrationSettingsUi_RemoveTheAccountSaveOrClose" xml:space="preserve">
+    <value>Entferne das Konto, speichere oder schließe den Kontendialog und füge das Konto dann wieder hinzu.</value>
+  </data>
+  <data name="DirectoryOrCustomSelectControl_SelectKnownDirectory" xml:space="preserve">
+    <value>Bekannten Ordner auswählen:</value>
+  </data>
+  <data name="DiskFullUserMessage_ADriveRanOutOfSpace" xml:space="preserve">
+    <value>Libation hat die Sicherungswarteschlange angehalten, weil auf einem der verwendeten Laufwerke kein Speicherplatz mehr frei ist.</value>
+  </data>
+  <data name="DiskFullUserMessage_Books" xml:space="preserve">
+    <value>Bücher</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksAndInProgressCanBe" xml:space="preserve">
+    <value>Der Bücherordner und der Ordner für temporäre Dateien können auf verschiedenen Laufwerken liegen. Eine Warnung zum Laufwerk für temporäre Dateien bedeutet nicht unbedingt, dass dein Bücherordner voll ist.</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksAndInProgressEachNeedSpace" xml:space="preserve">
+    <value>Im Bücherordner werden fertige Hörbücher gespeichert. Der Ordner für temporäre Dateien wird gebraucht, während ein Titel heruntergeladen und entschlüsselt wird. Die beiden können auf verschiedenen Laufwerken liegen und brauchen jeweils genug freien Speicherplatz.</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksInProgress" xml:space="preserve">
+    <value>Bücher + temporäre Dateien</value>
+  </data>
+  <data name="DiskFullUserMessage_BooksIsWhereFinishedAudiobooksAre" xml:space="preserve">
+    <value>Im Bücherordner werden fertige Hörbücher gespeichert. Der Ordner für temporäre Dateien wird gebraucht, während ein Titel heruntergeladen und entschlüsselt wird (etwa ein Buch auf einmal, oft auf einem anderen Laufwerk als der Bücherordner).</value>
+  </data>
+  <data name="DiskFullUserMessage_ContinueAnyway" xml:space="preserve">
+    <value>Trotzdem fortfahren?</value>
+  </data>
+  <data name="DiskFullUserMessage_Free" xml:space="preserve">
+    <value>{0}  ({1})  Frei: {2}</value>
+    <comment>{0} = drive.DriveRoot, {1} = role, {2} = free</comment>
+  </data>
+  <data name="DiskFullUserMessage_FreeEstimatedNeeded" xml:space="preserve">
+    <value>{0}  ({1})  Frei: {2}  Geschätzter Bedarf: {3}</value>
+    <comment>{0} = drive.DriveRoot, {1} = role, {2} = free, {3} = needed</comment>
+  </data>
+  <data name="DiskFullUserMessage_FreeSpaceNow" xml:space="preserve">
+    <value>Derzeit freier Speicherplatz (Libation hat seit dem Anhalten der Sicherung möglicherweise temporäre Dateien entfernt, und ein Laufwerk mit Kontingent kann voll sein, obwohl es noch freien Speicherplatz anzeigt):</value>
+    <comment>A list of drives follows</comment>
+  </data>
+  <data name="DiskFullUserMessage_FreeSpaceOnTheFullDrive" xml:space="preserve">
+    <value>Gib auf dem vollen Laufwerk Speicherplatz frei oder verschiebe den Ordner in den Einstellungen auf ein größeres Laufwerk. Wiederhole die Sicherung dann in kleineren Schritten. Du kannst auch unvollständige Dateien im Ordner für temporäre Dateien löschen.</value>
+    <comment>"Free space" is an instruction here: make room</comment>
+  </data>
+  <data name="DiskFullUserMessage_FreeSpaceOrChangeTheBooks" xml:space="preserve">
+    <value>Gib Speicherplatz frei oder ändere in den Einstellungen den Bücherordner und den Ordner für temporäre Dateien. Versuche es dann erneut.</value>
+  </data>
+  <data name="DiskFullUserMessage_InProgress" xml:space="preserve">
+    <value>Temporäre Dateien</value>
+  </data>
+  <data name="DiskFullUserMessage_LibationPaths" xml:space="preserve">
+    <value>Libation-Pfade</value>
+  </data>
+  <data name="DiskFullUserMessage_NotEnoughDiskSpace" xml:space="preserve">
+    <value>Nicht genug Speicherplatz</value>
+  </data>
+  <data name="DiskFullUserMessage_Unknown" xml:space="preserve">
+    <value>unbekannt</value>
+  </data>
+  <data name="DiskFullUserMessage_YouAreAboutToBackUp" xml:space="preserve">
+    <value>Du bist dabei, {0} Bücher zu sichern, aber auf einem der von Libation verwendeten Laufwerke ist nicht genug Speicherplatz frei, um sicher fortzufahren.</value>
+    <comment>{0} = bookCount</comment>
+  </data>
+  <data name="DiskFullUserMessage_YouAreAboutToBackUp2" xml:space="preserve">
+    <value>Du bist dabei, {0} Bücher zu sichern. Libation schätzt, dass du auf dem Laufwerk mit dem Bücherordner etwa {1} für die fertigen Dateien brauchst. Dazu kommen jeweils etwa {2} freier Speicherplatz auf dem Laufwerk für temporäre Dateien.</value>
+    <comment>{0} = bookCount, {1} = FormatBytes(bookCount * DiskSpaceHelper.EstimatedBytesPerAudiobookBackup), {2} = FormatBytes(DiskSpaceHelper.EstimatedBytesPerAudiobookBackup)</comment>
+  </data>
+  <data name="DownloadDecryptSettingsVM_CoverAsFolderIconOnLinux" xml:space="preserve">
+    <value>{0} (Windows/SMB)</value>
+    <comment>{0} = the Setting_UseCoverAsFolderIcon text</comment>
+  </data>
+  <data name="DownloadDecryptSettingsVM_CoverAsFolderIconOnLinuxTip" xml:space="preserve">
+    <value>Unter Linux werden damit die Ordnersymbol-Dateien für den Windows-Explorer (Icon.ico + desktop.ini) geschrieben, wenn eine Bibliothek über SMB freigegeben ist. Die Attribute „Versteckt“ und „System“ wirken nur, wenn Libation direkt auf dem Samba-Server läuft und das Dateisystem erweiterte Benutzerattribute unterstützt. Samba-Clients, die über eine SMB-Einbindung schreiben, können sie nicht setzen.</value>
+  </data>
+  <data name="DownloadDecryptSettingsVM_MBAndGBAreApproximateLibation" xml:space="preserve">
+    <value>MB und GB sind Näherungswerte: Libation weiß vor dem Download nicht genau, wie groß ein Hörbuch ist. Es rechnet deshalb mit etwa 400 MB pro Buch, um zu entscheiden, ob ein weiterer Download das Limit überschreiten würde.</value>
+  </data>
+  <data name="DownloadDecryptSettingsVM_Rolling24HoursNotACalendar" xml:space="preserve">
+    <value>Gilt für die jeweils letzten 24 Stunden, nicht für einen Kalendertag. Gezählt werden nur Downloads, die Libation abschließt. Bücher, die du über die Audible-App oder -Website herunterlädst, zählen nicht.</value>
+  </data>
+  <data name="DownloadDecrypt_CustomFileNaming" xml:space="preserve">
+    <value>Eigene Dateibenennung</value>
+  </data>
+  <data name="DownloadDecrypt_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="DownloadDecrypt_TemporaryFilesLocation" xml:space="preserve">
+    <value>Ordner für temporäre Dateien</value>
+  </data>
+  <data name="EditQuickFilters_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="EditQuickFilters_EditQuickFilters" xml:space="preserve">
+    <value>Schnellfilter bearbeiten</value>
+  </data>
+  <data name="EditQuickFilters_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="EditQuickFilters_MoveDown" xml:space="preserve">
+    <value>Nach
+unten</value>
+  </data>
+  <data name="EditQuickFilters_MoveUp" xml:space="preserve">
+    <value>Nach
+oben</value>
+  </data>
+  <data name="EditQuickFilters_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="EditQuickFilters_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="EditReplacementChars_Barebones" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="EditReplacementChars_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="EditReplacementChars_CharToReplace" xml:space="preserve">
+    <value>Zu ersetzendes
+Zeichen</value>
+  </data>
+  <data name="EditReplacementChars_Defaults" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="EditReplacementChars_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="EditReplacementChars_FilePathCharacterReplacement" xml:space="preserve">
+    <value>Zeichenersetzung in Dateipfaden</value>
+  </data>
+  <data name="EditReplacementChars_LoFiDefaults" xml:space="preserve">
+    <value>Einfacher Standard</value>
+  </data>
+  <data name="EditReplacementChars_NTFS" xml:space="preserve">
+    <value>NTFS:</value>
+  </data>
+  <data name="EditReplacementChars_ReplacementText" xml:space="preserve">
+    <value>Ersatz-
+text</value>
+  </data>
+  <data name="EditReplacementChars_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="EditReplacementChars_ThisSystem" xml:space="preserve">
+    <value>Dieses
+System:</value>
+  </data>
+  <data name="EditTemplateDialog_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="EditTemplateDialog_Edit" xml:space="preserve">
+    <value>{0} bearbeiten</value>
+    <comment>{0} = templateEditor.TemplateName</comment>
+  </data>
+  <data name="EditTemplateDialog_EditTemplateDialog" xml:space="preserve">
+    <value>Vorlage bearbeiten</value>
+  </data>
+  <data name="EditTemplateDialog_Example" xml:space="preserve">
+    <value>Beispiel:</value>
+  </data>
+  <data name="EditTemplateDialog_Invalid" xml:space="preserve">
+    <value>Ungültig</value>
+  </data>
+  <data name="EditTemplateDialog_ReadAboutNamingTemplatesOnThe" xml:space="preserve">
+    <value>Mehr über Namensvorlagen im Wiki</value>
+  </data>
+  <data name="EditTemplateDialog_ResetToDefault" xml:space="preserve">
+    <value>Auf Standard zurücksetzen</value>
+  </data>
+  <data name="EditTemplateDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="EditTemplateDialog_Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="EditTemplateDialog_ThisTemplateTextIsNotValid" xml:space="preserve">
+    <value>Dieser Vorlagentext ist ungültig. Fehler:&#xD;
+{0}</value>
+    <comment>{0} = errors</comment>
+  </data>
+  <data name="EditTemplateDialog_Warning" xml:space="preserve">
+    <value>Warnung:&#xD;
+{0}</value>
+    <comment>{0} = one warning per line</comment>
+  </data>
+  <data name="EntryStatus_AudiblePlusTitle" xml:space="preserve">
+    <value>&#xD;
+Audible-Plus-Titel</value>
+  </data>
+  <data name="EntryStatus_BookDownloadPending" xml:space="preserve">
+    <value>Buch-Download ausstehend</value>
+  </data>
+  <data name="EntryStatus_BookDownloadedERROR" xml:space="preserve">
+    <value>FEHLER beim Buch-Download</value>
+  </data>
+  <data name="EntryStatus_ClickToCollapse" xml:space="preserve">
+    <value>Zum Einklappen klicken</value>
+  </data>
+  <data name="EntryStatus_ClickToDownload" xml:space="preserve">
+    <value>&#xD;
+Zum Herunterladen klicken</value>
+  </data>
+  <data name="EntryStatus_ClickToExpand" xml:space="preserve">
+    <value>Zum Aufklappen klicken</value>
+  </data>
+  <data name="EntryStatus_FileHasBeenAtLeastPartially" xml:space="preserve">
+    <value>Datei wurde mindestens&#xD;
+teilweise heruntergeladen</value>
+  </data>
+  <data name="EntryStatus_Liberated" xml:space="preserve">
+    <value>Befreit</value>
+  </data>
+  <data name="EntryStatus_PDFCouldNotBeDownloadedAnd" xml:space="preserve">
+    <value>&#xD;
+PDF konnte nicht heruntergeladen werden.&#xD;
+Es gibt keinen weiteren Versuch</value>
+  </data>
+  <data name="EntryStatus_PDFDownloadPending" xml:space="preserve">
+    <value>&#xD;
+PDF-Download ausstehend</value>
+  </data>
+  <data name="EntryStatus_PDFDownloaded" xml:space="preserve">
+    <value>&#xD;
+PDF heruntergeladen</value>
+  </data>
+  <data name="EntryStatus_ThisBookCannotBeDownloadedBecause" xml:space="preserve">
+    <value>Dieses Buch kann nicht heruntergeladen
+werden, weil es beim letzten
+Bibliotheksscan nicht gefunden wurde</value>
+  </data>
+  <data name="Enum_BadBookAction_Abort" xml:space="preserve">
+    <value>Verarbeitung der Bücher anhalten.</value>
+    <comment>Configuration.BadBookAction.Abort. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_BadBookAction_Ask" xml:space="preserve">
+    <value>Jedes Mal nachfragen.</value>
+    <comment>Configuration.BadBookAction.Ask. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_BadBookAction_Ignore" xml:space="preserve">
+    <value>Buch dauerhaft ignorieren. Mit den übrigen Büchern fortfahren. Keinen weiteren Versuch unternehmen.</value>
+    <comment>Configuration.BadBookAction.Ignore. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_BadBookAction_Retry" xml:space="preserve">
+    <value>Später erneut versuchen. Vorerst überspringen. Mit den übrigen Büchern fortfahren.</value>
+    <comment>Configuration.BadBookAction.Retry. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DailyLimitScope_AllBooks" xml:space="preserve">
+    <value>Alle Bücher</value>
+    <comment>Configuration.DailyLimitScope.AllBooks. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DailyLimitScope_NoLimit" xml:space="preserve">
+    <value>Kein Limit</value>
+    <comment>Configuration.DailyLimitScope.NoLimit. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DailyLimitScope_PlusOnly" xml:space="preserve">
+    <value>Nur Plus-Titel</value>
+    <comment>Configuration.DailyLimitScope.PlusOnly. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DailyLimitUnit_Books" xml:space="preserve">
+    <value>Bücher</value>
+    <comment>Configuration.DailyLimitUnit.Books. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DailyLimitUnit_GB" xml:space="preserve">
+    <value>GB</value>
+    <comment>Configuration.DailyLimitUnit.GB. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DailyLimitUnit_MB" xml:space="preserve">
+    <value>MB</value>
+    <comment>Configuration.DailyLimitUnit.MB. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DateTimeSource_Added" xml:space="preserve">
+    <value>Datum, an dem das Buch deinem Audible-Konto hinzugefügt wurde</value>
+    <comment>Configuration.DateTimeSource.Added. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DateTimeSource_File" xml:space="preserve">
+    <value>Erstellungsdatum/-zeit der Datei</value>
+    <comment>Configuration.DateTimeSource.File. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DateTimeSource_Published" xml:space="preserve">
+    <value>Erscheinungsdatum des Hörbuchs</value>
+    <comment>Configuration.DateTimeSource.Published. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DeviceRegistrationKind_CurrentAndroid" xml:space="preserve">
+    <value>Android-Emulator (Standard)</value>
+    <comment>DeviceRegistrationProfile description for CurrentAndroid. The English must match it.</comment>
+  </data>
+  <data name="Enum_DeviceRegistrationKind_Mkb79IPhone" xml:space="preserve">
+    <value>iPhone / audible-cli (experimentell; kein Widevine)</value>
+    <comment>DeviceRegistrationProfile description for Mkb79IPhone. The English must match it.</comment>
+  </data>
+  <data name="Enum_DownloadQuality_High" xml:space="preserve">
+    <value>Hoch</value>
+    <comment>Configuration.DownloadQuality.High. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_DownloadQuality_Normal" xml:space="preserve">
+    <value>Normal</value>
+    <comment>Configuration.DownloadQuality.Normal. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_EncoderQuality_Fast" xml:space="preserve">
+    <value>Schnell</value>
+    <comment>NAudio.Lame.EncoderQuality.Fast. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_EncoderQuality_High" xml:space="preserve">
+    <value>Hoch</value>
+    <comment>NAudio.Lame.EncoderQuality.High. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_EncoderQuality_Standard" xml:space="preserve">
+    <value>Standard</value>
+    <comment>NAudio.Lame.EncoderQuality.Standard. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_KnownDirectories_AppDir" xml:space="preserve">
+    <value>Derselbe Ordner, aus dem Libation gestartet wird</value>
+    <comment>Configuration.KnownDirectories.AppDir. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_KnownDirectories_ApplicationData" xml:space="preserve">
+    <value>Anwendungsdaten-Ordner des Benutzers</value>
+    <comment>Configuration.KnownDirectories.ApplicationData. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_KnownDirectories_LibationFiles" xml:space="preserve">
+    <value>Dein Einstellungsordner (auch: Libation Files)</value>
+    <comment>Configuration.KnownDirectories.LibationFiles. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_KnownDirectories_MyDocs" xml:space="preserve">
+    <value>Meine Dokumente</value>
+    <comment>Configuration.KnownDirectories.MyDocs. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_KnownDirectories_MyMusic" xml:space="preserve">
+    <value>Meine Musik</value>
+    <comment>Configuration.KnownDirectories.MyMusic. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_KnownDirectories_UserProfile" xml:space="preserve">
+    <value>Mein Benutzerordner</value>
+    <comment>Configuration.KnownDirectories.UserProfile. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_KnownDirectories_WinTemp" xml:space="preserve">
+    <value>Temporärer Ordner des Systems</value>
+    <comment>Configuration.KnownDirectories.WinTemp. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_Theme_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+    <comment>Configuration.Theme.Dark. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_Theme_Light" xml:space="preserve">
+    <value>Hell</value>
+    <comment>Configuration.Theme.Light. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="Enum_Theme_System" xml:space="preserve">
+    <value>System</value>
+    <comment>Configuration.Theme.System. The English must match its [Description], or its name if it has none.</comment>
+  </data>
+  <data name="ExceptionDisplay_InnerException" xml:space="preserve">
+    <value> InnerException</value>
+  </data>
+  <data name="ExceptionDisplay_InnerException2" xml:space="preserve">
+    <value>InnerException: </value>
+  </data>
+  <data name="ExceptionDisplay_Omitted" xml:space="preserve">
+    <value> ausgelassen.</value>
+  </data>
+  <data name="ExceptionDisplay_OneOmitted" xml:space="preserve">
+    <value>{0} InnerException ausgelassen.</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="ExceptionDisplay_SomeOmitted" xml:space="preserve">
+    <value>{0} InnerExceptions ausgelassen.</value>
+    <comment>{0} = count</comment>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ASIN" xml:space="preserve">
+    <value>ASIN</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AnErrorOccurredWhileMarkingBooks" xml:space="preserve">
+    <value>Beim Markieren der Bücher als „Download ausstehend“ ist ein Fehler aufgetreten. Weitere Informationen findest du in den Protokollen.</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AnErrorOccurredWhileScanningFor" xml:space="preserve">
+    <value>Bei der Suche nach Büchern in besserer Qualität ist ein Fehler aufgetreten. Weitere Informationen findest du in den Protokollen.</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AvailableBitrate" xml:space="preserve">
+    <value>Verfügbare
+Bitrate</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_AvailableCodec" xml:space="preserve">
+    <value>Verfügbarer
+Codec</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_BestFoundFile" xml:space="preserve">
+    <value>Beste Datei</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_BooksMarkedForDownload" xml:space="preserve">
+    <value>Bücher zum Herunterladen markiert</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ErrorMarkingBooks" xml:space="preserve">
+    <value>Fehler beim Markieren der Bücher</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ErrorScanningBooks" xml:space="preserve">
+    <value>Fehler beim Scannen der Bücher</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ExistingBitrate" xml:space="preserve">
+    <value>Vorhandene
+Bitrate</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ExistingCodec" xml:space="preserve">
+    <value>Vorhandener
+Codec</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_ScanAudibleForBetterQualityAudiobooks" xml:space="preserve">
+    <value>Audible nach Hörbüchern in besserer Qualität durchsuchen</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_SignificantlyGreater" xml:space="preserve">
+    <value>Deutlich
+höher?</value>
+  </data>
+  <data name="FindBetterQualityBooksDialog_Title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_0OfScanned" xml:space="preserve">
+    <value>0 von {0:N0} gescannt</value>
+    <comment>{0} = Books.Count</comment>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_Error" xml:space="preserve">
+    <value>Fehler: {0}</value>
+    <comment>{0} = ex.Message</comment>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_FileNotFoundAndNoLast" xml:space="preserve">
+    <value>Datei nicht gefunden und kein Format vom letzten Download gespeichert.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_FileNotFoundUsingLastDownloaded" xml:space="preserve">
+    <value>Datei nicht gefunden. Das Format vom letzten Download wird verwendet.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_LibationHasAutomaticallyConfiguredYourDownload" xml:space="preserve">
+    <value>&#xD;
+&#xD;
+Libation hat deine Download-Einstellungen automatisch auf höhere Audioqualität umgestellt. Deine Konten sind für eine neue Anmeldung beim nächsten Scan oder Download vorgemerkt, damit das Audio in höherer Qualität abgerufen werden kann.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_LibationHasAutomaticallyEnabledXHEAAC" xml:space="preserve">
+    <value>&#xD;
+&#xD;
+Libation hat in deinen Einstellungen automatisch die Anforderung von xHE-AAC-Audio aktiviert.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_Mark1BookAsDownloadPending" xml:space="preserve">
+    <value>1 Buch als „Download ausstehend“ markieren</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_MarkBooksAsDownloadPending" xml:space="preserve">
+    <value>{0} Bücher als „Download ausstehend“ markieren</value>
+    <comment>{0} = value</comment>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_Marked1BookAsDownloadPending" xml:space="preserve">
+    <value>1 Buch wurde als „Download ausstehend“ markiert.</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_MarkedBooksAsDownloadPending" xml:space="preserve">
+    <value>{0} Bücher wurden als „Download ausstehend“ markiert.</value>
+    <comment>{0} = MarkedCount</comment>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_OfScanned" xml:space="preserve">
+    <value>{0:N0} von {1:N0} gescannt</value>
+    <comment>{0} = (i + 1), {1} = Books.Count</comment>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_ScanAudibleForHigherQualityAudio" xml:space="preserve">
+    <value>Audible nach höherer Audioqualität durchsuchen</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_StopScanning" xml:space="preserve">
+    <value>Scan anhalten</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_ThisToolWillScanYourLiberated" xml:space="preserve">
+    <value>Dieses Werkzeug prüft, ob Audible deine befreiten Hörbücher
+in höherer Qualität anbietet.
+
+Für jedes befreite Hörbuch in deiner Bibliothek versucht es, Codec und Bitrate aus der vorhandenen Audiodatei zu lesen. Wird keine lokale Datei gefunden, verwendet es das in der Datenbank gespeicherte Format vom letzten Download.
+
+Danach fragt es über die Audible-API das beste derzeit verfügbare Format für das Hörbuch ab.
+
+Mit der Option „Widevine verwenden“ werden Widevine-geschützte Formate abgefragt, die xHE-AAC sein können, aber nicht müssen. Ohne die Option werden Formate mit Audible-DRM abgefragt, in der Regel AAC-LC.
+
+Klicke zum Starten auf „Audible nach höherer Audioqualität durchsuchen“.
+
+Klicke danach auf „X Bücher als ‚Download ausstehend‘ markieren“, damit Libation diese Bücher im besseren Format erneut herunterlädt.
+
+Beim Markieren werden Widevine und xHE-AAC automatisch eingestellt, und bei Bedarf wirst du aufgefordert, dich neu anzumelden, damit die besseren Audiodaten heruntergeladen werden.
+
+Hinweis: Wenn du aus einer großen Bibliothek viele Hörbücher kurz nacheinander herunterlädst, greift möglicherweise das tägliche Download-Limit von Audible. Bei Bedarf kannst du unter Einstellungen &gt; Download/Entschlüsselung ein tägliches Download-Limit festlegen.
+
+Diesen Hinweis künftig wieder anzeigen?</value>
+  </data>
+  <data name="FindBetterQualityBooksViewModel_UseWidevine" xml:space="preserve">
+    <value>Widevine verwenden?</value>
+  </data>
+  <data name="GridContextMenu_AboutToRemoveManyFromAudible" xml:space="preserve">
+    <value>Libation ist dabei, {0} aus deinem Audible-Konto zu entfernen. Du kannst sie nur zurückbekommen,
+indem du sie über die Audible-Website oder -App wieder zu deiner Audible-Bibliothek hinzufügst.
+
+Möchtest du wirklich {0} entfernen?
+
+{1}</value>
+    <comment>{0} = book count, e.g. &quot;3 books&quot;, {1} = book titles</comment>
+  </data>
+  <data name="GridContextMenu_AboutToRemoveOneFromAudible" xml:space="preserve">
+    <value>Libation ist dabei, {0} aus deinem Audible-Konto zu entfernen. Du kannst es nur zurückbekommen,
+indem du es über die Audible-Website oder -App wieder zu deiner Audible-Bibliothek hinzufügst.
+
+Möchtest du wirklich {0} entfernen?
+
+{1}</value>
+    <comment>{0} = &quot;1 book&quot;, {1} = book titles</comment>
+  </data>
+  <data name="GridContextMenu_ConfirmRemoveFromAudibleLibrary" xml:space="preserve">
+    <value>Entfernen aus der Audible-Bibliothek bestätigen</value>
+  </data>
+  <data name="GridContextMenu_ConvertToMp3" xml:space="preserve">
+    <value>In {0}MP3 umwandeln</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_CopyCellContents" xml:space="preserve">
+    <value>Zellinhalt {0}kopieren</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_DownloadSelectedAudiobooks" xml:space="preserve">
+    <value>Ausgewählte Hörbücher herunterladen</value>
+  </data>
+  <data name="GridContextMenu_DownloadSplitByChapters" xml:space="preserve">
+    <value>Nach Ka{0}piteln getrennt herunterladen</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_DownloadThisAudiobook" xml:space="preserve">
+    <value>Dieses Hörbuch herunterladen</value>
+  </data>
+  <data name="GridContextMenu_EditTemplates" xml:space="preserve">
+    <value>Vorlagen bearbeiten</value>
+  </data>
+  <data name="GridContextMenu_ErrorSavingBookSLocation" xml:space="preserve">
+    <value>Fehler beim Speichern des Speicherorts</value>
+  </data>
+  <data name="GridContextMenu_FailedToDeleteFromLibation" xml:space="preserve">
+    <value>Libation konnte {0} nicht aus Libation löschen.
+
+{1}</value>
+    <comment>{0} = booksStr, {1} = removedFromAudible.AggregateTitles()</comment>
+  </data>
+  <data name="GridContextMenu_FailedToDeleteFromLibation2" xml:space="preserve">
+    <value>Löschen aus Libation fehlgeschlagen: {0}</value>
+    <comment>{0} = booksStr</comment>
+  </data>
+  <data name="GridContextMenu_FailedToRemoveFromAudible" xml:space="preserve">
+    <value>Libation konnte {0} nicht aus Audible entfernen.
+
+{1}</value>
+    <comment>{0} = booksStr, {1} = failedToRemove.AggregateTitles()</comment>
+  </data>
+  <data name="GridContextMenu_FailedToRemoveFromAudible2" xml:space="preserve">
+    <value>Entfernen aus Audible fehlgeschlagen: {0}</value>
+    <comment>{0} = booksStr</comment>
+  </data>
+  <data name="GridContextMenu_FileTemplate" xml:space="preserve">
+    <value>Dateivorlage</value>
+  </data>
+  <data name="GridContextMenu_FolderTemplate" xml:space="preserve">
+    <value>Ordnervorlage</value>
+  </data>
+  <data name="GridContextMenu_LiberateAllEpisodes" xml:space="preserve">
+    <value>Alle Episoden {0}befreien</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_LocateFile" xml:space="preserve">
+    <value>Datei {0}suchen...</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_LocateTheAudioFileFor" xml:space="preserve">
+    <value>Audiodatei für „{0}“ suchen</value>
+    <comment>{0} = book title</comment>
+  </data>
+  <data name="GridContextMenu_MarkAsDownloadPending" xml:space="preserve">
+    <value>Als „Download {0}ausstehend“ markieren</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_MarkAsDownloaded" xml:space="preserve">
+    <value>Als „{0}Heruntergeladen“ markieren</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_MarkPDFAsDownloadPending" xml:space="preserve">
+    <value>PDF als „Download ausstehend“ markieren</value>
+  </data>
+  <data name="GridContextMenu_MarkPDFAsDownloaded" xml:space="preserve">
+    <value>PDF als „Heruntergeladen“ markieren</value>
+  </data>
+  <data name="GridContextMenu_MultipartFileTemplate" xml:space="preserve">
+    <value>Vorlage für mehrteilige Dateien</value>
+  </data>
+  <data name="GridContextMenu_ReDownloadThisAudiobook" xml:space="preserve">
+    <value>Dieses Hörbuch erneut herunterladen</value>
+  </data>
+  <data name="GridContextMenu_RemoveFromLibrary" xml:space="preserve">
+    <value>Aus Bibliothek {0}entfernen</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_RemovePlusBookFromAudible" xml:space="preserve">
+    <value>Plus-Buch aus Audible-Bibliothek entfernen</value>
+  </data>
+  <data name="GridContextMenu_RemovePlusBooksFromAudible" xml:space="preserve">
+    <value>Plus-Bücher aus Audible-Bibliothek entfernen</value>
+  </data>
+  <data name="GridContextMenu_UploadToAudiobookshelf" xml:space="preserve">
+    <value>Zu Audiobookshelf hoch{0}laden</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridContextMenu_ViewAllBooksInSeries" xml:space="preserve">
+    <value>Alle Bücher der Serie anzeigen</value>
+  </data>
+  <data name="GridContextMenu_ViewAllEpisodesInSeries" xml:space="preserve">
+    <value>Alle Episoden der Serie anzeigen</value>
+  </data>
+  <data name="GridContextMenu_ViewBookmarksClips" xml:space="preserve">
+    <value>Lese{0}zeichen/Clips anzeigen</value>
+    <comment>{0} = Accelerator</comment>
+  </data>
+  <data name="GridEmptyStateUi_1BookIsInTheTrash" xml:space="preserve">
+    <value>1 Buch ist im Papierkorb.</value>
+  </data>
+  <data name="GridEmptyStateUi_1MatchingBookIsInThe" xml:space="preserve">
+    <value>1 passendes Buch ist im Papierkorb.</value>
+  </data>
+  <data name="GridEmptyStateUi_AddAccount" xml:space="preserve">
+    <value>Konto hinzufügen</value>
+  </data>
+  <data name="GridEmptyStateUi_AddYourAudibleAccountThenScan" xml:space="preserve">
+    <value>Füge dein Audible-Konto hinzu und scanne dann deine Bibliothek, um deine Bücher zu laden.</value>
+  </data>
+  <data name="GridEmptyStateUi_BooksAreInTheTrash" xml:space="preserve">
+    <value>{0} Bücher sind im Papierkorb.</value>
+    <comment>{0} = booksInTrash</comment>
+  </data>
+  <data name="GridEmptyStateUi_LibationIsEmpty" xml:space="preserve">
+    <value>Libation ist leer.</value>
+  </data>
+  <data name="GridEmptyStateUi_MatchingBooksAreInTheTrash" xml:space="preserve">
+    <value>{0} passende Bücher sind im Papierkorb.</value>
+    <comment>{0} = matchesInTrash</comment>
+  </data>
+  <data name="GridEmptyStateUi_NoBooksInYourLibraryYet" xml:space="preserve">
+    <value>Noch keine Bücher in deiner Bibliothek.</value>
+  </data>
+  <data name="GridEmptyStateUi_NoBooksMatch" xml:space="preserve">
+    <value>Keine Bücher passen zu „{0}“.</value>
+    <comment>{0} = searchString.Trim()</comment>
+  </data>
+  <data name="GridEmptyStateUi_NoBooksMatchTheCurrentFilter" xml:space="preserve">
+    <value>Keine Bücher passen zum aktuellen Filter.</value>
+  </data>
+  <data name="GridEmptyStateUi_OpenTrashBin" xml:space="preserve">
+    <value>Papierkorb öffnen</value>
+  </data>
+  <data name="GridEmptyStateUi_ScanLibrary" xml:space="preserve">
+    <value>Bibliothek scannen</value>
+  </data>
+  <data name="GridEmptyStateUi_ScanYourAudibleAccountToBring" xml:space="preserve">
+    <value>Scanne dein Audible-Konto, um deine Bücher zu laden.</value>
+  </data>
+  <data name="GridEmptyStateUi_TakeAGuidedTour" xml:space="preserve">
+    <value>Geführte Tour starten</value>
+  </data>
+  <data name="GridEntry_Abridged" xml:space="preserve">
+    <value>Gekürzt</value>
+  </data>
+  <data name="GridEntry_Account" xml:space="preserve">
+    <value>Konto: {0} - {1}</value>
+    <comment>{0} = locale, {1} = acct</comment>
+  </data>
+  <data name="GridEntry_DatePubD" xml:space="preserve">
+    <value>Erschienen: {0:dd.MM.yyyy}</value>
+    <comment>{0} = libraryBook.Book.DatePublished.Value</comment>
+  </data>
+  <data name="GridEntry_DetailsNotImported" xml:space="preserve">
+    <value>[Details nicht importiert]</value>
+  </data>
+  <data name="GridEntry_HasPDF" xml:space="preserve">
+    <value>Mit PDF</value>
+  </data>
+  <data name="GridEntry_HrMin" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+    <comment>{0} = (bookLenMins / 60), {1} = (bookLenMins % 60)</comment>
+  </data>
+  <data name="GridEntry_Pub" xml:space="preserve">
+    <value>Verlag: {0}</value>
+    <comment>{0} = libraryBook.Book.Publisher.Trim()</comment>
+  </data>
+  <data name="GridEntry_Unknown" xml:space="preserve">
+    <value>[unbekannt]</value>
+  </data>
+  <data name="GroupBox_ThisIsAGroupboxLabel" xml:space="preserve">
+    <value>Dies ist eine Gruppenbeschriftung</value>
+  </data>
+  <data name="ImageDisplayDialog_AnErrorWasEncounteredWhileTrying" xml:space="preserve">
+    <value>Beim Speichern des Bildes ist ein Fehler aufgetreten&#xD;
+&#xD;
+{0}</value>
+    <comment>{0} = ex.Message</comment>
+  </data>
+  <data name="ImageDisplayDialog_Cover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="ImageDisplayDialog_FailedToSavePicture" xml:space="preserve">
+    <value>Bild konnte nicht gespeichert werden</value>
+  </data>
+  <data name="ImageDisplayDialog_JpegJpg" xml:space="preserve">
+    <value>JPEG (*.jpg)</value>
+  </data>
+  <data name="ImageDisplayDialog_SavePictureToFile" xml:space="preserve">
+    <value>Bild in Datei speichern</value>
+  </data>
+  <data name="ImageDisplayDialog_SaveSoverImage" xml:space="preserve">
+    <value>Cover speichern</value>
+  </data>
+  <data name="ImportantSettingsVM_DisabledWhenRunningAsAFlatpak" xml:space="preserve">
+    <value>Beim Betrieb als Flatpak deaktiviert (verhindert einen Absturz bei der Anmeldung). Verwende stattdessen einen externen Browser.</value>
+  </data>
+  <data name="ImportantSettingsVM_DisabledWhenRunningInLinuxSnap" xml:space="preserve">
+    <value>Beim Betrieb als Linux-Snap deaktiviert (verhindert einen Absturz bei der Anmeldung). Verwende stattdessen einen externen Browser.</value>
+  </data>
+  <data name="Important_AllFiles" xml:space="preserve">
+    <value>Alle Dateien (*.*)</value>
+  </data>
+  <data name="Important_ApplyDisplaySettings" xml:space="preserve">
+    <value>Anzeigeeinstellungen anwenden</value>
+  </data>
+  <data name="Important_AuthenticationTokens" xml:space="preserve">
+    <value>Authentifizierungs-Token</value>
+  </data>
+  <data name="Important_BooksLocation" xml:space="preserve">
+    <value>Bücherordner</value>
+  </data>
+  <data name="Important_DisplaySettings" xml:space="preserve">
+    <value>Anzeigeeinstellungen</value>
+  </data>
+  <data name="Important_EditThemeColors" xml:space="preserve">
+    <value>Farben des Designs bearbeiten</value>
+  </data>
+  <data name="Important_JSON" xml:space="preserve">
+    <value>JSON (*.json)</value>
+  </data>
+  <data name="Important_Language" xml:space="preserve">
+    <value>Sprache:</value>
+  </data>
+  <data name="Important_LanguageTip" xml:space="preserve">
+    <value>Wird beim nächsten Start von Libation wirksam.</value>
+  </data>
+  <data name="Important_LoggingLevel" xml:space="preserve">
+    <value>Protokollstufe</value>
+  </data>
+  <data name="Important_MasterKeyKey" xml:space="preserve">
+    <value>Hauptschlüssel (*.key)</value>
+  </data>
+  <data name="Important_OpenLogFolder" xml:space="preserve">
+    <value>Protokollordner öffnen</value>
+  </data>
+  <data name="Important_Theme" xml:space="preserve">
+    <value>Design:</value>
+  </data>
+  <data name="LastDownloadStatus_DoubleClickToOpenVRelease" xml:space="preserve">
+    <value>Doppelklicken, um die Versionshinweise zu v{0} zu öffnen</value>
+    <comment>{0} = LastDownloadedVersion!.ToVersionString()</comment>
+  </data>
+  <data name="LastDownloadStatus_FileV" xml:space="preserve">
+    <value>(Datei v.{0})</value>
+    <comment>{0} = ver</comment>
+  </data>
+  <data name="LastDownloadStatus_LibationV" xml:space="preserve">
+    <value>{0} {1}
+{2}
+Libation v{3}</value>
+    <comment>{0} = dateString(), {1} = versionString(), {2} = LastDownloadedFormat, {3} = LastDownloadedVersion.ToVersionString()</comment>
+  </data>
+  <data name="LastDownloadStatus_Text" xml:space="preserve">
+    <value>{0} {1:HH:mm}</value>
+    <comment>{0} = LastDownloaded.Value.ToShortDateString(), {1} = LastDownloaded.Value</comment>
+  </data>
+  <data name="LibationFilesDialog_BookDetails" xml:space="preserve">
+    <value>Speicherort der Libation-Dateien</value>
+  </data>
+  <data name="LibationFilesDialog_FlatpakDoesNotKeepFilesInThisFolder" xml:space="preserve">
+    <value>Flatpak behält Dateien in diesem Ordner nicht. Die Einstellungen und die Bibliothek von Libation würden beim Schließen von Libation gelöscht:
+{0}
+
+Wähle einen Ordner innerhalb eines dieser Ordner:
+
+{1}</value>
+    <comment>{0} = chosen folder, {1} = list of folders, one per line</comment>
+  </data>
+  <data name="LibationFilesDialog_FolderDoesNotExist" xml:space="preserve">
+    <value>Ordner nicht vorhanden</value>
+  </data>
+  <data name="LibationFilesDialog_FolderIsNotKeptByFlatpak" xml:space="preserve">
+    <value>Ordner wird von Flatpak nicht behalten</value>
+  </data>
+  <data name="LibationFilesDialog_NotSavingChangeToLibationFiles" xml:space="preserve">
+    <value>Die Änderung des Speicherorts der Libation-Dateien wird nicht gespeichert. Dieser Ordner ist nicht vorhanden:&#xD;
+{0}</value>
+    <comment>{0} = SelectedDirectory</comment>
+  </data>
+  <data name="LibationFilesDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="LibationSetup_AnErrorOccurredWhileCreatingDefault" xml:space="preserve">
+    <value>Beim Erstellen des Standardordners für Einstellungen ist ein Fehler aufgetreten:
+{0}</value>
+    <comment>{0} = LibationFiles.DefaultLibationFilesDirectory</comment>
+  </data>
+  <data name="LibationSetup_AnErrorOccurredWhileCreatingDefault2" xml:space="preserve">
+    <value>Beim Erstellen der Standardeinstellungsdatei ist ein Fehler aufgetreten. Ordner:
+{0}</value>
+    <comment>{0} = LibationFiles.DefaultLibationFilesDirectory</comment>
+  </data>
+  <data name="LibationSetup_CouldNotCreateTheLibationSettings" xml:space="preserve">
+    <value>Der Ordner für die Libation-Einstellungen konnte nicht erstellt werden:
+{0}
+
+Möchtest du neue Einstellungen in diesem Ordner anlegen?
+{1}</value>
+    <comment>{0} = Files.Location.Path, {1} = LibationFiles.DefaultLibationFilesDirectory</comment>
+  </data>
+  <data name="LibationSetup_CouldNotCreateTheLibationSettings2" xml:space="preserve">
+    <value>Die Libation-Einstellungsdatei konnte nicht erstellt werden:
+{0}
+
+Möchtest du neue Einstellungen in diesem Ordner anlegen?
+{1}</value>
+    <comment>{0} = Files.SettingsFilePath, {1} = LibationFiles.DefaultLibationFilesDirectory</comment>
+  </data>
+  <data name="LibationSetup_ErrorCreatingLibationSettings" xml:space="preserve">
+    <value>Fehler beim Erstellen der Libation-Einstellungen</value>
+  </data>
+  <data name="LibationSetup_NewInstall" xml:space="preserve">
+    <value>Neue Einstellungen anlegen?</value>
+  </data>
+  <data name="LibationSetup_NoValidSettingsWereFoundAt" xml:space="preserve">
+    <value>An diesem Ort wurden keine gültigen Einstellungen gefunden.				
+Möchtest du neue Einstellungen in diesem Ordner anlegen?
+
+{0}</value>
+    <comment>{0} = chooseFolderResult.SelectedDirectory</comment>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_IfTheAudioFileCanBe" xml:space="preserve">
+    <value>Wenn die Audiodatei gefunden wird, das Buch als „Heruntergeladen“ markieren</value>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_IfTheAudioFileCannotBe" xml:space="preserve">
+    <value>Wenn die Audiodatei nicht gefunden wird, das Buch als „Download ausstehend“ markieren</value>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_LiberatedStatusWhetherTheBookHas" xml:space="preserve">
+    <value>Befreiungsstatus: ob das Buch heruntergeladen wurde</value>
+  </data>
+  <data name="LiberatedStatusBatchAutoDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_Book" xml:space="preserve">
+    <value>Buch</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_DownloadPending" xml:space="preserve">
+    <value>Download ausstehend</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_Downloaded" xml:space="preserve">
+    <value>Heruntergeladen</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_LiberatedStatusWhetherTheBookHas" xml:space="preserve">
+    <value>Befreiungsstatus: ob das Buch heruntergeladen wurde</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_LiberatedStatusWhetherThePdfHas" xml:space="preserve">
+    <value>Befreiungsstatus: ob das PDF heruntergeladen wurde</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="LiberatedStatusBatchManualDialog_ToDownloadAgainNextTimeChange" xml:space="preserve">
+    <value>Beim nächsten Mal erneut herunterladen: auf „Download ausstehend“ setzen
+Nicht herunterladen: auf „Heruntergeladen“ setzen</value>
+  </data>
+  <data name="LibraryStatsText_AllBooksBackedUp" xml:space="preserve">
+    <value>Alles gesichert: {0}</value>
+    <comment>{0} = count of books, e.g. "12 books"</comment>
+  </data>
+  <data name="LibraryStatsText_AllPdfsDownloaded" xml:space="preserve">
+    <value>Alle PDFs heruntergeladen: {0}</value>
+    <comment>{0} = count</comment>
+  </data>
+  <data name="LibraryStatsText_Backups" xml:space="preserve">
+    <value>SICHERUNGEN: Nicht begonnen: {0}  In Arbeit: {1}  Vollständig gesichert: {2}</value>
+    <comment>{0}, {1}, {2} = counts of books</comment>
+  </data>
+  <data name="LibraryStatsText_Errors" xml:space="preserve">
+    <value>  Fehler: {0}</value>
+    <comment>Appended to the backups line. {0} = count</comment>
+  </data>
+  <data name="LibraryStatsText_NoBooks" xml:space="preserve">
+    <value>Keine Bücher. Importiere zuerst deine Bibliothek</value>
+  </data>
+  <data name="LibraryStatsText_Pdfs" xml:space="preserve">
+    <value>PDFs: NICHT heruntergeladen: {0}  Heruntergeladen: {1}</value>
+    <comment>{0}, {1} = counts of PDFs</comment>
+  </data>
+  <data name="LibraryStatsText_Unavailable" xml:space="preserve">
+    <value>  Nicht verfügbar: {0}</value>
+    <comment>Appended to the backups or PDFs line. {0} = count</comment>
+  </data>
+  <data name="LocateAudiobooksDialog_DoubleClickToOpenContainingFolder" xml:space="preserve">
+    <value>Doppelklicken, um den enthaltenden Ordner zu öffnen.</value>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundAudiobooks" xml:space="preserve">
+    <value>{0} Hörbücher gefunden</value>
+    <comment>{0} = _viewModel.FoundAsinCount</comment>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundAudiobooks2" xml:space="preserve">
+    <value>Hörbücher gefunden</value>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundFile" xml:space="preserve">
+    <value>Gefundene Datei</value>
+  </data>
+  <data name="LocateAudiobooksDialog_FoundID" xml:space="preserve">
+    <value>Gefundene ID</value>
+  </data>
+  <data name="LocateAudiobooksDialog_IDsFound" xml:space="preserve">
+    <value>Gefundene IDs: </value>
+  </data>
+  <data name="LocateAudiobooksDialog_LibationHasFoundUniqueAudiobooksAnd" xml:space="preserve">
+    <value>Libation hat {0} verschiedene Hörbücher gefunden und zur Datenbank hinzugefügt. </value>
+    <comment>{0} = _viewModel.FoundAsinCount</comment>
+  </data>
+  <data name="LocateAudiobooksDialog_LocateAudiobooks" xml:space="preserve">
+    <value>Hörbücher suchen</value>
+  </data>
+  <data name="LocateAudiobooksDialog_SelectTheFolderToSearchFor" xml:space="preserve">
+    <value>Wähle den Ordner aus, in dem nach Hörbüchern gesucht werden soll</value>
+  </data>
+  <data name="LoginExternalDialog_AudibleLoginExternal" xml:space="preserve">
+    <value>Externe Audible-Anmeldung</value>
+  </data>
+  <data name="LoginExternalDialog_CopyURLToClipboard" xml:space="preserve">
+    <value>URL in Zwischenablage kopieren</value>
+  </data>
+  <data name="LoginExternalDialog_InvalidResponseURL" xml:space="preserve">
+    <value>Ungültige Antwort-URL</value>
+  </data>
+  <data name="LoginExternalDialog_LaunchInBrowser" xml:space="preserve">
+    <value>Im Browser öffnen</value>
+  </data>
+  <data name="LoginExternalDialog_Locale" xml:space="preserve">
+    <value>Region: </value>
+  </data>
+  <data name="LoginExternalDialog_LoginWithYourAmazonAudibleCredentials" xml:space="preserve">
+    <value>Melde dich mit deinen Amazon-/Audible-Zugangsdaten an. 
+Nach der Anmeldung zeigt dein Browser eine Fehlerseite, die etwa so aussieht: 
+     Suchen Sie etwas Bestimmtes? 
+     Es tut uns leid. Die eingegebene Webadresse ist keine gültige Seite auf unserer Website 
+Keine Sorge -- das ist TATSÄCHLICH EINE ERFOLGREICHE ANMELDUNG. 
+Kopiere die aktuelle URL aus der Adressleiste deines Browsers und füge sie hier ein: </value>
+  </data>
+  <data name="LoginExternalDialog_PasteThisURLIntoYourBrowser" xml:space="preserve">
+    <value>Füge diese URL in deinen Browser ein:</value>
+  </data>
+  <data name="LoginExternalDialog_Submit" xml:space="preserve">
+    <value>Absenden</value>
+  </data>
+  <data name="LoginExternalDialog_TlDrAnERROROnAmazon" xml:space="preserve">
+    <value>Kurz gesagt: Ein FEHLER bei Amazon ist GUT. Sorry, auf deren seltsame Anmeldung habe ich keinen Einfluss</value>
+  </data>
+  <data name="LoginExternalDialog_Username" xml:space="preserve">
+    <value>Benutzername: </value>
+  </data>
+  <data name="MainVM_AllBooksHaveBeenLiberated" xml:space="preserve">
+    <value>Alle Bücher wurden befreit</value>
+  </data>
+  <data name="MainVM_AllFiles" xml:space="preserve">
+    <value>Alle Dateien (*.*)</value>
+  </data>
+  <data name="MainVM_AllPDFsHaveBeenDownloaded" xml:space="preserve">
+    <value>Alle PDFs wurden heruntergeladen</value>
+  </data>
+  <data name="MainVM_AllVisibleBooksAreLiberated" xml:space="preserve">
+    <value>Alle sichtbaren Bücher sind befreit</value>
+  </data>
+  <data name="MainVM_AnErrorOccurredWhileUpdatingThe" xml:space="preserve">
+    <value>Beim Aktualisieren der Bibliothek ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Möchtest du wirklich die Tags für {0} ersetzen?</value>
+    <comment>{0} = "this 1 book" or "these 3 books" (MessageBox_ThisBook / MessageBox_TheseBooks)</comment>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo2" xml:space="preserve">
+    <value>Möchtest du wirklich den Buch-Download-Status für {0} ersetzen?</value>
+    <comment>{0} = "this 1 book" or "these 3 books" (MessageBox_ThisBook / MessageBox_TheseBooks)</comment>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo3" xml:space="preserve">
+    <value>Möchtest du wirklich den PDF-Download-Status für {0} ersetzen?</value>
+    <comment>{0} = "this 1 book" or "these 3 books" (MessageBox_ThisBook / MessageBox_TheseBooks)</comment>
+  </data>
+  <data name="MainVM_AreYouSureYouWantTo4" xml:space="preserve">
+    <value>Möchtest du wirklich {0} aus der Bibliothek von Libation entfernen?</value>
+    <comment>{0} = "this 1 book" or "these 3 books" (MessageBox_ThisBook / MessageBox_TheseBooks)</comment>
+  </data>
+  <data name="MainVM_BadFilterString" xml:space="preserve">
+    <value>Ungültiger Filterausdruck: „{0}“&#xD;
+&#xD;
+{1}</value>
+    <comment>{0} = tryFilter, {1} = failure.Message</comment>
+  </data>
+  <data name="MainVM_BadFilterString2" xml:space="preserve">
+    <value>Ungültiger Filterausdruck</value>
+  </data>
+  <data name="MainVM_BeginBookAndPDFBackups0" xml:space="preserve">
+    <value>Starten: Buch- und PDF-Sicherungen (0 ausstehend)</value>
+  </data>
+  <data name="MainVM_BeginMenu" xml:space="preserve">
+    <value>Starten: {0}</value>
+    <comment>{0} = menu item text</comment>
+  </data>
+  <data name="MainVM_BeginPDFOnlyBackups0" xml:space="preserve">
+    <value>Starten: Nur PDF-Sicherungen (0 ausstehend)</value>
+  </data>
+  <data name="MainVM_BookAndPDFBackupsRemaining" xml:space="preserve">
+    <value>Buch- und PDF-Sicherungen ({0} ausstehend)</value>
+    <comment>{0} = count</comment>
+  </data>
+  <data name="MainVM_BooksLocationUnavailable" xml:space="preserve">
+    <value>Bücherordner nicht verfügbar</value>
+  </data>
+  <data name="MainVM_CSVFilesCsv" xml:space="preserve">
+    <value>CSV-Dateien (*.csv)</value>
+  </data>
+  <data name="MainVM_CantOpenTheBooksLocation" xml:space="preserve">
+    <value>Libation kann den Bücherordner nicht öffnen und deshalb nicht feststellen, welche Bücher fehlen:
+{0}</value>
+    <comment>{0} = Books folder</comment>
+  </data>
+  <data name="MainVM_ConvertAllM4bMp3" xml:space="preserve">
+    <value>Alle M4B =&gt; MP3 umwandeln?</value>
+  </data>
+  <data name="MainVM_EditQuickFilters" xml:space="preserve">
+    <value>Schnellfilter _bearbeiten...</value>
+  </data>
+  <data name="MainVM_ErrorAttemptingToExportYourLibrary" xml:space="preserve">
+    <value>Beim Exportieren deiner Bibliothek ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="MainVM_ErrorExporting" xml:space="preserve">
+    <value>Fehler beim Exportieren</value>
+  </data>
+  <data name="MainVM_ErrorImportingLibrary" xml:space="preserve">
+    <value>Fehler beim Importieren der Bibliothek</value>
+  </data>
+  <data name="MainVM_ErrorImportingLibraryPleaseTryAgain" xml:space="preserve">
+    <value>Fehler beim Importieren der Bibliothek. Bitte versuche es erneut. Wenn der Fehler nach 2 oder 3 Versuchen weiterhin auftritt, höre auf und wende dich an den Administrator</value>
+  </data>
+  <data name="MainVM_ExcelWorkbookXlsx" xml:space="preserve">
+    <value>Excel-Arbeitsmappe (*.xlsx)</value>
+  </data>
+  <data name="MainVM_FileNotFound" xml:space="preserve">
+    <value>Datei nicht gefunden{0}</value>
+    <comment>{0} = suffix</comment>
+  </data>
+  <data name="MainVM_JSONFilesJson" xml:space="preserve">
+    <value>JSON-Dateien (*.json)</value>
+  </data>
+  <data name="MainVM_LaunchHangover" xml:space="preserve">
+    <value>Hangover starten</value>
+  </data>
+  <data name="MainVM_LibationLibraryExport" xml:space="preserve">
+    <value>Libation-Bibliotheksexport {0:yyyy-MM-dd}</value>
+    <comment>{0} = DateTime.Now</comment>
+  </data>
+  <data name="MainVM_Liberate" xml:space="preserve">
+    <value>Befreien: {0}</value>
+    <comment>{0} = visibleNotLiberated</comment>
+  </data>
+  <data name="MainVM_Liberate0" xml:space="preserve">
+    <value>Befreien: 0</value>
+  </data>
+  <data name="MainVM_LiberateMenu" xml:space="preserve">
+    <value>Befreien: {0}</value>
+    <comment>{0} = menu item text</comment>
+  </data>
+  <data name="MainVM_LiberateVisibleBooks0" xml:space="preserve">
+    <value>Befreien: _Sichtbare Bücher: 0</value>
+  </data>
+  <data name="MainVM_LibraryExported" xml:space="preserve">
+    <value>Bibliothek exportiert</value>
+  </data>
+  <data name="MainVM_LibraryExportedTo" xml:space="preserve">
+    <value>Bibliothek exportiert nach:&#xD;
+{0}</value>
+    <comment>{0} = selectedFile</comment>
+  </data>
+  <data name="MainVM_LibrarySizeChangeError" xml:space="preserve">
+    <value>Fehler beim Ändern der Bibliotheksgröße</value>
+  </data>
+  <data name="MainVM_LocateAudiobooks" xml:space="preserve">
+    <value>Hörbücher suchen...</value>
+  </data>
+  <data name="MainVM_LocatePreviouslyLiberatedAudiobookFiles" xml:space="preserve">
+    <value>Zuvor befreite Hörbuchdateien suchen</value>
+  </data>
+  <data name="MainVM_NoAccountsYetAddAccount" xml:space="preserve">
+    <value>Noch keine Konten. Konto hinzufügen...</value>
+  </data>
+  <data name="MainVM_PDFOnlyBackupsRemaining" xml:space="preserve">
+    <value>Nur PDF-Sicherungen ({0} ausstehend)</value>
+    <comment>{0} = count</comment>
+  </data>
+  <data name="MainVM_Remove1BookFromLibation" xml:space="preserve">
+    <value>1 Buch aus Libation entfernen</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromAllAccounts" xml:space="preserve">
+    <value>Bücher aus allen Konten entfernen</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromLibation" xml:space="preserve">
+    <value># Bücher aus Libation entfernen</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromLibation2" xml:space="preserve">
+    <value>Bücher aus Libation entfernen?</value>
+  </data>
+  <data name="MainVM_RemoveBooksFromLibation3" xml:space="preserve">
+    <value>{0} Bücher aus Libation entfernen</value>
+    <comment>{0} = removeCount</comment>
+  </data>
+  <data name="MainVM_RemoveBooksFromSomeAccounts" xml:space="preserve">
+    <value>Bücher aus ausgewählten Konten entfernen</value>
+  </data>
+  <data name="MainVM_RemoveLibraryBooks" xml:space="preserve">
+    <value>Bücher aus Bibliothek entfernen</value>
+  </data>
+  <data name="MainVM_ReplaceDownloadedStatus" xml:space="preserve">
+    <value>Download-Status ersetzen?</value>
+  </data>
+  <data name="MainVM_ReplaceTags" xml:space="preserve">
+    <value>Tags ersetzen?</value>
+  </data>
+  <data name="MainVM_ScanLibrary" xml:space="preserve">
+    <value>Bibliothek scannen</value>
+  </data>
+  <data name="MainVM_ScanLibraryOfAllAccounts" xml:space="preserve">
+    <value>Bibliothek aller Konten scannen</value>
+  </data>
+  <data name="MainVM_ScanLibraryOfSomeAccounts" xml:space="preserve">
+    <value>Bibliothek ausgewählter Konten scannen</value>
+  </data>
+  <data name="MainVM_Scanning" xml:space="preserve">
+    <value>Scan läuft...</value>
+  </data>
+  <data name="MainVM_ScanningAccounts" xml:space="preserve">
+    <value>{0} Konten werden gescannt...</value>
+    <comment>{0} = _numAccountsScanning</comment>
+  </data>
+  <data name="MainVM_StartLibationWith1stFilterDefault" xml:space="preserve">
+    <value>Libation mit 1. Filter _starten (Standard)</value>
+  </data>
+  <data name="MainVM_ThisConvertsAllM4bTitlesIn" xml:space="preserve">
+    <value>Dies wandelt alle M4B-Titel in deiner Bibliothek in MP3-Dateien um. Die Originaldateien werden nicht gelöscht.&#xD;
+Bei großen Bibliotheken dauert das lange und belegt zusätzlichen Speicherplatz.&#xD;
+&#xD;
+Fortfahren?&#xD;
+&#xD;
+(Um Titel immer als MP3 statt als M4B herunterzuladen, wähle in den Einstellungen: Meine Bücher als .MP3-Dateien herunterladen)</value>
+  </data>
+  <data name="MainVM_ToLoadYourAudibleLibraryCome" xml:space="preserve">
+    <value>Um deine Audible-Bibliothek zu laden, komm hierher ins Menü „Import“ zurück, nachdem du dein Konto hinzugefügt hast</value>
+  </data>
+  <data name="MainVM_TotalProcessedNew" xml:space="preserve">
+    <value>Insgesamt verarbeitet: {0}&#xD;
+Neu: {1}</value>
+    <comment>{0} = totalProcessed, {1} = newAdded</comment>
+  </data>
+  <data name="MainVM_Visible" xml:space="preserve">
+    <value>Sichtbar: {0}</value>
+    <comment>{0} = _visibleCount</comment>
+  </data>
+  <data name="MainVM_VisibleBooks" xml:space="preserve">
+    <value>Sichtbare Bücher {0}</value>
+    <comment>{0} = _visibleCount</comment>
+  </data>
+  <data name="MainVM_VisibleBooksCount" xml:space="preserve">
+    <value>Sichtbare Bücher: {0}</value>
+    <comment>{0} = count</comment>
+  </data>
+  <data name="MainVM_WhereToExportLibrary" xml:space="preserve">
+    <value>Speicherort für den Export der Bibliothek</value>
+  </data>
+  <data name="MainWindow_About" xml:space="preserve">
+    <value>Über...</value>
+  </data>
+  <data name="MainWindow_About2" xml:space="preserve">
+    <value>Ü_ber...</value>
+  </data>
+  <data name="MainWindow_Accounts" xml:space="preserve">
+    <value>Konten...</value>
+  </data>
+  <data name="MainWindow_Accounts2" xml:space="preserve">
+    <value>_Konten...</value>
+  </data>
+  <data name="MainWindow_AddAccount" xml:space="preserve">
+    <value>Konto hinzufügen</value>
+  </data>
+  <data name="MainWindow_AddToQuickFilters" xml:space="preserve">
+    <value>Zu Schnellfiltern hinzufügen</value>
+  </data>
+  <data name="MainWindow_AutoScanLibrary" xml:space="preserve">
+    <value>Bibliothek automatisch scannen</value>
+  </data>
+  <data name="MainWindow_AutoScanLibrary2" xml:space="preserve">
+    <value>Bibliothek a_utomatisch scannen</value>
+  </data>
+  <data name="MainWindow_BooksDirectoryNotSet" xml:space="preserve">
+    <value>Bücherordner nicht festgelegt</value>
+  </data>
+  <data name="MainWindow_ClearFilter" xml:space="preserve">
+    <value>Filter löschen</value>
+  </data>
+  <data name="MainWindow_ConvertAllM4bToMp3Long" xml:space="preserve">
+    <value>Alle M4B in MP3 umwandeln [dauert lange]...</value>
+  </data>
+  <data name="MainWindow_ConvertAllM4bToMp3Long2" xml:space="preserve">
+    <value>Alle _M4B in MP3 umwandeln [dauert lange]...</value>
+  </data>
+  <data name="MainWindow_DoneRemovingBooks" xml:space="preserve">
+    <value>Entfernen beenden</value>
+  </data>
+  <data name="MainWindow_EditQuickFilters" xml:space="preserve">
+    <value>Schnellfilter bearbeiten...</value>
+  </data>
+  <data name="MainWindow_ErrorLoadingAccountSettings" xml:space="preserve">
+    <value>Fehler beim Laden der Kontoeinstellungen</value>
+  </data>
+  <data name="MainWindow_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="MainWindow_Export2" xml:space="preserve">
+    <value>E_xport</value>
+  </data>
+  <data name="MainWindow_ExportLibrary" xml:space="preserve">
+    <value>Bibliothek exportieren</value>
+  </data>
+  <data name="MainWindow_ExportLibrary2" xml:space="preserve">
+    <value>Bibliothek e_xportieren</value>
+  </data>
+  <data name="MainWindow_Filter" xml:space="preserve">
+    <value>Filtern</value>
+  </data>
+  <data name="MainWindow_Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="MainWindow_Import2" xml:space="preserve">
+    <value>_Import</value>
+  </data>
+  <data name="MainWindow_LaunchHangover" xml:space="preserve">
+    <value>Hangover starten</value>
+  </data>
+  <data name="MainWindow_LaunchHangover2" xml:space="preserve">
+    <value>_Hangover starten</value>
+  </data>
+  <data name="MainWindow_LibationCouldNotLoadYourAccount" xml:space="preserve">
+    <value>Libation konnte deine Kontoeinstellungen nicht laden und hat deshalb eine neue, leere Datei für Kontoeinstellungen angelegt.
+
+Du musst deine Audible-Konten wieder hinzufügen, bevor du scannen oder herunterladen kannst.
+
+Die alte Datei wurde archiviert unter „{0}“
+
+{1}</value>
+    <comment>{0} = backupFile.PathWithoutPrefix, {1} = ex</comment>
+  </data>
+  <data name="MainWindow_LibationCouldNotLoadYourAccount2" xml:space="preserve">
+    <value>Libation konnte deine Kontoeinstellungen nicht laden. Die Datei ist möglicherweise beschädigt, aber Libation kann sie nicht löschen.
+
+Bitte verschiebe oder lösche die Datei mit den Kontoeinstellungen „{0}“
+
+{1}</value>
+    <comment>{0} = e.SettingsFilePath, {1} = e.GetException().ToString()</comment>
+  </data>
+  <data name="MainWindow_LibationLiberateYourLibrary" xml:space="preserve">
+    <value>Libation: Befreie deine Bibliothek</value>
+  </data>
+  <data name="MainWindow_LibationWalkthrough" xml:space="preserve">
+    <value>Libation-Rundgang</value>
+  </data>
+  <data name="MainWindow_Liberate" xml:space="preserve">
+    <value>Befreien</value>
+  </data>
+  <data name="MainWindow_Liberate2" xml:space="preserve">
+    <value>_Befreien</value>
+  </data>
+  <data name="MainWindow_LocateAudiobooks" xml:space="preserve">
+    <value>_Hörbücher suchen...</value>
+  </data>
+  <data name="MainWindow_NoAccountsYetAddAccount" xml:space="preserve">
+    <value>Noch keine Konten. Konto hin_zufügen...</value>
+  </data>
+  <data name="MainWindow_OpenTrashBin" xml:space="preserve">
+    <value>Papierkorb öffnen</value>
+  </data>
+  <data name="MainWindow_PleaseSetAValidBooksLocation" xml:space="preserve">
+    <value>Bitte lege in den Einstellungen einen gültigen Bücherordner fest.</value>
+  </data>
+  <data name="MainWindow_QuickFilters" xml:space="preserve">
+    <value>Schnellfilter</value>
+  </data>
+  <data name="MainWindow_QuickFilters2" xml:space="preserve">
+    <value>Schnell_filter</value>
+  </data>
+  <data name="MainWindow_RemoveBooksFromAllAccounts" xml:space="preserve">
+    <value>Bücher aus allen Konten _entfernen</value>
+  </data>
+  <data name="MainWindow_RemoveBooksFromSomeAccounts" xml:space="preserve">
+    <value>Bücher aus ausgewählten Konten e_ntfernen</value>
+  </data>
+  <data name="MainWindow_RemoveFromLibrary" xml:space="preserve">
+    <value>Aus Bibliothek entfernen...</value>
+  </data>
+  <data name="MainWindow_RemoveFromLibrary2" xml:space="preserve">
+    <value>Aus Bibliothek _entfernen...</value>
+  </data>
+  <data name="MainWindow_RemoveLibraryBooks" xml:space="preserve">
+    <value>Bücher aus Bibliothek _entfernen</value>
+  </data>
+  <data name="MainWindow_ReplaceTags" xml:space="preserve">
+    <value>Tags ersetzen...</value>
+  </data>
+  <data name="MainWindow_ReplaceTags2" xml:space="preserve">
+    <value>_Tags ersetzen...</value>
+  </data>
+  <data name="MainWindow_ScanForBetterQualityAudiobooks" xml:space="preserve">
+    <value>Nach Hörbüchern in besserer Qualität suchen</value>
+  </data>
+  <data name="MainWindow_ScanLibrary" xml:space="preserve">
+    <value>_Bibliothek scannen</value>
+  </data>
+  <data name="MainWindow_ScanLibrary2" xml:space="preserve">
+    <value>Bibliothek scannen</value>
+  </data>
+  <data name="MainWindow_ScanLibraryOfAllAccounts" xml:space="preserve">
+    <value>Bibliothek _aller Konten scannen</value>
+  </data>
+  <data name="MainWindow_ScanLibraryOfSomeAccounts" xml:space="preserve">
+    <value>Bibliothek ausgewählter _Konten scannen</value>
+  </data>
+  <data name="MainWindow_SetBookDownloadedStatusManually" xml:space="preserve">
+    <value>Buchstatus „Heruntergeladen“ manuell setzen...</value>
+  </data>
+  <data name="MainWindow_SetBookDownloadedStatusManually2" xml:space="preserve">
+    <value>Buchstatus „Heruntergeladen“ _manuell setzen...</value>
+  </data>
+  <data name="MainWindow_SetDownloadedStatusAutomatically" xml:space="preserve">
+    <value>Status „Heruntergeladen“ automatisch setzen...</value>
+  </data>
+  <data name="MainWindow_SetDownloadedStatusAutomatically2" xml:space="preserve">
+    <value>Status „Heruntergeladen“ _automatisch setzen...</value>
+  </data>
+  <data name="MainWindow_SetPDFDownloadedStatusManually" xml:space="preserve">
+    <value>PDF-Status „Heruntergeladen“ manuell setzen...</value>
+  </data>
+  <data name="MainWindow_SetPDFDownloadedStatusManually2" xml:space="preserve">
+    <value>_PDF-Status „Heruntergeladen“ manuell setzen...</value>
+  </data>
+  <data name="MainWindow_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="MainWindow_Settings2" xml:space="preserve">
+    <value>Einstellungen...</value>
+  </data>
+  <data name="MainWindow_Settings3" xml:space="preserve">
+    <value>_Einstellungen</value>
+  </data>
+  <data name="MainWindow_Settings4" xml:space="preserve">
+    <value>_Einstellungen...</value>
+  </data>
+  <data name="MainWindow_StartLibationWith1stFilterDefault" xml:space="preserve">
+    <value>Libation mit 1. Filter starten (Standard)</value>
+  </data>
+  <data name="MainWindow_TakeAGuidedTour" xml:space="preserve">
+    <value>Geführte Tour starten</value>
+  </data>
+  <data name="MainWindow_TakeAGuidedTourOfLibation" xml:space="preserve">
+    <value>Geführte Tour durch Libation</value>
+  </data>
+  <data name="MainWindow_TakeAGuidedTourOfLibation2" xml:space="preserve">
+    <value>Geführte _Tour durch Libation</value>
+  </data>
+  <data name="MainWindow_TrySigningInAgain" xml:space="preserve">
+    <value>{0}&#xD;
+&#xD;
+Erneut anmelden?</value>
+    <comment>{0} = why the sign-in was rejected</comment>
+  </data>
+  <data name="MainWindow_UpgradeFailed" xml:space="preserve">
+    <value>Update fehlgeschlagen</value>
+  </data>
+  <data name="MainWindow_Upgrading" xml:space="preserve">
+    <value>Wird aktualisiert:</value>
+  </data>
+  <data name="MainWindow_UploadVisibleBooksToAudiobookshelf" xml:space="preserve">
+    <value>Sichtbare Bücher zu Audiobookshelf hochladen...</value>
+  </data>
+  <data name="MainWindow_UploadVisibleBooksToAudiobookshelf2" xml:space="preserve">
+    <value>Sichtbare Bücher zu Audiobookshelf hoch_laden...</value>
+  </data>
+  <data name="MainWindow_VisibleBooks" xml:space="preserve">
+    <value>Sichtbare Bücher</value>
+  </data>
+  <data name="MainWindow_WouldYouLikeAGuidedTour" xml:space="preserve">
+    <value>Möchtest du eine geführte Tour für den Einstieg?</value>
+  </data>
+  <data name="MarketplacesDialog_AlwaysScannedThisIsWhereThe" xml:space="preserve">
+    <value>Wird immer gescannt. Hier ist das Konto registriert.</value>
+  </data>
+  <data name="MarketplacesDialog_Marketplaces" xml:space="preserve">
+    <value>Marktplätze</value>
+  </data>
+  <data name="MarketplacesDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="MarketplacesDialog_ThisAccountSOwnMarketplace" xml:space="preserve">
+    <value>{0} - Marktplatz dieses Kontos</value>
+    <comment>{0} = locale.Name</comment>
+  </data>
+  <data name="MarketplacesUi_1Title" xml:space="preserve">
+    <value>{0} - 1 Titel</value>
+    <comment>{0} = result.Locale.Name</comment>
+  </data>
+  <data name="MarketplacesUi_AlreadyScannedBy" xml:space="preserve">
+    <value>{0} - wird bereits von {1} gescannt</value>
+    <comment>{0} = result.Locale.Name, {1} = result.ClaimedBy</comment>
+  </data>
+  <data name="MarketplacesUi_AlreadyScannedByThisAccount" xml:space="preserve">
+    <value>{0} - wird bereits von diesem Konto gescannt</value>
+    <comment>{0} = result.Locale.Name</comment>
+  </data>
+  <data name="MarketplacesUi_AudibleKeepsASeparateLibraryFor" xml:space="preserve">
+    <value>Audible führt für jeden Marktplatz eine eigene Bibliothek. Ein Titel, den du gekauft hast, während deine Amazon-Adresse in einem anderen Land lag, bleibt in der Bibliothek dieses Landes. Libation sieht nur die hier aufgeführten Marktplätze.&#xD;
+&#xD;
+Wenn du einen Marktplatz auswählst, wird er bei den Bibliotheksscans dieses Kontos berücksichtigt. Eine zweite Anmeldung ist nicht nötig: Deine vorhandenen Anmeldedaten gelten auf jedem Marktplatz.</value>
+  </data>
+  <data name="MarketplacesUi_CheckOtherMarketplaces" xml:space="preserve">
+    <value>Andere Marktplätze prüfen</value>
+  </data>
+  <data name="MarketplacesUi_CheckingMarketplaces" xml:space="preserve">
+    <value>Marktplätze werden geprüft...</value>
+  </data>
+  <data name="MarketplacesUi_CouldNotBeChecked" xml:space="preserve">
+    <value>{0} - konnte nicht geprüft werden ({1})</value>
+    <comment>{0} = result.Locale.Name, {1} = result.Error</comment>
+  </data>
+  <data name="MarketplacesUi_FoundTitlesInAnotherMarketplaceCheck" xml:space="preserve">
+    <value>Titel auf einem anderen Marktplatz gefunden: {0}.&#xD;
+&#xD;
+Wähle ihn aus, um ihn bei Bibliotheksscans zu berücksichtigen.</value>
+    <comment>{0} = list</comment>
+  </data>
+  <data name="MarketplacesUi_FoundTitlesInOtherMarketplacesCheck" xml:space="preserve">
+    <value>Titel auf {0} anderen Marktplätzen gefunden: {1}.&#xD;
+&#xD;
+Wähle die Marktplätze aus, die bei Bibliotheksscans berücksichtigt werden sollen.</value>
+    <comment>{0} = found.Count, {1} = list</comment>
+  </data>
+  <data name="MarketplacesUi_MarketplaceCouldNotBeChecked" xml:space="preserve">
+    <value>{0} Marktplatz konnte nicht geprüft werden. Ob es dort Titel gibt, ist unbekannt.</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="MarketplacesUi_Marketplaces" xml:space="preserve">
+    <value>Marktplätze</value>
+  </data>
+  <data name="MarketplacesUi_MarketplacesCouldNotBeChecked" xml:space="preserve">
+    <value>{0} Marktplätze konnten nicht geprüft werden. Ob es dort Titel gibt, ist unbekannt.</value>
+    <comment>{0} = marketplace count</comment>
+  </data>
+  <data name="MarketplacesUi_NoMarketplaceCouldBeCheckedScan" xml:space="preserve">
+    <value>Es konnte kein Marktplatz geprüft werden. Scanne die Bibliothek dieses Kontos, um die Anmeldedaten zu erneuern, und versuche es dann erneut.</value>
+  </data>
+  <data name="MarketplacesUi_NoOtherMarketplaceHoldsTitlesFor" xml:space="preserve">
+    <value>Auf keinem anderen Marktplatz gibt es Titel für dieses Konto.</value>
+  </data>
+  <data name="MarketplacesUi_NoTitles" xml:space="preserve">
+    <value>{0} - keine Titel</value>
+    <comment>{0} = result.Locale.Name</comment>
+  </data>
+  <data name="MarketplacesUi_ReachableTitleCountUnknown" xml:space="preserve">
+    <value>{0} - erreichbar, Anzahl der Titel unbekannt</value>
+    <comment>{0} = result.Locale.Name</comment>
+  </data>
+  <data name="MarketplacesUi_ScanThisAccountSLibraryFirst" xml:space="preserve">
+    <value>Scanne zuerst die Bibliothek dieses Kontos, damit Libation Anmeldedaten zum Prüfen der anderen Marktplätze hat.</value>
+  </data>
+  <data name="MarketplacesUi_SeeWhetherThisAccountHoldsTitles" xml:space="preserve">
+    <value>Prüfen, ob dieses Konto Titel auf anderen Audible-Marktplätzen hat.</value>
+  </data>
+  <data name="MarketplacesUi_Titles" xml:space="preserve">
+    <value>{0} - {1} Titel</value>
+    <comment>{0} = result.Locale.Name, {1} = result.TitleCount</comment>
+  </data>
+  <data name="MessageBoxAlertAdminDialog_GoToGithub" xml:space="preserve">
+    <value>Zu GitHub</value>
+  </data>
+  <data name="MessageBoxAlertAdminDialog_OpenLogFilesFolder" xml:space="preserve">
+    <value>Ordner mit den Protokolldateien öffnen</value>
+  </data>
+  <data name="MessageBoxAlertAdminDialog_ReportSteps" xml:space="preserve">
+    <value>Wenn du diesen Fehler melden möchtest:
+
+1. Öffne die Seite „Issues“ von Libation auf GitHub
+2. Suche deine Protokolldateien heraus
+3. Klicke auf „New issue“
+4. Ziehe deine Protokolldateien in das Fenster</value>
+    <comment>"issues" and "New issue" are English labels on GitHub. The crash dialog shows the English in MessageBoxAlertAdminDialog.axaml instead.</comment>
+  </data>
+  <data name="MessageBoxViewModel_Abort" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="MessageBoxViewModel_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="MessageBoxViewModel_Continue" xml:space="preserve">
+    <value>Fortfahren</value>
+  </data>
+  <data name="MessageBoxViewModel_Ignore" xml:space="preserve">
+    <value>Ignorieren</value>
+  </data>
+  <data name="MessageBoxViewModel_MessageBox" xml:space="preserve">
+    <value>Meldung</value>
+  </data>
+  <data name="MessageBoxViewModel_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="MessageBoxViewModel_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="MessageBoxViewModel_Retry" xml:space="preserve">
+    <value>Wiederholen</value>
+  </data>
+  <data name="MessageBoxViewModel_Try" xml:space="preserve">
+    <value>Versuchen</value>
+  </data>
+  <data name="MessageBoxViewModel_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="MessageBox_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="MessageBox_TheseBooks" xml:space="preserve">
+    <value>diese {0} Bücher</value>
+    <comment>{0} = book count. Fills the {0} of the confirmation message</comment>
+  </data>
+  <data name="MessageBox_ThisBook" xml:space="preserve">
+    <value>dieses Buch</value>
+    <comment>{0} = 1. Fills the {0} of the confirmation message</comment>
+  </data>
+  <data name="MessageBox_VerboseLoggingEnabled" xml:space="preserve">
+    <value>Ausführliche Protokollierung aktiviert</value>
+  </data>
+  <data name="MessageBox_WarningVerboseLoggingIsEnabledThis" xml:space="preserve">
+    <value>Warnung: Die ausführliche Protokollierung ist aktiviert.
+
+Sie ist nur für die Fehlersuche gedacht. Sie erzeugt viel
+mehr Protokolle und Debug-Dateien, die beide
+nicht streng anonym sind.
+
+Wenn du mit der Fehlersuche fertig bist, solltest du
+die Protokollstufe wieder auf Information setzen und
+Libation neu starten.</value>
+  </data>
+  <data name="MyRatingCellEditor_Overall" xml:space="preserve">
+    <value>Gesamt:</value>
+  </data>
+  <data name="MyRatingCellEditor_Perform" xml:space="preserve">
+    <value>Sprecher: </value>
+  </data>
+  <data name="MyRatingCellEditor_Story" xml:space="preserve">
+    <value>Geschichte:</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookDownInQueue" xml:space="preserve">
+    <value>Buch in der Warteschlange nach unten verschieben</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookToBottomOfQueue" xml:space="preserve">
+    <value>Buch ans Ende der Warteschlange verschieben</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookToTopOfQueue" xml:space="preserve">
+    <value>Buch an den Anfang der Warteschlange verschieben</value>
+  </data>
+  <data name="ProcessBookControl_MoveBookUpInQueue" xml:space="preserve">
+    <value>Buch in der Warteschlange nach oben verschieben</value>
+  </data>
+  <data name="ProcessBookViewModel_AnErrorOccurredWhileTryingTo" xml:space="preserve">
+    <value>Beim Verarbeiten dieses Buchs ist ein Fehler aufgetreten.
+{0}
+
+- ABBRECHEN: Verarbeitung der Bücher anhalten.
+
+- WIEDERHOLEN: Dieses Buch vorerst überspringen, aber erneut versuchen, wenn es wieder eingereiht wird. Mit den übrigen Büchern in der Warteschlange fortfahren.
+
+- IGNORIEREN: Dieses Buch dauerhaft ignorieren. Mit den übrigen Büchern in der Warteschlange fortfahren. (Es gibt später keinen weiteren Versuch.)
+
+Wähle „Auf alle übrigen Bücher in dieser Warteschlange anwenden“, damit deine Auswahl für den Rest dieser Warteschlange gilt.
+Wähle „Diese Auswahl in den Einstellungen merken“, um deine Auswahl in den Einstellungen unter Download/Entschlüsselung zu speichern.</value>
+    <comment>{0} = details</comment>
+  </data>
+  <data name="ProcessBookViewModel_Cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="ProcessBookViewModel_DiskFullQueueStopped" xml:space="preserve">
+    <value>Datenträger voll, Warteschlange angehalten</value>
+  </data>
+  <data name="ProcessBookViewModel_ETA" xml:space="preserve">
+    <value>Restzeit: {0:mm\:ss}</value>
+    <comment>{0} = value</comment>
+  </data>
+  <data name="ProcessBookViewModel_Empty" xml:space="preserve">
+    <value>[leer]</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorAbort" xml:space="preserve">
+    <value>Fehler, abgebrochen</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorRetrievingDetails" xml:space="preserve">
+    <value>[Fehler beim Abrufen der Details]</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorSkipping" xml:space="preserve">
+    <value>Fehler, wird übersprungen</value>
+  </data>
+  <data name="ProcessBookViewModel_ErrorWillRetryLater" xml:space="preserve">
+    <value>Fehler, späterer Versuch folgt</value>
+  </data>
+  <data name="ProcessBookViewModel_Finished" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDenied" xml:space="preserve">
+    <value>Lizenz verweigert</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDeniedPlusOftenTemporary" xml:space="preserve">
+    <value>Lizenz verweigert (Plus; oft vorübergehend)</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDeniedReLoginNeeded" xml:space="preserve">
+    <value>Lizenz verweigert (neue Anmeldung nötig)</value>
+  </data>
+  <data name="ProcessBookViewModel_LicenseDeniedThrottled" xml:space="preserve">
+    <value>Lizenz verweigert (gedrosselt)</value>
+  </data>
+  <data name="ProcessBookViewModel_LogAutomatedBackupError" xml:space="preserve">
+    <value>Automatische Sicherung: Fehler</value>
+  </data>
+  <data name="ProcessBookViewModel_LogCancelled" xml:space="preserve">
+    <value>{0}:  Vorgang wurde abgebrochen - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogDiskFull" xml:space="preserve">
+    <value>{0}:  Der Datenträger ist voll. Schaffe Platz oder ändere in den Einstellungen den Bücherordner oder den Ordner für temporäre Dateien. - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogError" xml:space="preserve">
+    <value>FEHLER: {0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogLicenseDenied" xml:space="preserve">
+    <value>{0}:  Inhaltslizenz verweigert. Prüfe in deinem Audible-Konto, ob du Zugriff auf diesen Titel hast. - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogPlusDenied" xml:space="preserve">
+    <value>{0}:  Inhaltslizenz für diesen Titel aus dem Audible-Plus-Katalog verweigert. Prüfe in der Audible-App, ob du Zugriff hast. Wenn er dort läuft, registriere das Gerät neu: {2}. Bei starker Plus-Nutzung musst du manchmal auch 24 bis 48 Stunden warten, gelegentlich ein paar Tage. - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book, {2} = web address</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogPossibleOutage" xml:space="preserve">
+    <value>{0}:  Inhaltslizenz verweigert. Möglicherweise gibt es eine vorübergehende Störung. Wenn die Audible-App den Titel abspielt, registriere das Gerät neu: {2}. Sonst kann es helfen, 24 bis 48 Stunden zu warten, manchmal ein paar Tage. - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book, {2} = web address</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogStepBegin" xml:space="preserve">
+    <value>Schritt „{0}“ beginnt: {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogStepCompleted" xml:space="preserve">
+    <value>Schritt „{0}“ abgeschlossen: {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogThrottled" xml:space="preserve">
+    <value>{0}:  Audible meldet eine Drosselung. Melde zuerst die Libation-Geräte ab und lege das Konto neu an. Anleitung: {2}. Wenn das nicht hilft, warte 24 bis 48 Stunden, manchmal ein paar Tage. - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book, {2} = web address</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogThrottledRecovered" xml:space="preserve">
+    <value>{0}:  Audible meldet eine Drosselung bei einer alten Registrierung oder einer ohne Widevine. Libation hat die Einstellungen auf Android + Widevine umgestellt und das Konto „{2}“ für eine neue Registrierung markiert. Melde dich beim nächsten Scan oder Download an, um die Einrichtung abzuschließen. - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book, {2} = account</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogValidationFailed" xml:space="preserve">
+    <value>{0}:  Überprüfung fehlgeschlagen - {1}</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt, {1} = book</comment>
+  </data>
+  <data name="ProcessBookViewModel_LogValidationFailedNoBook" xml:space="preserve">
+    <value>{0}:  Überprüfung fehlgeschlagen</value>
+    <comment>{0} = name of the step, like Download &amp; Decrypt</comment>
+  </data>
+  <data name="ProcessBookViewModel_NoAudioFilesToUpload" xml:space="preserve">
+    <value>Keine Audiodateien zum Hochladen</value>
+  </data>
+  <data name="ProcessBookViewModel_PossibleServiceInterruption" xml:space="preserve">
+    <value>Mögliche Dienststörung</value>
+  </data>
+  <data name="ProcessBookViewModel_SkipThisBook" xml:space="preserve">
+    <value>Dieses Buch überspringen?</value>
+  </data>
+  <data name="ProcessBookViewModel_TitleIDAuthorNarr" xml:space="preserve">
+    <value>  Titel: {0}
+  ID: {1}
+  Autor: {2}
+  Sprecher: {3}</value>
+    <comment>{0} = libraryBook.Book.TitleWithSubtitle, {1} = libraryBook.Book.AudibleProductId, {2} = trunc(libraryBook.Book.AuthorNames), {3} = trunc(libraryBook.Book.NarratorNames)</comment>
+  </data>
+  <data name="ProcessBookViewModel_UploadFailed" xml:space="preserve">
+    <value>Hochladen fehlgeschlagen</value>
+  </data>
+  <data name="ProcessBookViewModel_ValidationFail" xml:space="preserve">
+    <value>Überprüfung fehlgeschlagen</value>
+  </data>
+  <data name="ProcessQueueControl_AtOnce" xml:space="preserve">
+    <value>Gleichzeitig</value>
+  </data>
+  <data name="ProcessQueueControl_AutoScroll" xml:space="preserve">
+    <value>Automatisch scrollen</value>
+  </data>
+  <data name="ProcessQueueControl_CancelAll" xml:space="preserve">
+    <value>Alle abbrechen</value>
+  </data>
+  <data name="ProcessQueueControl_ClearFinished" xml:space="preserve">
+    <value>Fertige entfernen</value>
+  </data>
+  <data name="ProcessQueueControl_ClearLog" xml:space="preserve">
+    <value>Protokoll leeren</value>
+  </data>
+  <data name="ProcessQueueControl_CopyLogEntriesToClipboard" xml:space="preserve">
+    <value>Protokolleinträge in Zwischenablage kopieren</value>
+  </data>
+  <data name="ProcessQueueControl_DLLimit" xml:space="preserve">
+    <value>DL-Limit</value>
+  </data>
+  <data name="ProcessQueueControl_FewerBooksDownloadAtOnceThan" xml:space="preserve">
+    <value>Es werden weniger Bücher gleichzeitig heruntergeladen als ausgewählt, weil dieser Computer weniger Prozessoren zum Entschlüsseln hat.</value>
+  </data>
+  <data name="ProcessQueueControl_HowManyBooksToDownloadAnd" xml:space="preserve">
+    <value>Wie viele Bücher gleichzeitig heruntergeladen und entschlüsselt werden. Bei 1 werden sie nacheinander heruntergeladen.</value>
+  </data>
+  <data name="ProcessQueueControl_KeepActiveDownloadsScrolledIntoView" xml:space="preserve">
+    <value>Laufende Downloads durch Scrollen im Blick behalten.</value>
+  </data>
+  <data name="ProcessQueueControl_Message" xml:space="preserve">
+    <value>Meldung</value>
+  </data>
+  <data name="ProcessQueueControl_ProcessQueue" xml:space="preserve">
+    <value>Warteschlange</value>
+  </data>
+  <data name="ProcessQueueControl_QueueLog" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="ProcessQueueControl_Timestamp" xml:space="preserve">
+    <value>Zeitstempel</value>
+  </data>
+  <data name="ProcessQueueViewModel_AtATime" xml:space="preserve">
+    <value>({0} gleichzeitig)</value>
+    <comment>{0} = EffectiveConcurrentDownloads</comment>
+  </data>
+  <data name="ProcessQueueViewModel_AudiobookshelfIsNotFullyConfigured" xml:space="preserve">
+    <value>Audiobookshelf ist nicht vollständig eingerichtet:
+
+{0}
+
+Trage das im Hauptfenster von Libation unter Einstellungen &gt; Audiobookshelf ein und versuche es dann erneut.</value>
+    <comment>{0} = list of what is missing, one per line</comment>
+  </data>
+  <data name="ProcessQueueViewModel_AudiobookshelfNotConfigured" xml:space="preserve">
+    <value>Audiobookshelf nicht eingerichtet</value>
+  </data>
+  <data name="ProcessQueueViewModel_BooksDirectoryNotPersistent" xml:space="preserve">
+    <value>Bücherordner nicht dauerhaft</value>
+  </data>
+  <data name="ProcessQueueViewModel_BooksDirectoryNotSet" xml:space="preserve">
+    <value>Bücherordner nicht festgelegt</value>
+  </data>
+  <data name="ProcessQueueViewModel_BooksLocationIsNotKeptByFlatpak" xml:space="preserve">
+    <value>Libation läuft als Flatpak, und der Bücherordner liegt nicht in einem Ordner, den Flatpak behält:
+{0}
+
+Dort gespeicherte Dateien werden beim Schließen von Libation gelöscht. Ändere den Bücherordner in den Einstellungen auf einen Ordner innerhalb von ~/Music, ~/Documents, ~/Libation oder einem Ordner, den du für das Flatpak freigegeben hast.</value>
+    <comment>{0} = config.Books</comment>
+  </data>
+  <data name="ProcessQueueViewModel_DailyDownloadLimitCapacityIsAvailable" xml:space="preserve">
+    <value>Tägliches Download-Limit: Es ist wieder Kapazität frei. Weiter mit {0}.</value>
+    <comment>{0} = nextBook.LibraryBook.Book.TitleWithSubtitle</comment>
+  </data>
+  <data name="ProcessQueueViewModel_DownloadNotQueued" xml:space="preserve">
+    <value>Download nicht eingereiht</value>
+  </data>
+  <data name="ProcessQueueViewModel_FailedToCreateBooksDirectory" xml:space="preserve">
+    <value>Bücherordner konnte nicht erstellt werden</value>
+  </data>
+  <data name="ProcessQueueViewModel_FailedToCreateDecryptInProgress" xml:space="preserve">
+    <value>Ordner „DecryptInProgress“ konnte nicht erstellt werden</value>
+  </data>
+  <data name="ProcessQueueViewModel_FailedToCreateDownloadsInProgress" xml:space="preserve">
+    <value>Ordner „DownloadsInProgress“ konnte nicht erstellt werden</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibationCouldNotQueueADownload" xml:space="preserve">
+    <value>Libation konnte keinen Download für diesen Titel einreihen.
+
+Wenn er herunterladbar sein sollte: Prüfe, ob er bereits befreit ist, markiere ihn als „Download ausstehend“ oder prüfe, ob ein Bibliotheksscan nötig ist.</value>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToCreateThe" xml:space="preserve">
+    <value>Libation konnte den Bücherordner nicht erstellen:
+{0}
+
+Bitte ändere den Bücherordner in den Einstellungen.</value>
+    <comment>{0} = config.Books</comment>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToCreateThe2" xml:space="preserve">
+    <value>Libation konnte den Ordner „DownloadsInProgress“ nicht erstellen in:
+{0}
+
+Bitte ändere den Ordner für temporäre Dateien in den Einstellungen.</value>
+    <comment>{0} = config.InProgress</comment>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToCreateThe3" xml:space="preserve">
+    <value>Libation konnte den Ordner „DecryptInProgress“ nicht erstellen in:
+{0}
+
+Bitte ändere den Ordner für temporäre Dateien in den Einstellungen.</value>
+    <comment>{0} = config.InProgress</comment>
+  </data>
+  <data name="ProcessQueueViewModel_LibationWasUnableToReadThe" xml:space="preserve">
+    <value>Libation konnte den Bücherordner nicht lesen:
+{0}
+
+Wenn er auf einem Wechsel- oder Netzlaufwerk liegt, prüfe, ob das Laufwerk verbunden ist und funktioniert. Ändere andernfalls den Bücherordner in den Einstellungen.</value>
+    <comment>{0} = booksDirectory</comment>
+  </data>
+  <data name="ProcessQueueViewModel_LibraryScanRequired" xml:space="preserve">
+    <value>Bibliotheksscan erforderlich</value>
+  </data>
+  <data name="ProcessQueueViewModel_NoneOfTheSelectedBooksAreDownloaded" xml:space="preserve">
+    <value>Keines der ausgewählten Bücher ist als heruntergeladen markiert.
+
+Nur Bücher, die bereits in den Bücherordner heruntergeladen wurden, können zu Audiobookshelf hochgeladen werden. Bücher mit fehlerhaftem Download werden ebenfalls übersprungen.</value>
+  </data>
+  <data name="ProcessQueueViewModel_NothingToUpload" xml:space="preserve">
+    <value>Nichts zum Hochladen</value>
+  </data>
+  <data name="ProcessQueueViewModel_PleaseChooseABooksLocationFolder" xml:space="preserve">
+    <value>Bitte wähle in den Einstellungen einen Bücherordner aus.</value>
+  </data>
+  <data name="ProcessQueueViewModel_ThisTitleIsMarkedAbsentFrom" xml:space="preserve">
+    <value>Dieser Titel fehlte beim letzten Bibliotheksscan.
+
+Starte einen Scan (oder `libationcli scan`), damit Libation deine Bibliothek aktualisieren kann, und versuche es dann erneut.</value>
+  </data>
+  <data name="ProcessQueueViewModel_UnableToReadBooksDirectory" xml:space="preserve">
+    <value>Bücherordner kann nicht gelesen werden</value>
+  </data>
+  <data name="ProcessQueueViewModel_UploadsAreAlreadyInTheQueue" xml:space="preserve">
+    <value>Die ausgewählten heruntergeladenen Bücher sind bereits in der Warteschlange.
+
+Warte, bis sie fertig sind, oder brich die aktuelle Warteschlange ab. Versuche das Hochladen dann erneut.</value>
+  </data>
+  <data name="ProductsDisplayViewModel_AreYouSureYouWantTo" xml:space="preserve">
+    <value>Möchtest du wirklich {0} aus der Bibliothek von Libation entfernen?</value>
+    <comment>{0} = "this 1 book" or "these 3 books" (MessageBox_ThisBook / MessageBox_TheseBooks)</comment>
+  </data>
+  <data name="ProductsDisplayViewModel_ErrorScanningLibrary" xml:space="preserve">
+    <value>Fehler beim Scannen der Bibliothek</value>
+  </data>
+  <data name="ProductsDisplayViewModel_ErrorScanningLibraryYouMayStill" xml:space="preserve">
+    <value>Fehler beim Scannen der Bibliothek. Du kannst trotzdem Bücher manuell auswählen, um sie aus der Bibliothek von Libation zu entfernen.</value>
+  </data>
+  <data name="ProductsDisplayViewModel_RemoveBooksFromLibation" xml:space="preserve">
+    <value>Bücher aus Libation entfernen?</value>
+  </data>
+  <data name="ProductsDisplayViewModel_SomeBooksWereLeftUnchecked" xml:space="preserve">
+    <value>Einige Bücher wurden nicht ausgewählt</value>
+  </data>
+  <data name="ProductsDisplay_Account" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="ProductsDisplay_AllFiles" xml:space="preserve">
+    <value>Alle Dateien (*.*)</value>
+  </data>
+  <data name="ProductsDisplay_Authors" xml:space="preserve">
+    <value>Autoren</value>
+  </data>
+  <data name="ProductsDisplay_Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="ProductsDisplay_ClickToEditTags" xml:space="preserve">
+    <value>Klicken, um Tags zu bearbeiten</value>
+  </data>
+  <data name="ProductsDisplay_ClickToSeeFullDescription" xml:space="preserve">
+    <value>Klicken, um die vollständige Beschreibung zu sehen</value>
+  </data>
+  <data name="ProductsDisplay_ClickToSeeFullSize" xml:space="preserve">
+    <value>Klicken, um das Bild in voller Größe zu sehen</value>
+  </data>
+  <data name="ProductsDisplay_CopyRowContents" xml:space="preserve">
+    <value>Zeileninhalt kopie_ren</value>
+  </data>
+  <data name="ProductsDisplay_CouldNotRemoveBooksFromAudible" xml:space="preserve">
+    <value>Bücher konnten nicht aus Audible entfernt werden.</value>
+  </data>
+  <data name="ProductsDisplay_CouldNotRemoveBooksFromThe" xml:space="preserve">
+    <value>Bücher konnten nicht aus der Bibliothek entfernt werden.</value>
+  </data>
+  <data name="ProductsDisplay_CouldNotUpdateDownloadStatus" xml:space="preserve">
+    <value>Download-Status konnte nicht aktualisiert werden.</value>
+  </data>
+  <data name="ProductsDisplay_Cover" xml:space="preserve">
+    <value>{0} - Cover</value>
+    <comment>{0} = gEntry.Title</comment>
+  </data>
+  <data name="ProductsDisplay_Cover2" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="ProductsDisplay_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="ProductsDisplay_Finished" xml:space="preserve">
+    <value>Gehört</value>
+  </data>
+  <data name="ProductsDisplay_FinishedListening" xml:space="preserve">
+    <value>Zu Ende gehört</value>
+  </data>
+  <data name="ProductsDisplay_IncludedUntil" xml:space="preserve">
+    <value>Enthalten
+bis</value>
+  </data>
+  <data name="ProductsDisplay_IsSpatial" xml:space="preserve">
+    <value>Raum-
+klang</value>
+  </data>
+  <data name="ProductsDisplay_LastDownload" xml:space="preserve">
+    <value>Letzter
+Download</value>
+  </data>
+  <data name="ProductsDisplay_Length" xml:space="preserve">
+    <value>Länge</value>
+  </data>
+  <data name="ProductsDisplay_Liberate" xml:space="preserve">
+    <value>Befreien</value>
+  </data>
+  <data name="ProductsDisplay_LibraryOperationFailed" xml:space="preserve">
+    <value>Bibliotheksvorgang fehlgeschlagen</value>
+  </data>
+  <data name="ProductsDisplay_Misc" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="ProductsDisplay_MyRating" xml:space="preserve">
+    <value>Meine
+Bewertung</value>
+  </data>
+  <data name="ProductsDisplay_Narrators" xml:space="preserve">
+    <value>Sprecher</value>
+  </data>
+  <data name="ProductsDisplay_NoCoverArt" xml:space="preserve">
+    <value>Kein Cover</value>
+  </data>
+  <data name="ProductsDisplay_NoCoverArtIsAvailableFor" xml:space="preserve">
+    <value>Für dieses Buch ist kein Cover verfügbar.</value>
+  </data>
+  <data name="ProductsDisplay_ProductRating" xml:space="preserve">
+    <value>Produkt-
+bewertung</value>
+  </data>
+  <data name="ProductsDisplay_PurchaseDate" xml:space="preserve">
+    <value>Kauf-
+datum</value>
+  </data>
+  <data name="ProductsDisplay_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="ProductsDisplay_Series" xml:space="preserve">
+    <value>Serie</value>
+  </data>
+  <data name="ProductsDisplay_SeriesOrder" xml:space="preserve">
+    <value>Nr. in
+Serie</value>
+  </data>
+  <data name="ProductsDisplay_ShowHideColumns" xml:space="preserve">
+    <value>Spalten ein-/ausblenden</value>
+  </data>
+  <data name="ProductsDisplay_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="ProductsDisplay_Title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="RemoveToTrashDialog_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RemoveToTrashNoticeUi_DialogTitle" xml:space="preserve">
+    <value>In den Papierkorb verschoben</value>
+  </data>
+  <data name="RemoveToTrashNoticeUi_RemovedBooks" xml:space="preserve">
+    <value>{0} Bücher wurden aus deiner Bibliothek entfernt.&#xD;
+&#xD;
+Sie wurden in den Papierkorb verschoben und nicht endgültig gelöscht. Deine Audiodateien wurden nicht verändert. Um die Bücher zurückzuholen, öffne Einstellungen &gt; Papierkorb, wähle sie aus und klicke auf „Wiederherstellen“.</value>
+    <comment>{0} = count, never 1</comment>
+  </data>
+  <data name="RemoveToTrashNoticeUi_RemovedOneBook" xml:space="preserve">
+    <value>{0} Buch wurde aus deiner Bibliothek entfernt.&#xD;
+&#xD;
+Es wurde in den Papierkorb verschoben und nicht endgültig gelöscht. Deine Audiodateien wurden nicht verändert. Um es zurückzuholen, öffne Einstellungen &gt; Papierkorb, wähle das Buch aus und klicke auf „Wiederherstellen“.</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="RemoveToTrashNoticeUi_ShowEveryTime" xml:space="preserve">
+    <value>Diesen Hinweis jedes Mal anzeigen</value>
+  </data>
+  <data name="ScanAccountsDialog_CheckTheAccountsToScanAnd" xml:space="preserve">
+    <value>Wähle die Konten aus, die gescannt und importiert werden sollen.
+Die Standardauswahl änderst du unter: Einstellungen &gt; Konten</value>
+  </data>
+  <data name="ScanAccountsDialog_EditAccounts" xml:space="preserve">
+    <value>Konten bearbeiten</value>
+  </data>
+  <data name="ScanAccountsDialog_Import" xml:space="preserve">
+    <value>Importieren</value>
+  </data>
+  <data name="ScanAccountsDialog_WhichAccounts" xml:space="preserve">
+    <value>Welche Konten?</value>
+  </data>
+  <data name="SearchIndexRecovery_LibationCouldNotUseItsSearch" xml:space="preserve">
+    <value>Libation konnte den Suchindex nicht verwenden und nicht automatisch reparieren. Deine Bibliothek selbst ist in Ordnung. Betroffen sind nur Suche und Filter.
+
+So behebst du das Problem von Hand:
+1. Klicke in den Einstellungen auf „Protokollordner öffnen“
+2. Schließe Libation
+3. Lösche den Ordner SearchEngine, den du dort findest
+4. Starte Libation wieder</value>
+  </data>
+  <data name="SearchIndexRecovery_SearchIndexNeedsAttention" xml:space="preserve">
+    <value>Problem mit dem Suchindex</value>
+  </data>
+  <data name="SearchSyntaxDialog_AliceSAdventuresInWonderlandID" xml:space="preserve">
+    <value>Alice's Adventures in
+  Wonderland (ID: B015D78L0U)
+
+	 id:B015D78L0U
+
+Alle diese Namen sind
+Synonyme für das ID-Feld</value>
+  </data>
+  <data name="SearchSyntaxDialog_BOOLEANTRUEFALSEFIELDS" xml:space="preserve">
+    <value>BOOLESCHE FELDER (TRUE/FALSE)</value>
+  </data>
+  <data name="SearchSyntaxDialog_FilterOptions" xml:space="preserve">
+    <value>Filteroptionen</value>
+  </data>
+  <data name="SearchSyntaxDialog_FindBooksBetween1100Minutes" xml:space="preserve">
+    <value>Bücher mit 1 bis 100 Minuten Länge
+	 length:[1 TO 100]
+Bücher mit genau 1 Std. Länge
+	 length:60
+Bücher, die vom 01.01.2020 bis
+31.12.2023 erschienen sind
+	 datepublished:[20200101 TO 20231231]</value>
+  </data>
+  <data name="SearchSyntaxDialog_FindBooksThatYouHavenT" xml:space="preserve">
+    <value>Bücher ohne eigene Bewertung:
+	 -IsRated</value>
+  </data>
+  <data name="SearchSyntaxDialog_FullLuceneQuerySyntaxIsSupported" xml:space="preserve">
+    <value>Die vollständige Lucene-Abfragesyntax wird unterstützt
+Felder mit ähnlichen Namen sind Synonyme (z. B. Author, Authors, AuthorNames)</value>
+  </data>
+  <data name="SearchSyntaxDialog_IDFIELDS" xml:space="preserve">
+    <value>ID-FELDER</value>
+  </data>
+  <data name="SearchSyntaxDialog_NUMBERFIELDS" xml:space="preserve">
+    <value>ZAHLENFELDER</value>
+  </data>
+  <data name="SearchSyntaxDialog_STRINGFIELDS" xml:space="preserve">
+    <value>TEXTFELDER</value>
+  </data>
+  <data name="SearchSyntaxDialog_SearchForWizardOfOzTitle" xml:space="preserve">
+    <value>Suche nach wizard of oz:
+	 title:oz
+	 title:"wizard of oz"</value>
+  </data>
+  <data name="SearchSyntaxDialog_TAGFORMATTagName" xml:space="preserve">
+    <value>TAG-FORMAT: [tagName]</value>
+  </data>
+  <data name="SeriesViewDialog_ERROR" xml:space="preserve">
+    <value>FEHLER</value>
+  </data>
+  <data name="SeriesViewDialog_ERRORLOADINGSERIESINFO" xml:space="preserve">
+    <value>FEHLER BEIM LADEN DER SERIENINFOS&#xD;
+&#xD;
+{0}</value>
+    <comment>{0} = ex.Message</comment>
+  </data>
+  <data name="SeriesViewDialog_ViewAllItemsInSeries" xml:space="preserve">
+    <value>Alle Titel der Serie anzeigen</value>
+  </data>
+  <data name="SeriesViewGrid_Availability" xml:space="preserve">
+    <value>Verfügbarkeit</value>
+  </data>
+  <data name="SeriesViewGrid_ClickToSeeFullSize" xml:space="preserve">
+    <value>Klicken, um das Bild in voller Größe zu sehen</value>
+  </data>
+  <data name="SeriesViewGrid_Cover" xml:space="preserve">
+    <value>{0} - Cover</value>
+    <comment>{0} = libraryBook.Title</comment>
+  </data>
+  <data name="SeriesViewGrid_Cover2" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="SeriesViewGrid_Finished" xml:space="preserve">
+    <value>Gehört</value>
+  </data>
+  <data name="SeriesViewGrid_FinishedListening" xml:space="preserve">
+    <value>Zu Ende gehört</value>
+  </data>
+  <data name="SeriesViewGrid_NoCoverArt" xml:space="preserve">
+    <value>Kein Cover</value>
+  </data>
+  <data name="SeriesViewGrid_NoCoverArtIsAvailableFor" xml:space="preserve">
+    <value>Für dieses Buch ist kein Cover verfügbar.</value>
+  </data>
+  <data name="SeriesViewGrid_OpenAudibleProductPage" xml:space="preserve">
+    <value>Audible-Produktseite öffnen</value>
+  </data>
+  <data name="SeriesViewGrid_SeriesOrder" xml:space="preserve">
+    <value>Nr. in
+Serie</value>
+  </data>
+  <data name="SeriesViewGrid_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="SeriesViewGrid_Title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Setting_AllowLibationFixup" xml:space="preserve">
+    <value>Libation darf Hörbuch-Metadaten korrigieren</value>
+    <comment>Configuration.AllowLibationFixup [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfApiToken" xml:space="preserve">
+    <value>API-Token</value>
+    <comment>Configuration.AudiobookshelfApiToken [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfEnabled" xml:space="preserve">
+    <value>Heruntergeladene Bücher automatisch hochladen</value>
+    <comment>Configuration.AudiobookshelfEnabled [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfFolderId" xml:space="preserve">
+    <value>Ordner</value>
+    <comment>Configuration.AudiobookshelfFolderId [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfIncludePdfs" xml:space="preserve">
+    <value>PDFs beim Hochladen zu Audiobookshelf einschließen</value>
+    <comment>Configuration.AudiobookshelfIncludePdfs [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfLibraryId" xml:space="preserve">
+    <value>Bibliothek</value>
+    <comment>Configuration.AudiobookshelfLibraryId [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AudiobookshelfServerUrl" xml:space="preserve">
+    <value>Server-URL (nur Basisadresse)</value>
+    <comment>Configuration.AudiobookshelfServerUrl [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AutoDownloadEpisodes" xml:space="preserve">
+    <value>Bücher automatisch herunterladen? Nach dem Scan neue Bücher aus ausgewählten Konten herunterladen.</value>
+    <comment>Configuration.AutoDownloadEpisodes [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AutoScan" xml:space="preserve">
+    <value>Regelmäßig automatisch im Hintergrund scannen?</value>
+    <comment>Configuration.AutoScan [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_AutoScrollQueue" xml:space="preserve">
+    <value>In der Download-Warteschlange automatisch scrollen, um laufende Downloads im Blick zu behalten.</value>
+    <comment>Configuration.AutoScrollQueue [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_BadBook" xml:space="preserve">
+    <value>Wenn beim Befreien von Büchern ein Fehler auftritt, soll Libation:</value>
+    <comment>Configuration.BadBook [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_Books" xml:space="preserve">
+    <value>Speicherort für Bücher. Auch neu befreite Bücher werden hier abgelegt</value>
+    <comment>Configuration.Books [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ChapterFileTemplate" xml:space="preserve">
+    <value>Format für gespeicherte Audiodateien, wenn sie nach Kapiteln aufgeteilt werden</value>
+    <comment>Configuration.ChapterFileTemplate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ChapterTitleTemplate" xml:space="preserve">
+    <value>Format für den in den Metadaten gespeicherten Titel der Datei</value>
+    <comment>Configuration.ChapterTitleTemplate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_CheckForPreRelease" xml:space="preserve">
+    <value>Vorabversionen erhalten (nicht vollständig getestet, möglicherweise instabil)</value>
+    <comment>Configuration.CheckForPreRelease [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_CheckForUpgradesAtStartup" xml:space="preserve">
+    <value>Beim Start nach neuen Libation-Versionen suchen</value>
+    <comment>Configuration.CheckForUpgradesAtStartup [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ClipsBookmarksFileFormat" xml:space="preserve">
+    <value>Dateiformat zum Speichern von Clips und Lesezeichen</value>
+    <comment>Configuration.ClipsBookmarksFileFormat [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_CombineNestedChapterTitles" xml:space="preserve">
+    <value>Verschachtelte Kapiteltitel zusammenfassen</value>
+    <comment>Configuration.CombineNestedChapterTitles [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_CreateCueSheet" xml:space="preserve">
+    <value>Cue-Sheet erstellen (.cue)</value>
+    <comment>Configuration.CreateCueSheet [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_CreationTime" xml:space="preserve">
+    <value>Dateizeitstempel „Erstellt“ setzen auf:</value>
+    <comment>Configuration.CreationTime [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DailyDownloadLimit" xml:space="preserve">
+    <value>Tägliches Download-Limit (jeweils letzte 24 Stunden):</value>
+    <comment>Configuration.DailyDownloadLimit [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DailyDownloadLimitQuantity" xml:space="preserve">
+    <value>Limit:</value>
+    <comment>Configuration.DailyDownloadLimitQuantity [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DailyDownloadLimitUnit" xml:space="preserve">
+    <value>Einheit:</value>
+    <comment>Configuration.DailyDownloadLimitUnit [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DecryptToLossy" xml:space="preserve">
+    <value>In ein verlustbehaftetes Format entschlüsseln?</value>
+    <comment>Configuration.DecryptToLossy [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DeviceRegistrationKind" xml:space="preserve">
+    <value>Virtuelles Gerät, als das sich Libation bei der Anmeldung registriert (immer Android; ältere Enum-Werte bleiben für die Kompatibilität der Konfiguration erhalten).</value>
+    <comment>Configuration.DeviceRegistrationKind [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DownloadClipsBookmarks" xml:space="preserve">
+    <value>Clips und Lesezeichen herunterladen?</value>
+    <comment>Configuration.DownloadClipsBookmarks [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DownloadCoverArt" xml:space="preserve">
+    <value>Cover neben dem Hörbuch speichern?</value>
+    <comment>Configuration.DownloadCoverArt [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DownloadEpisodes" xml:space="preserve">
+    <value>Episoden herunterladen? (z. B. Podcasts) Wenn deaktiviert, werden bereits in Libation vorhandene Episoden nicht heruntergeladen.</value>
+    <comment>Configuration.DownloadEpisodes [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_DownloadSpeedLimit" xml:space="preserve">
+    <value>Globales Limit für die Download-Geschwindigkeit in Byte pro Sekunde.</value>
+    <comment>Configuration.DownloadSpeedLimit [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_FileDownloadQuality" xml:space="preserve">
+    <value>Von Audible angeforderte Audioqualität:</value>
+    <comment>Configuration.FileDownloadQuality [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_FileTemplate" xml:space="preserve">
+    <value>Format für gespeicherte PDF- und Audiodateien</value>
+    <comment>Configuration.FileTemplate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_FirstLaunch" xml:space="preserve">
+    <value>Gibt an, dass Libation zum ersten Mal ausgeführt wird</value>
+    <comment>Configuration.FirstLaunch [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_FolderTemplate" xml:space="preserve">
+    <value>Format für die Ordner, in denen Dateien gespeichert werden</value>
+    <comment>Configuration.FolderTemplate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_GridColumnsDisplayIndices" xml:space="preserve">
+    <value>Ein Dictionary mit GridView-Eigenschaftsnamen und int-Werten für den Anzeigeindex der Spalte in ProductsGrid</value>
+    <comment>Configuration.GridColumnsDisplayIndices [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_GridColumnsVisibilities" xml:space="preserve">
+    <value>Ein Dictionary mit GridView-Eigenschaftsnamen und bool-Werten für die Sichtbarkeit der Spalte in ProductsGrid</value>
+    <comment>Configuration.GridColumnsVisibilities [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_GridColumnsWidths" xml:space="preserve">
+    <value>Ein Dictionary mit GridView-Eigenschaftsnamen und int-Werten für die Breite der Spalte in ProductsGrid</value>
+    <comment>Configuration.GridColumnsWidths [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_GridFontScaleFactor" xml:space="preserve">
+    <value>Schriftgröße der Buchanzeige</value>
+    <comment>Configuration.GridFontScaleFactor [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_GridScaleFactor" xml:space="preserve">
+    <value>Tabellengröße der Buchanzeige</value>
+    <comment>Configuration.GridScaleFactor [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ImportEpisodes" xml:space="preserve">
+    <value>Episoden importieren? (z. B. Podcasts) Wenn deaktiviert, werden Episoden nicht in Libation importiert.</value>
+    <comment>Configuration.ImportEpisodes [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ImportPlusTitles" xml:space="preserve">
+    <value>Audible-Plus-Bücher importieren (Bücher, die dir nicht gehören)? Wenn deaktiviert, werden Audible-Plus-Bücher nicht in Libation importiert.</value>
+    <comment>Configuration.ImportPlusTitles [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_InProgress" xml:space="preserve">
+    <value>Temporärer Speicherort für Dateien, während sie heruntergeladen und entschlüsselt werden.&#xD;
+Nach dem Entschlüsseln liegt die fertige Datei im Bücherordner&#xD;
+Verwende am besten keinen Ordner, der in Echtzeit gesichert wird, z. B. Dropbox, iCloud, Google Drive</value>
+    <comment>Configuration.InProgress [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LameBitrate" xml:space="preserve">
+    <value>LAME-Zielbitrate [16,320]</value>
+    <comment>Configuration.LameBitrate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LameConstantBitrate" xml:space="preserve">
+    <value>Encoder auf konstante Bitrate beschränken?</value>
+    <comment>Configuration.LameConstantBitrate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LameDownsampleMono" xml:space="preserve">
+    <value>LAME-Encoder mischt auf Mono herunter</value>
+    <comment>Configuration.LameDownsampleMono [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LameEncoderQuality" xml:space="preserve">
+    <value>Qualität des LAME-Encoders</value>
+    <comment>Configuration.LameEncoderQuality [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LameMatchSourceBR" xml:space="preserve">
+    <value>Bitrate der Quelle übernehmen?</value>
+    <comment>Configuration.LameMatchSourceBR [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LameTargetBitrate" xml:space="preserve">
+    <value>Ziel des LAME-Encoders. true = Bitrate, false = Qualität</value>
+    <comment>Configuration.LameTargetBitrate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LameVBRQuality" xml:space="preserve">
+    <value>LAME-VBR-Zielqualität [10,100]</value>
+    <comment>Configuration.LameVBRQuality [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LastWriteTime" xml:space="preserve">
+    <value>Dateizeitstempel „Geändert“ setzen auf:</value>
+    <comment>Configuration.LastWriteTime [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LibationFiles" xml:space="preserve">
+    <value>Speicherort für vom Programm erstellte Dateien</value>
+    <comment>Configuration.LibationFiles [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_LogLevel" xml:space="preserve">
+    <value>Die Wichtigkeit eines Protokollereignisses</value>
+    <comment>Configuration.LogLevel [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_MaxConcurrentDownloads" xml:space="preserve">
+    <value>Höchstzahl der Bücher, die gleichzeitig heruntergeladen und entschlüsselt werden. Bei 1 wird immer nur ein Buch heruntergeladen.</value>
+    <comment>Configuration.MaxConcurrentDownloads [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_MaxSampleRate" xml:space="preserve">
+    <value>Maximale Abtastrate</value>
+    <comment>Configuration.MaxSampleRate [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_MaximumFileDuration" xml:space="preserve">
+    <value>Maximale Dateidauer (Sekunden)</value>
+    <comment>Configuration.MaximumFileDuration [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_MergeOpeningAndEndCredits" xml:space="preserve">
+    <value>Vor- und Abspann mit dem folgenden/vorherigen Kapitel zusammenführen</value>
+    <comment>Configuration.MergeOpeningAndEndCredits [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_MinimumFileDuration" xml:space="preserve">
+    <value>Minimale Dateidauer (Sekunden)</value>
+    <comment>Configuration.MinimumFileDuration [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_MoveMoovToBeginning" xml:space="preserve">
+    <value>Das MP4-moov-Atom an den Anfang der Datei verschieben?</value>
+    <comment>Configuration.MoveMoovToBeginning [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_OverwriteExisting" xml:space="preserve">
+    <value>Vorhandene Dateien überschreiben?</value>
+    <comment>Configuration.OverwriteExisting [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_PostgresqlConnectionString" xml:space="preserve">
+    <value>Verbindungszeichenfolge für PostgreSQL</value>
+    <comment>Configuration.PostgresqlConnectionString [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ReplacementCharacters" xml:space="preserve">
+    <value>Zeichenersetzung in Dateinamen bearbeiten</value>
+    <comment>Configuration.ReplacementCharacters [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_Request_xHE_AAC" xml:space="preserve">
+    <value>xHE-AAC-Codec anfordern</value>
+    <comment>Configuration.Request_xHE_AAC [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_RetainAaxFile" xml:space="preserve">
+    <value>AAX-Datei nach erfolgreichem Entschlüsseln behalten</value>
+    <comment>Configuration.RetainAaxFile [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_SaveMetadataToFile" xml:space="preserve">
+    <value>Hörbuch-Metadaten in &lt;Dateiname&gt;.metadata.json speichern</value>
+    <comment>Configuration.SaveMetadataToFile [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_SavePodcastsToParentFolder" xml:space="preserve">
+    <value>Alle Podcast-Episoden einer Serie im übergeordneten Ordner der Serie speichern?</value>
+    <comment>Configuration.SavePodcastsToParentFolder [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ShowImportedStats" xml:space="preserve">
+    <value>Anzahl neu importierter Titel anzeigen? Wenn deaktiviert, erscheint nach dem Bibliotheksscan kein Pop-up.</value>
+    <comment>Configuration.ShowImportedStats [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ShowRemoveToTrashNotice" xml:space="preserve">
+    <value>Hinweis anzeigen, wenn Bücher aus der Bibliothek entfernt werden?</value>
+    <comment>Configuration.ShowRemoveToTrashNotice [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_SplitFilesByChapter" xml:space="preserve">
+    <value>Meine Bücher nach Kapiteln in mehrere Dateien aufteilen</value>
+    <comment>Configuration.SplitFilesByChapter [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_StripAudibleBrandAudio" xml:space="preserve">
+    <value>Audible-Branding am Anfang und Ende der Hörbücher entfernen.&#xD;
+(z. B. „This is Audible“)</value>
+    <comment>Configuration.StripAudibleBrandAudio [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_StripUnabridged" xml:space="preserve">
+    <value>„(Unabridged)“ aus den Metadaten-Tags der Hörbücher entfernen</value>
+    <comment>Configuration.StripUnabridged [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_ThemeVariant" xml:space="preserve">
+    <value>Farbdesign von Libation</value>
+    <comment>Configuration.ThemeVariant [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_TokenStorageMethod" xml:space="preserve">
+    <value>Authentifizierungs-Token verschlüsselt speichern. Wenn deaktiviert, werden sie im Klartext gespeichert.</value>
+    <comment>Configuration.TokenStorageMethod [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_UiLanguage" xml:space="preserve">
+    <value>Anzeigesprache. Wenn leer, gilt die Systemsprache.</value>
+    <comment>Configuration.UiLanguage [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_UseBookDescriptionAsComment" xml:space="preserve">
+    <value>Vollständige Buchbeschreibung als Kommentar-Tag verwenden</value>
+    <comment>Configuration.UseBookDescriptionAsComment [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_UseCoverAsFolderIcon" xml:space="preserve">
+    <value>Cover als Ordnersymbol verwenden.</value>
+    <comment>Configuration.UseCoverAsFolderIcon [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_UseWebView" xml:space="preserve">
+    <value>Den integrierten Webbrowser von Libation zur Anmeldung bei Audible verwenden?</value>
+    <comment>Configuration.UseWebView [Description]. The English must match it.</comment>
+  </data>
+  <data name="Setting_UseWidevine" xml:space="preserve">
+    <value>Widevine-DRM verwenden</value>
+    <comment>Configuration.UseWidevine [Description]. The English must match it.</comment>
+  </data>
+  <data name="SettingsDialog_AudioFileSettings" xml:space="preserve">
+    <value>Audiodateien</value>
+  </data>
+  <data name="SettingsDialog_BooksLocationIsNotKeptByFlatpak" xml:space="preserve">
+    <value>Bücherordner wird von Flatpak nicht behalten</value>
+  </data>
+  <data name="SettingsDialog_CannotSetBooksLocationToBlank" xml:space="preserve">
+    <value>Der Bücherordner darf nicht leer sein</value>
+  </data>
+  <data name="SettingsDialog_DownloadDecrypt" xml:space="preserve">
+    <value>Download/Entschlüsselung</value>
+  </data>
+  <data name="SettingsDialog_EditSettings" xml:space="preserve">
+    <value>Einstellungen bearbeiten</value>
+  </data>
+  <data name="SettingsDialog_ErrorCreatingBooksLocation" xml:space="preserve">
+    <value>Fehler beim Erstellen des Bücherordners:
+
+{0}</value>
+    <comment>{0} = ex.Message</comment>
+  </data>
+  <data name="SettingsDialog_ErrorCreatingDirectory" xml:space="preserve">
+    <value>Fehler beim Erstellen des Ordners</value>
+  </data>
+  <data name="SettingsDialog_FlatpakOnlyKeepsSomeFolders" xml:space="preserve">
+    <value>Unter Flatpak kann Libation Dateien nur in deinem Musikordner, deinem Dokumentenordner, ~/Libation oder einem von dir freigegebenen Ordner dauerhaft speichern.
+Alle anderen Ordner in der Sandbox sind temporär, und dort gespeicherte Bücher werden beim Schließen von Libation gelöscht.
+
+Wähle einen Bücherordner innerhalb eines dieser Ordner:
+
+{0}</value>
+    <comment>{0} = the folders, one per line</comment>
+  </data>
+  <data name="SettingsDialog_ImportLibrary" xml:space="preserve">
+    <value>Bibliotheksimport</value>
+  </data>
+  <data name="SettingsDialog_ImportantSettings" xml:space="preserve">
+    <value>Wichtige Einstellungen</value>
+  </data>
+  <data name="SettingsDialog_LocationIsBlank" xml:space="preserve">
+    <value>Kein Ordner angegeben</value>
+  </data>
+  <data name="SettingsDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="SetupDialog_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="SetupDialog_Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="SetupDialog_NEWUSER" xml:space="preserve">
+    <value>NEUER BENUTZER</value>
+  </data>
+  <data name="SetupDialog_RETURNINGUSERIHavePreviouslyInstalled" xml:space="preserve">
+    <value>BESTEHENDER BENUTZER
+
+Ich habe Libation schon einmal installiert. Dies ist ein Update oder eine Neuinstallation.</value>
+  </data>
+  <data name="SetupDialog_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SetupDialog_Theme" xml:space="preserve">
+    <value>Design:  </value>
+  </data>
+  <data name="SetupDialog_ThisAppearsToBeYourFirst" xml:space="preserve">
+    <value>Du verwendest Libation anscheinend zum ersten Mal, oder eine frühere Einrichtung wurde nicht abgeschlossen. 
+ 
+Bitte nimm einige Einstellungen vor. Du kannst sie später noch ändern. 
+ 
+Importiere danach zuerst deine Bibliothek. 
+Gehe dazu auf Import &gt; Bibliothek scannen 
+ 
+Lade deine gesamte Bibliothek über das Menü „Befreien“ herunter oder 
+befreie deine Bücher einzeln, indem du auf die Ampel klickst.</value>
+  </data>
+  <data name="SetupDialog_WelcomeToLibation" xml:space="preserve">
+    <value>Willkommen bei Libation</value>
+  </data>
+  <data name="TagsBatchDialog_ReplaceTags" xml:space="preserve">
+    <value>Tags ersetzen</value>
+  </data>
+  <data name="TagsBatchDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="TagsBatchDialog_TagsAreSeparatedByASpace" xml:space="preserve">
+    <value>Tags werden durch Leerzeichen getrennt. Jedes Tag kann Buchstaben, Ziffern und Unterstriche enthalten</value>
+  </data>
+  <data name="ThemePickerDialog_AllFiles" xml:space="preserve">
+    <value>Alle Dateien (*.*)</value>
+  </data>
+  <data name="ThemePickerDialog_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="ThemePickerDialog_Color" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="ThemePickerDialog_Defaults" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorAttemptingToExportYourChardonnay" xml:space="preserve">
+    <value>Beim Exportieren deines Chardonnay-Designs ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorAttemptingToImportYourChardonnay" xml:space="preserve">
+    <value>Beim Importieren deines Chardonnay-Designs ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorExporting" xml:space="preserve">
+    <value>Fehler beim Exportieren</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorImporting" xml:space="preserve">
+    <value>Fehler beim Importieren</value>
+  </data>
+  <data name="ThemePickerDialog_ErrorSavingTheme" xml:space="preserve">
+    <value>Fehler beim Speichern des Designs</value>
+  </data>
+  <data name="ThemePickerDialog_ExportTheme" xml:space="preserve">
+    <value>Design exportieren</value>
+  </data>
+  <data name="ThemePickerDialog_FailedToSaveTheTheme" xml:space="preserve">
+    <value>Das Design konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="ThemePickerDialog_ImportTheme" xml:space="preserve">
+    <value>Design importieren</value>
+  </data>
+  <data name="ThemePickerDialog_JSONFilesJson" xml:space="preserve">
+    <value>JSON-Dateien (*.json)</value>
+  </data>
+  <data name="ThemePickerDialog_Reset" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="ThemePickerDialog_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="ThemePickerDialog_SelectTheChardonnayThemeJsonFile" xml:space="preserve">
+    <value>Wähle die Datei ChardonnayTheme.json aus</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeEditor" xml:space="preserve">
+    <value>Design-Editor</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeExported" xml:space="preserve">
+    <value>Design exportiert</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeExportedTo" xml:space="preserve">
+    <value>Design exportiert nach:&#xD;
+{0}</value>
+    <comment>{0} = selectedFile</comment>
+  </data>
+  <data name="ThemePickerDialog_ThemeImported" xml:space="preserve">
+    <value>Design importiert</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeImportedAndApplied" xml:space="preserve">
+    <value>Design importiert und angewendet</value>
+  </data>
+  <data name="ThemePickerDialog_ThemeItem" xml:space="preserve">
+    <value>Designelement</value>
+  </data>
+  <data name="ThemePickerDialog_WhereToExportLibrary" xml:space="preserve">
+    <value>Speicherort für den Export des Designs</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsACheckBox" xml:space="preserve">
+    <value>Dies ist ein Kontrollkästchen</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAReadOnlyText" xml:space="preserve">
+    <value>Dies ist ein schreibgeschütztes Textfeld</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAVisitedLink" xml:space="preserve">
+    <value>Dies ist ein besuchter Link</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnEditableTextBox" xml:space="preserve">
+    <value>Dies ist ein bearbeitbares Textfeld</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnOption" xml:space="preserve">
+    <value>Dies ist eine Option</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnUnvisitedLink" xml:space="preserve">
+    <value>Dies ist ein nicht besuchter Link</value>
+  </data>
+  <data name="ThemePreviewControl_ThisIsAnotherOption" xml:space="preserve">
+    <value>Dies ist eine weitere Option</value>
+  </data>
+  <data name="TokenStorageSettingsUi_AuthenticationTokensWillBeStoredAs" xml:space="preserve">
+    <value>Authentifizierungs-Token werden als lesbarer Klartext in AccountsSettings.json gespeichert.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ConfirmTokenConversion" xml:space="preserve">
+    <value>Token-Umwandlung bestätigen</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ConvertExistingTokens" xml:space="preserve">
+    <value>Vorhandene Token umwandeln?</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ConvertExistingTokensInAccountsSettingsJson" xml:space="preserve">
+    <value>Vorhandene Token in AccountsSettings.json an die ausgewählte Speichermethode anpassen.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_DecryptAndReSaveExistingEncrypted" xml:space="preserve">
+    <value>Vorhandene verschlüsselte Authentifizierungs-Token entschlüsseln und als Klartext neu speichern? Dadurch sind diese Token in der Datei mit den Kontoeinstellungen lesbar.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptAndReSaveExistingPlaintext" xml:space="preserve">
+    <value>Vorhandene Authentifizierungs-Token im Klartext verschlüsseln und neu speichern, damit sie der aktuellen Einstellung entsprechen?</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptedTokenStorageRequiresAnOS" xml:space="preserve">
+    <value>Die verschlüsselte Token-Speicherung braucht einen Schlüsselspeicher des Betriebssystems. Der ist nicht verfügbar. Token können nicht verschlüsselt gespeichert werden.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptedTokenStorageRequiresAnOS2" xml:space="preserve">
+    <value>Die verschlüsselte Token-Speicherung braucht einen Schlüsselspeicher des Betriebssystems. Der ist nicht verfügbar: {0}</value>
+    <comment>{0} = unavailableReason</comment>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptedTokenStorageUnavailable" xml:space="preserve">
+    <value>Verschlüsselte Token-Speicherung nicht verfügbar</value>
+  </data>
+  <data name="TokenStorageSettingsUi_EncryptionKeyExported" xml:space="preserve">
+    <value>Schlüssel exportiert</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExistingAuthenticationTokensWereUpdatedTo" xml:space="preserve">
+    <value>Die vorhandenen Authentifizierungs-Token wurden an die ausgewählte Speichermethode angepasst.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportEncryptionKey" xml:space="preserve">
+    <value>Schlüssel exportieren...</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportEncryptionKey2" xml:space="preserve">
+    <value>Schlüssel exportieren</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportFailed" xml:space="preserve">
+    <value>Export fehlgeschlagen</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportTheEncryptionMasterKeyTo" xml:space="preserve">
+    <value>Den Hauptschlüssel der Verschlüsselung in eine Datei exportieren, um ihn in Docker oder auf einem anderen Computer zu verwenden?&#xD;
+&#xD;
+Mit dieser Datei kann jeder die verschlüsselten Token in AccountsSettings.json entschlüsseln. Behandle sie wie ein Passwort.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_ExportTheOSBoundEncryptionMaster" xml:space="preserve">
+    <value>Exportiert den an das Betriebssystem gebundenen Hauptschlüssel der Verschlüsselung in eine Datei, für Docker oder einen anderen Computer. Behandle die Datei wie ein Passwort.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_FailedCategories" xml:space="preserve">
+    <value>{0}&#xD;
+&#xD;
+Fehlgeschlagene Kategorien: {1}</value>
+    <comment>{0} = error, {1} = category list</comment>
+  </data>
+  <data name="TokenStorageSettingsUi_NewAndRefreshedAuthenticationTokensWill" xml:space="preserve">
+    <value>Neue und erneuerte Authentifizierungs-Token werden ab jetzt verschlüsselt gespeichert. Möchtest du auch vorhandene Klartext-Token verschlüsseln und neu speichern?</value>
+  </data>
+  <data name="TokenStorageSettingsUi_NewAndRefreshedAuthenticationTokensWill2" xml:space="preserve">
+    <value>Neue und erneuerte Authentifizierungs-Token werden ab jetzt im Klartext gespeichert. Möchtest du auch vorhandene verschlüsselte Token entschlüsseln und neu speichern? Dadurch sind diese Token in der Datei mit den Kontoeinstellungen lesbar.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_StoreAuthenticationTokensEncryptedUncheckingThis" xml:space="preserve">
+    <value>Authentifizierungs-Token verschlüsselt speichern. Wenn deaktiviert, werden sie im Klartext gespeichert.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokenConversionFailed" xml:space="preserve">
+    <value>Token-Umwandlung fehlgeschlagen</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokenConversionFailed2" xml:space="preserve">
+    <value>Die Token-Umwandlung ist fehlgeschlagen.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokenConversionFailedTheOriginalAccountsSettings" xml:space="preserve">
+    <value>Die Token-Umwandlung ist fehlgeschlagen. Die ursprüngliche Datei AccountsSettings.json wurde nicht verändert.</value>
+  </data>
+  <data name="TokenStorageSettingsUi_TokensUpdated" xml:space="preserve">
+    <value>Token aktualisiert</value>
+  </data>
+  <data name="TokenStorageSettingsUi_UpdateExistingStoredTokens" xml:space="preserve">
+    <value>Vorhandene gespeicherte Token aktualisieren</value>
+  </data>
+  <data name="TokenStorageSettingsUi_WroteMasterKeyToForDocker" xml:space="preserve">
+    <value>Der Hauptschlüssel wurde gespeichert in:&#xD;
+{0}&#xD;
+&#xD;
+Kopiere ihn für Docker als libation-master.key neben AccountsSettings.json oder setze LIBATION_MASTER_KEY_FILE.</value>
+    <comment>{0} = filePath</comment>
+  </data>
+  <data name="TrashBinDialog_AudiblePlusBooks" xml:space="preserve">
+    <value>Audible-Plus-Bücher</value>
+  </data>
+  <data name="TrashBinDialog_CheckBooksYouWantToPermanently" xml:space="preserve">
+    <value>Wähle die Bücher aus, die du endgültig aus Libation löschen oder wiederherstellen möchtest</value>
+  </data>
+  <data name="TrashBinDialog_CheckedOf" xml:space="preserve">
+    <value>Ausgewählt: {0} von {1}</value>
+    <comment>{0} = checkedCount, {1} = visible.Length</comment>
+  </data>
+  <data name="TrashBinDialog_CouldNotPermanentlyDeleteBooks" xml:space="preserve">
+    <value>Bücher konnten nicht endgültig gelöscht werden.</value>
+  </data>
+  <data name="TrashBinDialog_CouldNotRestoreBooks" xml:space="preserve">
+    <value>Bücher konnten nicht wiederhergestellt werden.</value>
+  </data>
+  <data name="TrashBinDialog_Everything" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="TrashBinDialog_Filter" xml:space="preserve">
+    <value>Filtern</value>
+  </data>
+  <data name="TrashBinDialog_PermanentlyDeleteFromLibation" xml:space="preserve">
+    <value>Endgültig aus
+Libation löschen</value>
+  </data>
+  <data name="TrashBinDialog_Restore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="TrashBinDialog_SearchDeletedBooks" xml:space="preserve">
+    <value>Gelöschte Bücher suchen:</value>
+  </data>
+  <data name="TrashBinDialog_TrashBin" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="TrashBinDialog_TrashBinOperationFailed" xml:space="preserve">
+    <value>Papierkorb-Vorgang fehlgeschlagen</value>
+  </data>
+  <data name="TrashBinUi_InTrash" xml:space="preserve">
+    <value>{0} im Papierkorb</value>
+    <comment>{0} = book count, e.g. "3 books"</comment>
+  </data>
+  <data name="TrashBinUi_TheseBooksAreHiddenFromYour" xml:space="preserve">
+    <value>Diese Bücher sind in deiner Bibliothek ausgeblendet. Öffne den Papierkorb, um sie wiederherzustellen.</value>
+  </data>
+  <data name="TrashBinUi_TrashBin" xml:space="preserve">
+    <value>Papierkorb ({0})</value>
+    <comment>{0} = booksInTrash</comment>
+  </data>
+  <data name="TrashBinUi_TrashBin2" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="UiLanguage_SystemDefault" xml:space="preserve">
+    <value>Systemstandard</value>
+  </data>
+  <data name="UpgradeNotificationDialog_DonTRemindMeAboutThis" xml:space="preserve">
+    <value>Nicht mehr an diese
+Version erinnern</value>
+  </data>
+  <data name="UpgradeNotificationDialog_DownloadRelease" xml:space="preserve">
+    <value>Version herunterladen:</value>
+  </data>
+  <data name="UpgradeNotificationDialog_GoToLibationSWebsite" xml:space="preserve">
+    <value>Zur Libation-Website</value>
+  </data>
+  <data name="UpgradeNotificationDialog_LibationVersionIsNowAvailable" xml:space="preserve">
+    <value>Libation-Version {0} ist jetzt verfügbar.</value>
+    <comment>{0} = upgradeProperties.LatestRelease.ToVersionString()</comment>
+  </data>
+  <data name="UpgradeNotificationDialog_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="UpgradeNotificationDialog_PreRelease" xml:space="preserve">
+    <value>Vorabversion</value>
+  </data>
+  <data name="UpgradeNotificationDialog_Release" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="UpgradeNotificationDialog_ReleaseInformation" xml:space="preserve">
+    <value>Versionsinformationen</value>
+  </data>
+  <data name="UpgradeNotificationDialog_ThereIsANewAvailableWould" xml:space="preserve">
+    <value>Eine neue {0} ist verfügbar. Möchtest du das Update installieren?&#xD;
+&#xD;
+Das Update startet automatisch, nachdem du Libation geschlossen hast.</value>
+    <comment>{0} = "release" or "pre-release" (UpgradeNotificationDialog_Release / _PreRelease)</comment>
+  </data>
+  <data name="UpgradeNotificationDialog_UpgradeAvailable" xml:space="preserve">
+    <value>Update verfügbar</value>
+  </data>
+  <data name="UpgradeNotificationDialog_ViewTheSourceCodeOnGitHub" xml:space="preserve">
+    <value>Quellcode auf GitHub ansehen</value>
+  </data>
+  <data name="UpgradeNotificationDialog_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Upgrader_ANewVersionIsAvailableBut" xml:space="preserve">
+    <value>Eine neue Version ist verfügbar, aber Libation kann sie nicht selbst installieren: Smart App Control (Intelligente App-Steuerung) ist auf diesem PC eingeschaltet und blockiert Dateien, die Windows nicht kennt. Wenn Libation seine Dateien an Ort und Stelle ersetzt, kann es danach nicht mehr starten.
+
+Lade die unten stehende Version herunter und installiere sie selbst. Wenn Windows auch das blockiert, siehe:
+{0}</value>
+    <comment>{0} = StartupAssemblyBootstrap.TroubleshootApplicationControlUrl</comment>
+  </data>
+  <data name="Upgrader_AnErrorOccurredWhileCheckingFor" xml:space="preserve">
+    <value>Bei der Suche nach App-Updates ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="Upgrader_DownloadLinkForNewVersionNot" xml:space="preserve">
+    <value>Der Download-Link für die neue Version wurde nicht gefunden.</value>
+  </data>
+  <data name="Upgrader_FailedToCreateATempDirectory" xml:space="preserve">
+    <value>Es konnte kein temporärer Ordner für den Download des Updates erstellt werden.</value>
+  </data>
+  <data name="Upgrader_FailedToDownloadTheUpgrade" xml:space="preserve">
+    <value>Das Update konnte nicht heruntergeladen werden: {0}</value>
+    <comment>{0} = upgradeProperties.ZipUrl</comment>
+  </data>
+  <data name="Upgrader_FlatpakManagesUpdates" xml:space="preserve">
+    <value>Eine neue Version ist verfügbar, aber Libation kann sie nicht selbst installieren: Flatpak verwaltet die Updates dieser Installation.
+
+Führe `flatpak update` aus (oder verwende deine Softwareverwaltung), um die neue Version zu installieren. Der Link unten öffnet die GitHub-Seite dieser Version mit den Versionshinweisen.</value>
+    <comment>Keep `flatpak update` as it is: it is a command</comment>
+  </data>
+  <data name="Upgrader_FlatpakRunUpdate" xml:space="preserve">
+    <value>Flatpak-Installationen: Führe flatpak update aus, um diese Version zu erhalten.</value>
+    <comment>Keep "flatpak update" as it is: it is a command</comment>
+  </data>
+  <data name="Upgrader_LibationCannotInstallThisUpdateWhile" xml:space="preserve">
+    <value>Libation kann dieses Update nicht installieren, solange Smart App Control eingeschaltet ist.</value>
+  </data>
+  <data name="Upgrader_TheInAppUpgradeDidNot" xml:space="preserve">
+    <value>Das Update in der App wurde nicht erfolgreich abgeschlossen. Libation hat deine vorherigen Installationsdateien aus der Sicherung wiederhergestellt.{0}{1}{2}</value>
+    <comment>{0} = Environment.NewLine, {1} = Environment.NewLine, {2} = ex.Message</comment>
+  </data>
+  <data name="Upgrader_TheUpgradeInstallerDidNotComplete" xml:space="preserve">
+    <value>Das Installationsprogramm für das Update wurde nicht erfolgreich abgeschlossen. Du kannst das heruntergeladene Paket manuell aus deinem temporären Ordner installieren.</value>
+  </data>
+  <data name="WalkthroughMessages_AddAccounts" xml:space="preserve">
+    <value>Konten hinzufügen</value>
+  </data>
+  <data name="WalkthroughMessages_AddAnAccount" xml:space="preserve">
+    <value>Konto hinzufügen</value>
+  </data>
+  <data name="WalkthroughMessages_AddAnAudibleAccount" xml:space="preserve">
+    <value>Audible-Konto hinzufügen</value>
+  </data>
+  <data name="WalkthroughMessages_AddAnAudibleAccountThenSync" xml:space="preserve">
+    <value>Füge ein Audible-Konto hinzu und synchronisiere dann deine Bibliothek über das Menü „Import“.</value>
+  </data>
+  <data name="WalkthroughMessages_AddYourAudibleAccountSThen" xml:space="preserve">
+    <value>Füge deine Audible-Konten hinzu und speichere dann.&#xD;
+&#xD;
+Die meisten Konten verwenden eine E-Mail-Adresse und eine normale Region. Wenn du dich mit einem Benutzernamen aus der Zeit vor Amazon anmeldest, wähle eine pre-amazon-Region und gib diesen Benutzernamen ein.</value>
+  </data>
+  <data name="WalkthroughMessages_ChangeSettings" xml:space="preserve">
+    <value>Einstellungen ändern</value>
+  </data>
+  <data name="WalkthroughMessages_ControlHowAudioFilesAreDecrypted" xml:space="preserve">
+    <value>Lege fest, wie Audiodateien entschlüsselt werden, einschließlich Audioformat und Umgang mit Metadaten.&#xD;
+&#xD;
+Wenn du dein Hörbuch nach Kapitelmarken in mehrere Dateien aufteilst, kannst du über die Namensvorlage für Kapiteldateien bestimmen, wie die einzelnen Dateien heißen.</value>
+  </data>
+  <data name="WalkthroughMessages_EditingQuickFilters" xml:space="preserve">
+    <value>Schnellfilter bearbeiten</value>
+  </data>
+  <data name="WalkthroughMessages_FinallyScanAccount" xml:space="preserve">
+    <value>Scanne zum Schluss dein Audible-Konto, um deine Bibliothek mit Libation zu synchronisieren.&#xD;
+&#xD;
+Wenn du ein Konto zum ersten Mal scannst, wirst du nach dem Passwort gefragt, um dich bei deinem Audible-Konto anzumelden.</value>
+  </data>
+  <data name="WalkthroughMessages_FinallyScanAccounts" xml:space="preserve">
+    <value>Scanne zum Schluss deine Audible-Konten, um deine Bibliotheken mit Libation zu synchronisieren.&#xD;
+&#xD;
+Wenn du ein Konto zum ersten Mal scannst, wirst du nach dem Passwort gefragt, um dich bei deinem Audible-Konto anzumelden.</value>
+  </data>
+  <data name="WalkthroughMessages_FirstAddYourAudibleAccountS" xml:space="preserve">
+    <value>Füge zuerst deine Audible-Konten hinzu.</value>
+  </data>
+  <data name="WalkthroughMessages_ForBestUseWithScreenReaders" xml:space="preserve">
+    <value>Wenn du einen Screenreader verwendest, deaktiviere am besten „Den integrierten Webbrowser von Libation zur Anmeldung bei Audible verwenden?“.</value>
+  </data>
+  <data name="WalkthroughMessages_FromHereYouCanChangeWhere" xml:space="preserve">
+    <value>Hier kannst du ändern, wo befreite Bücher gespeichert werden und wie ausführlich die Protokolle von Libation sind.&#xD;
+&#xD;
+Wenn du bei einem Problem Hilfe brauchst, wirst du nach deiner Protokolldatei gefragt. Manchmal musst du den Fehler mit einer ausführlicheren Protokollstufe noch einmal nachstellen.</value>
+  </data>
+  <data name="WalkthroughMessages_FromHereYouCanEditDelete" xml:space="preserve">
+    <value>Hier kannst du Schnellfilter bearbeiten, löschen und ihre Reihenfolge ändern</value>
+  </data>
+  <data name="WalkthroughMessages_InThisTabYouCanChange" xml:space="preserve">
+    <value>Auf dieser Registerkarte kannst du ändern, wie deine Bibliothek gescannt und in Libation importiert wird, und das automatische Befreien einstellen.</value>
+  </data>
+  <data name="WalkthroughMessages_LibationProvidesABuiltInCheat" xml:space="preserve">
+    <value>Libation enthält einen Spickzettel für seine Abfragesprache</value>
+  </data>
+  <data name="WalkthroughMessages_NextAdjustLibationSSettings" xml:space="preserve">
+    <value>Passe als Nächstes die Einstellungen von Libation an</value>
+  </data>
+  <data name="WalkthroughMessages_QueriesThatYouPerformRegularlyCan" xml:space="preserve">
+    <value>Abfragen, die du regelmäßig verwendest, kannst du zu den Schnellfiltern hinzufügen</value>
+  </data>
+  <data name="WalkthroughMessages_QuickFilters" xml:space="preserve">
+    <value>Schnellfilter</value>
+  </data>
+  <data name="WalkthroughMessages_ScanAccount" xml:space="preserve">
+    <value>Konto scannen</value>
+  </data>
+  <data name="WalkthroughMessages_ScanAccounts" xml:space="preserve">
+    <value>Konten scannen</value>
+  </data>
+  <data name="WalkthroughMessages_SearchCheatSheet" xml:space="preserve">
+    <value>Spickzettel für die Suche</value>
+  </data>
+  <data name="WalkthroughMessages_Searching" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="WalkthroughMessages_Tab" xml:space="preserve">
+    <value>Registerkarte „{0}“</value>
+    <comment>{0} = tabHeader</comment>
+  </data>
+  <data name="WalkthroughMessages_TheseSettingsAllowYouToControl" xml:space="preserve">
+    <value>Mit diesen Einstellungen legst du fest, wie befreite Dateien und Ordner benannt und gespeichert werden.&#xD;
+In den Namensvorlagen kannst du beliebig viele Eigenschaften des Hörbuchs verwenden, um Datei- und Ordnernamen nach deinen Wünschen zusammenzustellen. Mehr zur Syntax findest du im Wiki unter&#xD;
+&#xD;
+{0}</value>
+    <comment>{0} = LibationScaffolding.NamingTemplatesDocUrl</comment>
+  </data>
+  <data name="WalkthroughMessages_TourFinished" xml:space="preserve">
+    <value>Tour beendet</value>
+  </data>
+  <data name="WalkthroughMessages_YouCanFilterTheGridEntries" xml:space="preserve">
+    <value>Du kannst die Einträge in der Tabelle durch Suchen filtern</value>
+  </data>
+  <data name="WalkthroughMessages_YouReNowReadyToBegin" xml:space="preserve">
+    <value>Jetzt kannst du mit Libation loslegen.&#xD;
+&#xD;
+Noch ein Hinweis: Audible führt für jeden Marktplatz eine eigene Bibliothek. Wenn du deine Amazon-Adresse jemals in ein anderes Land verlegt hast, um einen Titel zu kaufen, liegt er in der Bibliothek dieses Landes, und ein normaler Scan findet ihn nicht. Unter Einstellungen &gt; Konten &gt; Marktplätze kannst du die anderen Marktplätze prüfen lassen.&#xD;
+&#xD;
+Viel Spaß!</value>
+  </data>
+  <data name="Walkthrough_NextTab" xml:space="preserve">
+    <value>Nächste Registerkarte</value>
+  </data>
+  <data name="Walkthrough_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_AfterSignInWorksUseImport" xml:space="preserve">
+    <value>Wenn die Anmeldung funktioniert, scanne deine Bibliothek erneut über das Menü „Import“.</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_CheckThatSecuritySoftwareIsNot" xml:space="preserve">
+    <value>• Prüfe, ob eine Sicherheitssoftware Libation oder den eingebetteten Browser blockiert.&#xD;
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_EnsureYourAccountCanWriteTo" xml:space="preserve">
+    <value>• Stelle sicher, dass dein Benutzerkonto in die lokalen App-Datenordner schreiben darf (Berechtigungen).&#xD;
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_IfYouRunAsAdministratorTry" xml:space="preserve">
+    <value>• Wenn du Libation als Administrator ausführst, versuche es als normaler Benutzer (oder umgekehrt).&#xD;
+&#xD;
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_InLibationSettingsTryTurningOff" xml:space="preserve">
+    <value>• Schalte in den Einstellungen von Libation die Option für den integrierten Webbrowser aus und melde dich stattdessen über einen externen Browser an.&#xD;
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_LibationCouldNotStartTheIn" xml:space="preserve">
+    <value>Libation konnte den integrierten Browser für die Anmeldung nicht starten. Unter Linux wird dafür WebKit2GTK (natives WebKit) verwendet. {0}{1}• Installiere WebKit2GTK für deine Distribution (z. B. unter Arch: webkit2gtk oder webkit2gtk-4.1).&#xD;
+{2}{3}{4}{5}{6}</value>
+    <comment>{0} = localIssue, {1} = thingsToTry, {2} = settingsBullet, {3} = securityBullet, {4} = permissionsBullet, {5} = adminBullet, {6} = footer</comment>
+  </data>
+  <data name="WebView2LoginErrorMessage_LibationCouldNotStartTheIn2" xml:space="preserve">
+    <value>Libation konnte den integrierten Browser für die Anmeldung nicht starten. Unter Windows wird dafür Microsoft WebView2 verwendet. {0}{1}• Unter Windows: Installiere oder repariere die Microsoft Edge WebView2 Runtime von https://developer.microsoft.com/microsoft-edge/webview2/&#xD;
+{2}{3}{4}{5}{6}</value>
+    <comment>{0} = localIssue, {1} = thingsToTry, {2} = settingsBullet, {3} = securityBullet, {4} = permissionsBullet, {5} = adminBullet, {6} = footer</comment>
+  </data>
+  <data name="WebView2LoginErrorMessage_SignInBrowserCouldNotStart" xml:space="preserve">
+    <value>Browser für die Anmeldung konnte nicht gestartet werden</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_ThingsToTry" xml:space="preserve">
+    <value>Mögliche Lösungen:&#xD;
+</value>
+  </data>
+  <data name="WebView2LoginErrorMessage_ThisIsALocalSignIn" xml:space="preserve">
+    <value>Das ist ein lokales Problem mit der Anmeldung oder der Systemeinrichtung und kein Fehler des Bibliotheksscans.&#xD;
+&#xD;
+</value>
+  </data>
+  <data name="WidevineRecommendationUserMessage_LibationCouldNotGetADownload" xml:space="preserve">
+    <value>Libation konnte keine Download-Lizenz für {0} im Standardformat (ADRM) erhalten.
+
+Dieser Titel wird nur über Widevine-DRM ausgeliefert. Libation hat Widevine-DRM in den Einstellungen automatisch aktiviert und dein Konto für eine neue Anmeldung vorgemerkt, um Widevine-Anmeldedaten zu erhalten.
+
+Bitte melde dich bei deinem Konto an, wenn du dazu aufgefordert wirst, und befreie diesen Titel dann erneut.
+
+(Alle deine Kontoeinstellungen und Marktplätze bleiben erhalten.)</value>
+    <comment>{0} = bookTitleWithSubtitle</comment>
+  </data>
+  <data name="WidevineRecommendationUserMessage_WidevineDRMEnabled" xml:space="preserve">
+    <value>Widevine-DRM aktiviert</value>
+  </data>
+  <data name="WidevineRecommendationUserMessage_WidevineEnabledReLoginNeeded" xml:space="preserve">
+    <value>Widevine aktiviert (neue Anmeldung nötig)</value>
+  </data>
+  <data name="WishlistButton_AddToWishlist" xml:space="preserve">
+    <value>Auf den&#xD;
+Merkzettel</value>
+  </data>
+  <data name="WishlistButton_AlreadyOwned" xml:space="preserve">
+    <value>Bereits&#xD;
+im Besitz</value>
+  </data>
+  <data name="WishlistButton_RemoveFromWishlist" xml:space="preserve">
+    <value>Vom&#xD;
+Merkzettel&#xD;
+entfernen</value>
+  </data>
+  <data name="WrongAmazonAccount" xml:space="preserve">
+    <value>Falsches Amazon-Konto</value>
+    <comment>Title of the message shown when the signed-in Amazon account is not the one this Libation account belongs to</comment>
+  </data>
+</root>
