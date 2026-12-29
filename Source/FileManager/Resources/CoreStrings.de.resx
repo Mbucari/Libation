@@ -1,0 +1,1024 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbsentFromLastScan_Advice" xml:space="preserve">
+    <value>starte einen Scan oder `libationcli scan` und versuche es erneut</value>
+    <comment>Shown in brackets after AbsentFromLastScan_Label.</comment>
+  </data>
+  <data name="AbsentFromLastScan_Label" xml:space="preserve">
+    <value>Beim letzten Bibliotheksscan nicht gefunden</value>
+  </data>
+  <data name="AccountCredentialStatus_AnAudibleAccount" xml:space="preserve">
+    <value>ein Audible-Konto</value>
+    <comment>Used in place of an account name.</comment>
+  </data>
+  <data name="AccountDecrypt_ConvertToPlaintext" xml:space="preserve">
+    <value>Oder in Klartext umwandeln: Entferne unter Einstellungen &gt; Wichtige Einstellungen das Häkchen bei „Authentifizierungs-Token verschlüsselt speichern“, wandle die vorhandenen Token um, wenn du dazu aufgefordert wirst, und kopiere dann die aktualisierte AccountsSettings.json erneut.</value>
+  </data>
+  <data name="AccountDecrypt_CouldNotDecrypt" xml:space="preserve">
+    <value>Die verschlüsselten Authentifizierungs-Token in AccountsSettings.json konnten auf diesem Computer nicht entschlüsselt werden.</value>
+  </data>
+  <data name="AccountDecrypt_Details" xml:space="preserve">
+    <value>Details: {0}</value>
+    <comment>{0} = web address</comment>
+  </data>
+  <data name="AccountDecrypt_ErrorLoading" xml:space="preserve">
+    <value>Fehler beim Laden der Kontoeinstellungen</value>
+  </data>
+  <data name="AccountDecrypt_KeepEncrypted" xml:space="preserve">
+    <value>Token verschlüsselt lassen: Exportiere auf dem Computer, der die Datei erstellt hat, den Hauptschlüssel (Einstellungen &gt; Wichtige Einstellungen &gt; Schlüssel exportieren... oder LibationCli export-master-key libation-master.key). Kopiere die Schlüsseldatei dann in den Docker-/Konfigurationsordner neben AccountsSettings.json (oder setze LIBATION_MASTER_KEY_FILE / LIBATION_MASTER_KEY).</value>
+  </data>
+  <data name="AccountDecrypt_KeyDoesNotTravel" xml:space="preserve">
+    <value>Der Schlüssel liegt im Schlüsselspeicher des Betriebssystems, auf dem die Token verschlüsselt wurden (z. B. Windows DPAPI). Er wird nicht mitkopiert, wenn du die Datei nach Docker oder auf einen anderen Computer kopierst.</value>
+  </data>
+  <data name="AccountDecrypt_ReAuthenticate" xml:space="preserve">
+    <value>Oder melde dich auf diesem Computer/in diesem Container mit LibationCli login-external oder import-account neu an.</value>
+  </data>
+  <data name="AccountDecrypt_Recovered" xml:space="preserve">
+    <value>{0}
+
+Libation hat eine neue, leere Datei für die Kontoeinstellungen angelegt, damit die App starten kann. Bevor du scannen oder herunterladen kannst, musst du deine Audible-Konten wieder hinzufügen (oder eine AccountsSettings.json im Klartext hineinkopieren).
+
+Die bisherige Datei mit den Kontoeinstellungen wurde hier abgelegt: „{1}“</value>
+    <comment>{0} = the explanation built from the entries above, {1} = file path</comment>
+  </data>
+  <data name="AccountDecrypt_UnderlyingError" xml:space="preserve">
+    <value>Ursache: {0}.</value>
+    <comment>{0} = error message without its final full stop</comment>
+  </data>
+  <data name="AccountMismatch_DifferentAccount" xml:space="preserve">
+    <value>Du hast dich mit einem anderen Amazon-Konto angemeldet als für {0} ({1}) erwartet. Vielleicht ist dein Browser schon bei einem anderen Amazon-Konto angemeldet. Versuche es noch einmal in einem privaten Fenster (Inkognito-Fenster).</value>
+    <comment>{0} = account, {1} = its marketplace</comment>
+  </data>
+  <data name="AccountMismatch_MatchedOther" xml:space="preserve">
+    <value>{0} (Diese Anmeldung passt zu einem anderen Konto in Libation: {1}.)</value>
+    <comment>{0} = AccountMismatch_DifferentAccount, {1} = the other account</comment>
+  </data>
+  <data name="Audiobookshelf_ConnectedLibraries" xml:space="preserve">
+    <value>Verbunden. {0} Bibliotheken gefunden.</value>
+    <comment>{0} = number of libraries</comment>
+  </data>
+  <data name="Audiobookshelf_ConnectedOneLibrary" xml:space="preserve">
+    <value>Verbunden. {0} Bibliothek gefunden.</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="Audiobookshelf_ConnectionFailed" xml:space="preserve">
+    <value>Verbindung fehlgeschlagen: {0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="Audiobookshelf_CouldNotReach" xml:space="preserve">
+    <value>Audiobookshelf ist unter {0} nicht erreichbar. Prüfe die Server-URL, das Netzwerk und ob der Server läuft. Details: {1}</value>
+    <comment>{0} = server address, {1} = error message</comment>
+  </data>
+  <data name="Audiobookshelf_EmptyResponse" xml:space="preserve">
+    <value>(leer)</value>
+    <comment>Shown when the server's answer has no text.</comment>
+  </data>
+  <data name="Audiobookshelf_EnterUrlAndToken" xml:space="preserve">
+    <value>Bitte gib die Server-URL und das API-Token ein.</value>
+  </data>
+  <data name="Audiobookshelf_LibrariesError" xml:space="preserve">
+    <value>Die Audiobookshelf-API hat beim Abrufen der Bibliotheken von {2} den Fehler {0} ({1}) gemeldet. Antwort: {3}</value>
+    <comment>{0} = HTTP status number, {1} = its English name, {2} = server address, {3} = the server's answer</comment>
+  </data>
+  <data name="Audiobookshelf_NoBookLibraries" xml:space="preserve">
+    <value>Keine Buchbibliotheken gefunden. Prüfe deine Einstellungen.</value>
+  </data>
+  <data name="Audiobookshelf_NotFound" xml:space="preserve">
+    <value>Audiobookshelf hat beim Aufruf von {0}/api/libraries den Fehler 404 gemeldet. Gib als Server-URL nur die Basisadresse von Audiobookshelf an (z. B. http://localhost:13378 oder https://abs.example.com) und nicht die Seite einer Bibliothek oder eines Buchs aus dem Browser. Wenn Audiobookshelf unter einem Unterpfad läuft, gib ihn mit an (z. B. http://host/audiobookshelf). Antwort: {1}</value>
+    <comment>{0} = server address, {1} = the server's answer</comment>
+  </data>
+  <data name="Audiobookshelf_ServerUrlMustBeAbsolute" xml:space="preserve">
+    <value>Die Server-URL muss eine vollständige http(s)-Adresse sein, z. B. http://localhost:13378 oder https://abs.example.com</value>
+  </data>
+  <data name="Audiobookshelf_ServerUrlRequired" xml:space="preserve">
+    <value>Die Server-URL fehlt.</value>
+  </data>
+  <data name="Audiobookshelf_TimedOut" xml:space="preserve">
+    <value>Zeitüberschreitung beim Verbinden mit Audiobookshelf unter {0}. Prüfe die Server-URL und ob der Server läuft.</value>
+    <comment>{0} = server address</comment>
+  </data>
+  <data name="Audiobookshelf_TokenRejected" xml:space="preserve">
+    <value>Audiobookshelf hat das API-Token abgelehnt ({0} {1}). Prüfe, ob das Token richtig und nicht abgelaufen ist. Server: {2}</value>
+    <comment>{0} = HTTP status number, {1} = its English name, {2} = server address</comment>
+  </data>
+  <data name="Audiobookshelf_UrlAdjusted" xml:space="preserve">
+    <value>Die Server-URL wurde auf die Basisadresse der API angepasst.</value>
+    <comment>Follows Audiobookshelf_ConnectedLibraries.</comment>
+  </data>
+  <data name="BooksDirectoryNotSet" xml:space="preserve">
+    <value>Der Bücherordner ist nicht festgelegt.</value>
+  </data>
+  <data name="BulkSetDownloadStatus_And" xml:space="preserve">
+    <value>{0} und {1}</value>
+    <comment>{0} and {1} = two of the entries below</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_AreYouSure" xml:space="preserve">
+    <value>Möchtest du wirklich {0} setzen?</value>
+    <comment>{0} = one or two of the entries below, like: 3 books to 'Downloaded'</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_BooksToDownloaded" xml:space="preserve">
+    <value>{0} Bücher auf „Heruntergeladen“</value>
+    <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_BooksToPending" xml:space="preserve">
+    <value>{0} Bücher auf „Download ausstehend“</value>
+    <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_OneBookToDownloaded" xml:space="preserve">
+    <value>{0} Buch auf „Heruntergeladen“</value>
+    <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_OneBookToPending" xml:space="preserve">
+    <value>{0} Buch auf „Download ausstehend“</value>
+    <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_OnePdfToDownloaded" xml:space="preserve">
+    <value>{0} PDF auf „Heruntergeladen“</value>
+    <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_OnePdfToPending" xml:space="preserve">
+    <value>{0} PDF auf „Download ausstehend“</value>
+    <comment>{0} = 1. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_PdfsToDownloaded" xml:space="preserve">
+    <value>{0} PDFs auf „Heruntergeladen“</value>
+    <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="BulkSetDownloadStatus_PdfsToPending" xml:space="preserve">
+    <value>{0} PDFs auf „Download ausstehend“</value>
+    <comment>{0} = count. Completes BulkSetDownloadStatus_AreYouSure.</comment>
+  </data>
+  <data name="ConversionSettings_EmptyText" xml:space="preserve">
+    <value>(leer)</value>
+  </data>
+  <data name="ConversionSettings_EntryCount" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss zwischen {1} und {2} Einträge enthalten.</value>
+    <comment>{0} = setting name in the file, {1} and {2} = lowest and highest count</comment>
+  </data>
+  <data name="ConversionSettings_EntryIsMissing" xml:space="preserve">
+    <value>In {0} fehlt "{1}".</value>
+    <comment>{0} = an entry in the file, like ReplacementCharacters[3], {1} = JSON property name</comment>
+  </data>
+  <data name="ConversionSettings_EntryMustBeObject" xml:space="preserve">
+    <value>{0} muss ein Objekt sein.</value>
+    <comment>{0} = an entry in the file, like ReplacementCharacters[3]</comment>
+  </data>
+  <data name="ConversionSettings_EntryMustBeRequired" xml:space="preserve">
+    <value>{0} muss die vorgeschriebene Ersetzung "{1}" sein.</value>
+    <comment>{0} = an entry in the file, like ReplacementCharacters[3], {1} = its description in the file, in English</comment>
+  </data>
+  <data name="ConversionSettings_EntryUnknownProperty" xml:space="preserve">
+    <value>{0} enthält die unbekannte Eigenschaft „{1}“.</value>
+    <comment>{0} = an entry in the file, like ReplacementCharacters[3], {1} = JSON property name</comment>
+  </data>
+  <data name="ConversionSettings_ExpectedFormat" xml:space="preserve">
+    <value>Die Datei ist keine Libation-Datei mit Umwandlungseinstellungen (erwartet: "{0}": "{1}").</value>
+    <comment>{0} = JSON property name, {1} = its value</comment>
+  </data>
+  <data name="ConversionSettings_FileIsEmpty" xml:space="preserve">
+    <value>Die Datei ist leer.</value>
+  </data>
+  <data name="ConversionSettings_InvalidTemplate" xml:space="preserve">
+    <value>Die Einstellung „{0}“ ist keine gültige Vorlage.</value>
+    <comment>{0} = setting name in the file</comment>
+  </data>
+  <data name="ConversionSettings_InvalidTemplateDetails" xml:space="preserve">
+    <value>Die Einstellung „{0}“ ist keine gültige Vorlage. {1}</value>
+    <comment>{0} = setting name in the file, {1} = the template errors, whole sentences</comment>
+  </data>
+  <data name="ConversionSettings_KeptCurrent" xml:space="preserve">
+    <value>Aktuelle Werte behalten für Einstellungen, die nicht in der Datei stehen: {0}.</value>
+    <comment>{0} = setting names</comment>
+  </data>
+  <data name="ConversionSettings_ListedTwice" xml:space="preserve">
+    <value>{0} „{1}“ ist mehrfach aufgeführt.</value>
+    <comment>{0} = a value in the file, like ReplacementCharacters[3].CharacterToReplace, {1} = the character</comment>
+  </data>
+  <data name="ConversionSettings_MissingSetting" xml:space="preserve">
+    <value>Die Einstellung „{0}“ fehlt.</value>
+    <comment>{0} = setting name in the file</comment>
+  </data>
+  <data name="ConversionSettings_MissingSettings" xml:space="preserve">
+    <value>In der Datei fehlt das Objekt "{0}".</value>
+    <comment>{0} = JSON property name</comment>
+  </data>
+  <data name="ConversionSettings_MissingVersion" xml:space="preserve">
+    <value>In der Datei fehlt eine gültige Angabe für "{0}".</value>
+    <comment>{0} = JSON property name</comment>
+  </data>
+  <data name="ConversionSettings_MustBeBool" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss true oder false sein.</value>
+    <comment>{0} = setting name in the file</comment>
+  </data>
+  <data name="ConversionSettings_MustBeObjectWithReplacement" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss ein Objekt mit einem Array "Replacement" sein.</value>
+    <comment>{0} = setting name in the file</comment>
+  </data>
+  <data name="ConversionSettings_MustBeOneOf" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss einer dieser Werte sein: {1}.</value>
+    <comment>{0} = setting name in the file, {1} = the allowed values</comment>
+  </data>
+  <data name="ConversionSettings_MustBePrintable" xml:space="preserve">
+    <value>{0} muss ein druckbares Zeichen sein.</value>
+    <comment>{0} = a value in the file, like ReplacementCharacters[3].CharacterToReplace</comment>
+  </data>
+  <data name="ConversionSettings_MustBeSingleCharacter" xml:space="preserve">
+    <value>{0} muss ein einzelnes Zeichen sein.</value>
+    <comment>{0} = a value in the file, like ReplacementCharacters[3].CharacterToReplace</comment>
+  </data>
+  <data name="ConversionSettings_MustBeString" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss ein Text sein.</value>
+    <comment>{0} = setting name in the file</comment>
+  </data>
+  <data name="ConversionSettings_MustBeWholeNumber" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss eine ganze Zahl zwischen {1} und {2} sein.</value>
+    <comment>{0} = setting name in the file, {1} and {2} = lowest and highest value</comment>
+  </data>
+  <data name="ConversionSettings_MustContainReplacement" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss ein Array "Replacement" enthalten.</value>
+    <comment>{0} = setting name in the file</comment>
+  </data>
+  <data name="ConversionSettings_NewerVersion" xml:space="preserve">
+    <value>Die Datei wurde mit einer neueren Version von Libation erstellt (Formatversion {0}, diese Version unterstützt Version {1}).</value>
+    <comment>{0} = the file's format version, {1} = the supported one</comment>
+  </data>
+  <data name="ConversionSettings_NormalizedSeparators" xml:space="preserve">
+    <value>Ordner-Trennzeichen in „{0}“ auf „/“ vereinheitlicht.</value>
+    <comment>{0} = setting name in the file</comment>
+  </data>
+  <data name="ConversionSettings_NotASettingsFile" xml:space="preserve">
+    <value>Die Datei ist keine Libation-Datei mit Umwandlungseinstellungen.</value>
+  </data>
+  <data name="ConversionSettings_NotValidJson" xml:space="preserve">
+    <value>Die Datei enthält kein gültiges JSON: {0}</value>
+    <comment>{0} = parser error, in English</comment>
+  </data>
+  <data name="ConversionSettings_OutOfRange" xml:space="preserve">
+    <value>Die Einstellung „{0}“ muss zwischen {1} und {2} liegen (angegeben: {3}).</value>
+    <comment>{0} = setting name in the file, {1} and {2} = lowest and highest value, {3} = the value in the file</comment>
+  </data>
+  <data name="ConversionSettings_ReplacementChanged" xml:space="preserve">
+    <value>Die Ersetzung für das Zeichen {0} enthält Zeichen, die auf diesem System in Dateinamen nicht erlaubt sind. Stattdessen wird {1} verwendet.</value>
+    <comment>{0} = the character and its description, like '?' (Question Mark), {1} = quoted text, or ConversionSettings_EmptyText</comment>
+  </data>
+  <data name="ConversionSettings_ReplacementSkipped" xml:space="preserve">
+    <value>Die Ersetzung für das Zeichen {0} enthält Zeichen, die auf diesem System in Dateinamen nicht erlaubt sind, und wurde übersprungen.</value>
+    <comment>{0} = the character and its description, like '?' (Question Mark)</comment>
+  </data>
+  <data name="ConversionSettings_SkippedUnknown" xml:space="preserve">
+    <value>Unbekannte Einstellungen übersprungen: {0}.</value>
+    <comment>{0} = setting names</comment>
+  </data>
+  <data name="ConversionSettings_UnexpectedContent" xml:space="preserve">
+    <value>Die Datei enthält nach den Einstellungen noch weiteren, unerwarteten Inhalt.</value>
+  </data>
+  <data name="ConversionSettings_UnknownProperty" xml:space="preserve">
+    <value>Die Einstellung „{0}“ enthält die unbekannte Eigenschaft „{1}“.</value>
+    <comment>{0} = setting name in the file, {1} = JSON property name</comment>
+  </data>
+  <data name="ConversionSettings_UnknownTopLevelProperty" xml:space="preserve">
+    <value>Unbekannte Eigenschaft „{0}“ auf der obersten Ebene. Das ist keine Libation-Datei mit Umwandlungseinstellungen.</value>
+    <comment>{0} = JSON property name</comment>
+  </data>
+  <data name="ConversionSettings_UnsupportedValue" xml:space="preserve">
+    <value>Die Einstellung „{0}“ hat den nicht unterstützten Wert "{1}". Erlaubt sind: {2}.</value>
+    <comment>{0} = setting name in the file, {1} = the value in the file, {2} = the allowed values</comment>
+  </data>
+  <data name="ConversionSettings_UnsupportedValueExpected" xml:space="preserve">
+    <value>Die Einstellung „{0}“ hat einen nicht unterstützten Wert. Erlaubt sind: {1}.</value>
+    <comment>{0} = setting name in the file, {1} = the allowed values</comment>
+  </data>
+  <data name="ConversionSettings_UnsupportedVersion" xml:space="preserve">
+    <value>Formatversion {0} wird nicht unterstützt. Diese Version von Libation unterstützt Version {1}.</value>
+    <comment>{0} = the file's format version, {1} = the supported one</comment>
+  </data>
+  <data name="ConvertToMp3_Failed" xml:space="preserve">
+    <value>Umwandlung fehlgeschlagen</value>
+  </data>
+  <data name="ConvertToMp3_NoInProgress" xml:space="preserve">
+    <value>Der Ordner DecryptInProgress konnte nicht angelegt werden. Prüfe die Einstellung für den Ordner für temporäre Dateien.</value>
+    <comment>DecryptInProgress is a folder name. Keep it as it is.</comment>
+  </data>
+  <data name="DeferredDownload_AssetUnavailable" xml:space="preserve">
+    <value>Bei Audible gibt es noch keine Audiodatei zum Herunterladen</value>
+  </data>
+  <data name="DeferredDownload_InDays" xml:space="preserve">
+    <value>in etwa {0} Tagen ({1:d})</value>
+    <comment>{0} = number of days, {1} = the date. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
+  </data>
+  <data name="DeferredDownload_InHours" xml:space="preserve">
+    <value>in etwa {0} Stunden</value>
+    <comment>{0} = number of hours. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
+  </data>
+  <data name="DeferredDownload_InMinutes" xml:space="preserve">
+    <value>in etwa {0} Minuten</value>
+    <comment>{0} = number of minutes. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
+  </data>
+  <data name="DeferredDownload_InOneDay" xml:space="preserve">
+    <value>in etwa {0} Tag ({1:d})</value>
+    <comment>{0} = 1, {1} = the date. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
+  </data>
+  <data name="DeferredDownload_InOneHour" xml:space="preserve">
+    <value>in etwa {0} Stunde</value>
+    <comment>{0} = 1. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
+  </data>
+  <data name="DeferredDownload_InOneMinute" xml:space="preserve">
+    <value>in etwa {0} Minute</value>
+    <comment>{0} = 1. Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
+  </data>
+  <data name="DeferredDownload_LicenseDenied" xml:space="preserve">
+    <value>Audible hat eine Download-Lizenz verweigert</value>
+  </data>
+  <data name="DeferredDownload_OnTheNextRun" xml:space="preserve">
+    <value>beim nächsten Durchlauf</value>
+    <comment>Follows "Next attempt" in BackupRequest_DeferredGroupNextAttempt, in Strings.resx.</comment>
+  </data>
+  <data name="DeferredDownload_PreviousFailure" xml:space="preserve">
+    <value>Ein früherer Fehler</value>
+  </data>
+  <data name="DeferredDownload_ServiceInterruption" xml:space="preserve">
+    <value>Mögliche Störung bei Audible</value>
+  </data>
+  <data name="DownloadDecrypt_Account" xml:space="preserve">
+    <value>Das Konto</value>
+    <comment>The start of a sentence, see DownloadDecrypt_FieldNotKnown.</comment>
+  </data>
+  <data name="DownloadDecrypt_AlreadyExists" xml:space="preserve">
+    <value>Nichts zu entschlüsseln. Die fertige Audiodatei gibt es schon</value>
+  </data>
+  <data name="DownloadDecrypt_Failed" xml:space="preserve">
+    <value>Entschlüsselung fehlgeschlagen</value>
+  </data>
+  <data name="DownloadDecrypt_FieldNotKnown" xml:space="preserve">
+    <value>{0}
+Das Buch kann nicht heruntergeladen werden. {1} ist nicht bekannt. Importiere das Konto, dem dieses Buch gehört, noch einmal.</value>
+    <comment>{0} = book title, {1} = DownloadDecrypt_Account or DownloadDecrypt_Locale</comment>
+  </data>
+  <data name="DownloadDecrypt_Locale" xml:space="preserve">
+    <value>Die Region</value>
+    <comment>The start of a sentence, see DownloadDecrypt_FieldNotKnown.</comment>
+  </data>
+  <data name="DownloadPdf_CannotBeFound" xml:space="preserve">
+    <value>Das heruntergeladene PDF wurde nicht gefunden</value>
+  </data>
+  <data name="DownloadPdf_Error" xml:space="preserve">
+    <value>Fehler beim Herunterladen des PDFs. Einzelheiten stehen im Protokoll. Kurzfassung: {0}</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="DownloadPdf_IsEmpty" xml:space="preserve">
+    <value>Das heruntergeladene PDF ist leer</value>
+  </data>
+  <data name="DownloadPdf_NoPdf" xml:space="preserve">
+    <value>Audible hat kein PDF zu diesem Titel, obwohl es in der Bibliothek aufgeführt ist. Libation fragt nicht mehr danach. Setze das PDF auf „Download ausstehend“, um es noch einmal zu versuchen.</value>
+  </data>
+  <data name="DownloadPdf_NotAPdf" xml:space="preserve">
+    <value>Was Audible geliefert hat, ist kein PDF. Es wurde nichts gespeichert, und das PDF gilt weiterhin als nicht heruntergeladen.</value>
+  </data>
+  <data name="DownloadPdf_NotTheSupplement" xml:space="preserve">
+    <value>Audible hat ein anderes Dokument statt des Begleitmaterials geliefert. Es wurde nichts gespeichert, und das PDF gilt weiterhin als nicht heruntergeladen.</value>
+  </data>
+  <data name="Help_AllowLibationFixup" xml:space="preserve">
+    <value>Zusätzlich zu den Optionen, die verfügbar werden, wenn du
+Korrekturen am Hörbuch erlaubst, passiert Folgendes:
+
+* Setzt das Metadaten-Tag ©gen für die Genres.
+* Ergänzt das Metadaten-Tag TCOM (@wrt in M4B-Dateien) für die Sprecher.
+* Wandelt das Copyright-Symbol um (ersetzt &amp;#169; durch ©).
+* Ersetzt das (P) für Aufnahmerechte durch ℗.
+* Ergänzt weitere Metadaten-Tags, die Audiobookshelf erkennt.
+* Ersetzt das eingebettete Cover durch das Cover von Audible.</value>
+  </data>
+  <data name="Help_CheckForPreRelease" xml:space="preserve">
+    <value>Wenn aktiviert, bietet Libation auch Vorabversionen an, die
+noch nicht vollständig getestet sind (Alphas, Betas und
+Release Candidates). Ob du sie installierst, entscheidest
+du weiterhin selbst. Ohne diese Option bekommst du nur
+stabile Versionen.</value>
+  </data>
+  <data name="Help_CheckForUpgradesAtStartup" xml:space="preserve">
+    <value>Wenn aktiviert, fragt Libation bei jedem Start auf GitHub
+nach, ob es eine neuere Version gibt, und bietet sie dir
+an.
+
+Schalte das aus, wenn etwas anderes Libation aktuell hält,
+z. B. eine Paketverwaltung oder ein AppImage-Updater. Du
+kannst trotzdem jederzeit selbst prüfen: Unter
+Einstellungen &gt; Über gibt es dafür die Schaltfläche
+„Nach Updates suchen“, die unabhängig davon funktioniert.</value>
+  </data>
+  <data name="Help_CombineNestedChapterTitles" xml:space="preserve">
+    <value>Wenn das Buch verschachtelte Kapitel hat, z. B. ein Kapitel
+„Teil 1“ mit den Kapiteln „Kapitel 1“ und „Kapitel 2“,
+werden die Kapiteltitel wie in diesem Beispiel
+zusammengefasst:
+
+Teil 1: Kapitel 1
+Teil 1: Kapitel 2</value>
+  </data>
+  <data name="Help_DailyDownloadLimit" xml:space="preserve">
+    <value>Keine weiteren Downloads, sobald du in den letzten 24
+Stunden so viel heruntergeladen hast. Das ist ein
+gleitendes Zeitfenster und kein Kalendertag: Platz wird 24
+Stunden nach jedem Download frei, nicht um Mitternacht.
+
+Gezählt werden nur Downloads, die Libation erfolgreich
+abgeschlossen hat. Bücher, die du über die Audible-App oder
+die Website herunterlädst, zählen nicht mit, weil Libation
+sie nicht sehen kann.
+
+„Nur Plus-Titel“ begrenzt nur Titel aus dem Audible-Plus-
+Katalog (die mit dem orangefarbenen Plus-Symbol). Dort
+bremst Audible bekanntlich bei starker Nutzung. Titel, die
+dir gehören, werden weiter heruntergeladen.</value>
+  </data>
+  <data name="Help_DailyDownloadLimitUnit" xml:space="preserve">
+    <value>MB und GB sind Näherungswerte. Libation weiß vor dem
+Download nicht genau, wie groß ein Hörbuch ist, und rechnet
+deshalb mit etwa 400 MB pro Buch, um zu entscheiden, ob ein
+weiterer Download dein Limit überschreiten würde.</value>
+  </data>
+  <data name="Help_DecryptToLossy" xml:space="preserve">
+    <value>Audible liefert seine Hörbücher im Audioformat MPEG-4
+(auch M4B genannt). Mit „Verlustfrei“ lässt Libation die
+Originaldaten von Audible unverändert. Mit „MP3“ wandelt
+Libation den Ton mit den Einstellungen unten in MP3 um.
+
+Podcasts werden meistens schon als MP3 geliefert.</value>
+  </data>
+  <data name="Help_DeviceRegistrationKind" xml:space="preserve">
+    <value>Welches virtuelle Gerät Libation bei Amazon registriert,
+wenn du dich anmeldest.
+
+Der Android-Emulator ist der Standard und wird für Widevine
+benötigt. Die experimentellen Optionen gibt es, weil Audible
+bei manchen Emulator-Registrierungen Download-Lizenzen
+verweigert.
+
+Das gilt nur für eine neue Anmeldung. Entferne das Konto
+nach der Änderung und füge es wieder hinzu (oder führe
+login-external aus). Die iPhone-Option kann Widevine nicht
+nutzen.</value>
+  </data>
+  <data name="Help_FindBetterQualityBooks" xml:space="preserve">
+    <value>Prüft für alle befreiten Hörbücher in deiner Bibliothek, ob
+es auf den Audible-Servern ein Audioformat in höherer
+Qualität gibt. Wird eines gefunden, kannst du diese Bücher
+zum erneuten Herunterladen markieren.</value>
+  </data>
+  <data name="Help_ImportPlusTitles" xml:space="preserve">
+    <value>Wenn aktiviert, werden Bücher aus dem Audible-Plus-Katalog (Titel, die du über deine Mitgliedschaft streamst oder ausleihst und nicht gekauft hast) in Libation importiert.
+
+Wenn Audible eine Inhaltslizenz verweigert, die Audible-App den Titel aber abspielen kann, melde die Libation-Geräte ab und lege das Konto neu an: https://getlibation.com/docs/advanced/device-registration#how-to-register-an-account-again . Starke Plus-Nutzung kann außerdem zu vorübergehenden Beschränkungen führen: Warte 24 bis 48 Stunden, manchmal ein paar Tage. Wenn das Problem bestehen bleibt, melde es mit Protokollen auf Libations GitHub-Seite.</value>
+  </data>
+  <data name="Help_LameDownsampleMono" xml:space="preserve">
+    <value>Die meisten „Stereo“-Hörbücher enthalten auf beiden
+Kanälen denselben Ton. Mit nur einem Audiokanal sparst du
+Speicherplatz und die Umwandlung geht schneller.</value>
+  </data>
+  <data name="Help_LocateAudiobooks" xml:space="preserve">
+    <value>Durchsucht den Inhalt eines Ordners nach Audiodateien, die
+zu Büchern in Libations Datenbank passen. Das hilft, wenn
+du deinen Bücherordner verschoben oder Libation neu
+installiert hast und Libation deine bereits
+heruntergeladenen Hörbücher finden soll.
+
+Voraussetzung: Das Hörbuch muss schon in Libations
+Datenbank sein (durch einen Scan des Audible-Kontos), damit
+eine passende Audiodatei gefunden wird.</value>
+  </data>
+  <data name="Help_LocateAudiobooksDialog" xml:space="preserve">
+    <value>Libation durchsucht alle .m4b- und .mp3-Dateien in einem Ordner nach Audiodateien, die zu Büchern in Libations Datenbank gehören.
+
+Findet Libation eine Hörbuchdatei zu einem deiner Bücher, wird das Buch als „Befreit“ markiert (grüne Ampel).
+
+Damit eine Audiodatei erkannt wird, muss das Buch in Libations Datenbank stehen. Wenn du Libation gerade neu installiert hast, füge zuerst alle deine Audible-Konten hinzu und scanne sie.
+
+Das kann eine Weile dauern, je nachdem, wie viele Audiodateien im Ordner sind und wie schnell dein Speicher ist.</value>
+  </data>
+  <data name="Help_MaximumFileDuration" xml:space="preserve">
+    <value>Die Höchstdauer (in Sekunden), bis zu der ein Kapitel in
+einer Datei bleibt. Längere Kapitel werden in gleich lange
+Teile aufgeteilt, die nicht länger sind. An die Titel wird
+„(Part N of M)“ angehängt.
+0 schaltet die Funktion aus.</value>
+  </data>
+  <data name="Help_MergeOpeningAndEndCredits" xml:space="preserve">
+    <value>Diese Einstellung betrifft nur die Kapitel-Metadaten.
+In den meisten Hörbüchern heißt das erste Kapitel
+„Opening Credits“ und das letzte „End Credits“. Mit dieser
+Option werden diese Kapitelmarken entfernt und die
+benachbarten Kapitelmarken so verschoben, dass sie die
+Lücke füllen.</value>
+  </data>
+  <data name="Help_MinimumFileDuration" xml:space="preserve">
+    <value>Die Mindestdauer (in Sekunden), ab der ein Kapitel eine
+eigene Datei bekommt. Kürzere Kapitel werden mit dem
+folgenden Kapitel zusammengefasst. Die Kapiteltitel werden
+dabei mit einem Leerzeichen verbunden.</value>
+  </data>
+  <data name="Help_MoveMoovToBeginning" xml:space="preserve">
+    <value>Verschiebt die MPEG-Box „moov“ an den Anfang der Datei.
+Damit lädt das Hörbuch in der Regel schneller und lässt
+sich schneller über das Internet streamen.
+
+Das ist ein zusätzlicher Schritt, nachdem die M4B-Datei
+erstellt wurde. Wie lange er dauert, hängt stark davon ab,
+wie schnell Libation am Speicherort der Bücher lesen und
+schreiben kann.</value>
+  </data>
+  <data name="Help_RequestSpatial" xml:space="preserve">
+    <value>Libation fordert Hörbücher im Raumklang-Format Dolby Atmos
+an. Hörbücher ohne Raumklang werden wie gewohnt nach deinen
+übrigen Einstellungen für das Audioformat heruntergeladen.</value>
+  </data>
+  <data name="Help_Request_xHE_AAC" xml:space="preserve">
+    <value>Libation fordert Hörbücher im Codec xHE-AAC an. Er klingt
+in der Regel besser als AAC-LC (den bekommst du ohne diese
+Option), wird aber von weniger Playern unterstützt. Es kann
+also sein, dass sich diese Hörbücher nicht überall abspielen
+lassen.</value>
+  </data>
+  <data name="Help_RetainAaxFile" xml:space="preserve">
+    <value>Libation behält die AAX-Quelldatei von Audible und
+verschiebt sie in den Zielordner des Buchs. Außerdem
+erstellt Libation eine .key-Datei mit dem
+Entschlüsselungsschlüssel und dem IV.</value>
+  </data>
+  <data name="Help_ShowRemoveToTrashNotice" xml:space="preserve">
+    <value>Bücher, die du aus deiner Bibliothek entfernst, landen im
+Papierkorb und werden nicht endgültig gelöscht. Wenn
+aktiviert, zeigt Libation einen Hinweis, wo die Bücher sind
+und wie du sie wiederherstellst.
+
+Schalte das aus, um den Hinweis nicht mehr zu sehen. Die
+Bücher landen weiterhin im Papierkorb.</value>
+  </data>
+  <data name="Help_SpatialAudioCodec" xml:space="preserve">
+    <value>Der Codec Dolby Digital Plus (E-AC-3) wird von mehr Geräten
+unterstützt als AC-4, dafür sind E-AC-3-Dateien deutlich
+größer als AC-4-Dateien.</value>
+  </data>
+  <data name="Help_StripAudibleBrandAudio" xml:space="preserve">
+    <value>Alle Hörbücher beginnen und enden mit einer kurzen
+Audible-Ansage. Auf Englisch heißt es „This is Audible“
+und „Audible hopes you have enjoyed this program“.
+
+Diese Option entfernt diese Ansagen aus dem
+entschlüsselten Hörbuch. Eine Neukodierung ist dafür
+nicht nötig.</value>
+  </data>
+  <data name="Help_StripUnabridged" xml:space="preserve">
+    <value>Viele Hörbücher haben „(Unabridged)“ (ungekürzt) im Titel.
+Diese Option entfernt den Text aus den Metadaten-Tags für
+Titel und Album.</value>
+  </data>
+  <data name="Help_UseBookDescriptionAsComment" xml:space="preserve">
+    <value>Audible bettet in manche Downloads ein Kommentar-Tag ein,
+das oft eine gekürzte Fassung der Buchbeschreibung ist.
+Diese Option ersetzt es durch die vollständige
+Beschreibung, die Libation gespeichert hat.
+
+Dafür muss „Libation darf Hörbuch-Metadaten korrigieren“
+aktiviert sein. Die Option wirkt sich nur auf Dateien aus,
+die du nach der Änderung herunterlädst.</value>
+  </data>
+  <data name="Help_UseWidevine" xml:space="preserve">
+    <value>Manche Hörbücher gibt es in der höchsten Qualität nur mit
+einem besonderen Kopierschutz eines Drittanbieters. Mit
+dieser Option kannst du Hörbücher im Codec xHE-AAC
+anfordern, der oft besser klingt als der übliche Codec
+AAC-LC.</value>
+  </data>
+  <data name="HtmlResponse_CheckTheLog" xml:space="preserve">
+    <value>Wenn es weiterhin nicht klappt, suche im Protokoll in der Nähe des Fehlers nach „Full body:“ und hänge den Text an einen Fehlerbericht an.</value>
+    <comment>"Full body:" is English text in the log file. Keep it as it is.</comment>
+  </data>
+  <data name="HtmlResponse_DisableVpn" xml:space="preserve">
+    <value>Schalte VPN oder Proxy aus und starte den Scan erneut.</value>
+  </data>
+  <data name="HtmlResponse_Intro" xml:space="preserve">
+    <value>Audible hat eine HTML-Seite statt der erwarteten Bibliotheksdaten geliefert.</value>
+  </data>
+  <data name="HtmlResponse_IntroWithTitle" xml:space="preserve">
+    <value>Audible hat eine HTML-Seite ({0}) statt der erwarteten Bibliotheksdaten geliefert.</value>
+    <comment>{0} = title of the page</comment>
+  </data>
+  <data name="HtmlResponse_LibraryScanFailed" xml:space="preserve">
+    <value>Bibliotheksscan fehlgeschlagen</value>
+  </data>
+  <data name="HtmlResponse_ReAddAccount" xml:space="preserve">
+    <value>Entferne das Konto in Libation und füge es wieder hinzu.</value>
+  </data>
+  <data name="HtmlResponse_ScanAgain" xml:space="preserve">
+    <value>Starte den Scan nach ein paar Minuten erneut.</value>
+  </data>
+  <data name="HtmlResponse_SignInInABrowser" xml:space="preserve">
+    <value>Melde dich im selben Netzwerk in einem Browser bei Audible an.</value>
+  </data>
+  <data name="LibraryCommands_MarketplaceBooks" xml:space="preserve">
+    <value>{0}, {1}: {2} Bücher</value>
+    <comment>{0} = account, {1} = its marketplace, {2} = number of books</comment>
+  </data>
+  <data name="LibraryCommands_MarketplaceOneBook" xml:space="preserve">
+    <value>{0}, {1}: {2} Buch</value>
+    <comment>{0} = account, {1} = its marketplace, {2} = 1</comment>
+  </data>
+  <data name="LibraryCommands_NoBooksFoundFor" xml:space="preserve">
+    <value>Der Scan hat überhaupt keine Bücher gefunden für:
+
+{0}
+
+Möglicherweise ist etwas schiefgegangen. Libation hat diese Bücher deshalb nicht angehakt. Wenn sie dir nicht mehr gehören, hake sie selbst an.</value>
+    <comment>{0} = lines like: account, marketplace: 3 books</comment>
+  </data>
+  <data name="LibraryScanIncomplete_AccountsFailed" xml:space="preserve">
+    <value>{0} Konten konnten nicht gescannt werden. Libation kann deshalb nicht feststellen, welche Bücher nicht mehr in deiner Bibliothek sind: {1}</value>
+    <comment>{0} = number of accounts, {1} = the accounts</comment>
+  </data>
+  <data name="LibraryScanIncomplete_EmptyBooks" xml:space="preserve">
+    <value>Der Bibliotheksscan hat keine Bücher geliefert, obwohl Libation noch {0} Bücher kennt. Würde Libation das als leere Audible-Bibliothek behandeln, würden dir Bücher zum Entfernen angeboten, die dir noch gehören.</value>
+    <comment>{0} = number of books</comment>
+  </data>
+  <data name="LibraryScanIncomplete_EmptyOneBook" xml:space="preserve">
+    <value>Der Bibliotheksscan hat keine Bücher geliefert, obwohl Libation noch {0} Buch kennt. Würde Libation das als leere Audible-Bibliothek behandeln, würden dir Bücher zum Entfernen angeboten, die dir noch gehören.</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="LibraryScanIncomplete_OneAccountFailed" xml:space="preserve">
+    <value>{0} Konto konnte nicht gescannt werden. Libation kann deshalb nicht feststellen, welche Bücher nicht mehr in deiner Bibliothek sind: {1}</value>
+    <comment>{0} = 1, {1} = the account</comment>
+  </data>
+  <data name="LicenseRecovery_Explanation" xml:space="preserve">
+    <value>Audible hat Anfang September 2026 etwas geändert. Wir empfehlen diese Schritte, können aber nicht sicher sagen, ob jeder davon nötig ist.</value>
+  </data>
+  <data name="LicenseRecovery_Fallback" xml:space="preserve">
+    <value>Wenn es weiterhin nicht klappt, warte 24 bis 48 Stunden (manchmal ein paar Tage): Audible verhängt auch vorübergehende Beschränkungen und hat Störungen. In der Audible-App oder auf der Website kannst du den Titel möglicherweise trotzdem abspielen. Wenn das Problem nach mehreren Tagen noch besteht, melde es mit Protokollen auf Libations GitHub-Seite.</value>
+  </data>
+  <data name="LicenseRecovery_IfNotOnTheLatest" xml:space="preserve">
+    <value>Falls du nicht die neueste Version hast, installiere sie: {0}</value>
+    <comment>{0} = download page address</comment>
+  </data>
+  <data name="LicenseRecovery_RetryTheDownload" xml:space="preserve">
+    <value>Versuche den Download erneut (setze ihn bei Bedarf auf „Download ausstehend“).</value>
+  </data>
+  <data name="LicenseRecovery_ScanAndSignIn" xml:space="preserve">
+    <value>Starte einen Scan und melde dich an, wenn du dazu aufgefordert wirst. Dabei wird das Gerät neu registriert.</value>
+  </data>
+  <data name="LicenseRecovery_UncheckSignedIn" xml:space="preserve">
+    <value>Gehe zu Einstellungen &gt; Konten, entferne beim betroffenen Konto das Häkchen bei „Angemeldet?“ und klicke auf Speichern. (Deine Bibliothek und die Kontoeinstellungen bleiben erhalten.)</value>
+    <comment>"Signed in?" is the column AccountsDialog_SignedIn, in Strings.resx.</comment>
+  </data>
+  <data name="LicenseRecovery_UncheckSignedInMarketplaces" xml:space="preserve">
+    <value>Gehe zu Einstellungen &gt; Konten, entferne beim betroffenen Konto das Häkchen bei „Angemeldet?“ und klicke auf Speichern. (Deine Bibliothek und die unter Marktplätze eingerichteten zusätzlichen Marktplätze bleiben erhalten.)</value>
+    <comment>"Signed in?" is the column AccountsDialog_SignedIn, in Strings.resx.</comment>
+  </data>
+  <data name="LicenseRecovery_UpgradeToTheLatest" xml:space="preserve">
+    <value>Installiere die neueste Version von Libation: {0}</value>
+    <comment>{0} = download page address</comment>
+  </data>
+  <data name="MasterKeyExport_KeyNotFound" xml:space="preserve">
+    <value>Der Hauptschlüssel kann nicht exportiert werden, weil er nicht gefunden wurde. Verschlüssele die Token auf diesem Computer mindestens einmal (Einstellungen &gt; Wichtige Einstellungen, Token verschlüsselt speichern), damit es einen Schlüssel gibt, und versuche es dann erneut.</value>
+  </data>
+  <data name="MasterKeyExport_StoreUnavailable" xml:space="preserve">
+    <value>Der Hauptschlüssel kann nicht exportiert werden, weil der Schlüsselspeicher des Betriebssystems nicht verfügbar ist.</value>
+  </data>
+  <data name="MasterKeyExport_StoreUnavailableReason" xml:space="preserve">
+    <value>Der Hauptschlüssel kann nicht exportiert werden, weil der Schlüsselspeicher des Betriebssystems nicht verfügbar ist. {0}</value>
+    <comment>{0} = the reason, in English</comment>
+  </data>
+  <data name="Mkb79Import_AccountExists" xml:space="preserve">
+    <value>Ein Konto mit dieser Konto-ID und diesem Land gibt es schon.
+Konto-ID: {0}
+Land: {1}</value>
+    <comment>{0} = account id, {1} = marketplace</comment>
+  </data>
+  <data name="Mkb79Import_AlreadyScanned" xml:space="preserve">
+    <value>Der Marktplatz „{0}“ wird schon vom Konto {1} als zusätzlicher Marktplatz gescannt. Es wurde nichts importiert.</value>
+    <comment>{0} = marketplace, {1} = account</comment>
+  </data>
+  <data name="Mkb79Import_InvalidFile" xml:space="preserve">
+    <value>Die Datei enthält keine gültigen Kontodaten von mkb79/audible-cli.</value>
+  </data>
+  <data name="NamingTemplate_ErrorNull" xml:space="preserve">
+    <value>Eine leere Vorlage (null) ist ungültig.</value>
+  </data>
+  <data name="NamingTemplate_MissingClose" xml:space="preserve">
+    <value>Die schließende Bedingung &lt;-{0}&gt; fehlt.</value>
+    <comment>{0} = template tag name. Keep the &lt;- and &gt; around it.</comment>
+  </data>
+  <data name="NamingTemplate_MissingOpen" xml:space="preserve">
+    <value>Die öffnende Bedingung &lt;{0}-&gt; fehlt.</value>
+    <comment>{0} = template tag name. Keep the &lt; and -&gt; around it.</comment>
+  </data>
+  <data name="NamingTemplate_WarningEmpty" xml:space="preserve">
+    <value>Die Vorlage ist leer.</value>
+  </data>
+  <data name="NamingTemplate_WarningNoTags" xml:space="preserve">
+    <value>Sollte Tags enthalten, z. B. &lt;title&gt;</value>
+    <comment>The part in &lt;&gt; is a template tag. Keep it as it is.</comment>
+  </data>
+  <data name="NamingTemplate_WarningWhiteSpace" xml:space="preserve">
+    <value>Die Vorlage besteht nur aus Leerzeichen.</value>
+  </data>
+  <data name="Replacement_Asterisk" xml:space="preserve">
+    <value>Sternchen</value>
+  </data>
+  <data name="Replacement_BackSlash" xml:space="preserve">
+    <value>Umgekehrter Schrägstrich (nur in Dateinamen)</value>
+  </data>
+  <data name="Replacement_CloseAngleBracket" xml:space="preserve">
+    <value>Schließende spitze Klammer</value>
+  </data>
+  <data name="Replacement_CloseQuote" xml:space="preserve">
+    <value>Schließendes Anführungszeichen</value>
+  </data>
+  <data name="Replacement_Colon" xml:space="preserve">
+    <value>Doppelpunkt</value>
+  </data>
+  <data name="Replacement_ForwardSlash" xml:space="preserve">
+    <value>Schrägstrich (nur in Dateinamen)</value>
+  </data>
+  <data name="Replacement_OpenAngleBracket" xml:space="preserve">
+    <value>Öffnende spitze Klammer</value>
+  </data>
+  <data name="Replacement_OpenQuote" xml:space="preserve">
+    <value>Öffnendes Anführungszeichen</value>
+  </data>
+  <data name="Replacement_OtherInvalid" xml:space="preserve">
+    <value>Alle anderen ungültigen Zeichen</value>
+  </data>
+  <data name="Replacement_OtherQuote" xml:space="preserve">
+    <value>Anderes Anführungszeichen</value>
+  </data>
+  <data name="Replacement_QuestionMark" xml:space="preserve">
+    <value>Fragezeichen</value>
+  </data>
+  <data name="Replacement_VerticalLine" xml:space="preserve">
+    <value>Senkrechter Strich</value>
+  </data>
+  <data name="Step_ConvertToMp3" xml:space="preserve">
+    <value>In MP3 umwandeln</value>
+    <comment>Name of a step in the process queue's log.</comment>
+  </data>
+  <data name="Step_DownloadAndDecrypt" xml:space="preserve">
+    <value>Herunterladen und entschlüsseln</value>
+    <comment>Name of a step in the process queue's log.</comment>
+  </data>
+  <data name="Step_DownloadPdf" xml:space="preserve">
+    <value>PDF herunterladen</value>
+    <comment>Name of a step in the process queue's log.</comment>
+  </data>
+  <data name="Step_UploadToAudiobookshelf" xml:space="preserve">
+    <value>Upload zu Audiobookshelf</value>
+    <comment>Name of a step in the process queue's log.</comment>
+  </data>
+  <data name="TemplateTag_Account" xml:space="preserve">
+    <value>Audible-Konto dieses Buchs</value>
+  </data>
+  <data name="TemplateTag_AccountNickname" xml:space="preserve">
+    <value>Bezeichnung des Audible-Kontos dieses Buchs</value>
+  </data>
+  <data name="TemplateTag_AudibleSubtitle" xml:space="preserve">
+    <value>Untertitel bei Audible</value>
+  </data>
+  <data name="TemplateTag_AudibleTitle" xml:space="preserve">
+    <value>Titel bei Audible (ohne Untertitel)</value>
+  </data>
+  <data name="TemplateTag_Author" xml:space="preserve">
+    <value>Autor(en)</value>
+  </data>
+  <data name="TemplateTag_Bitrate" xml:space="preserve">
+    <value>Bitrate (kbit/s) des zuletzt heruntergeladenen Hörbuchs</value>
+  </data>
+  <data name="TemplateTag_ChCount" xml:space="preserve">
+    <value>Anzahl der Kapitel</value>
+  </data>
+  <data name="TemplateTag_ChNumber" xml:space="preserve">
+    <value>Kapitelnummer</value>
+  </data>
+  <data name="TemplateTag_ChNumber0" xml:space="preserve">
+    <value>Kapitelnummer mit führenden Nullen</value>
+  </data>
+  <data name="TemplateTag_ChTitle" xml:space="preserve">
+    <value>Kapiteltitel</value>
+  </data>
+  <data name="TemplateTag_Channels" xml:space="preserve">
+    <value>Anzahl der Audiokanäle im zuletzt heruntergeladenen Hörbuch</value>
+  </data>
+  <data name="TemplateTag_Cmp" xml:space="preserve">
+    <value>Nur einfügen, wenn der Wert der ersten PROPERTY die Prüfung gegen die zweite PROPERTY erfüllt (z. B. einen Textvergleich)</value>
+  </data>
+  <data name="TemplateTag_Codec" xml:space="preserve">
+    <value>Audiocodec des zuletzt heruntergeladenen Hörbuchs</value>
+  </data>
+  <data name="TemplateTag_DateAdded" xml:space="preserve">
+    <value>Datum, an dem das Buch zu deinem Audible-Konto hinzugefügt wurde, z. B. yyyy-MM-dd</value>
+  </data>
+  <data name="TemplateTag_DatePublished" xml:space="preserve">
+    <value>Erscheinungsdatum, z. B. yyyy-MM-dd</value>
+  </data>
+  <data name="TemplateTag_FileDate" xml:space="preserve">
+    <value>Datum/Uhrzeit der Datei, z. B. yyyy-MM-dd HH-mm</value>
+  </data>
+  <data name="TemplateTag_FileVersion" xml:space="preserve">
+    <value>Audibles Dateiversionsnummer des zuletzt heruntergeladenen Hörbuchs</value>
+  </data>
+  <data name="TemplateTag_FirstAuthor" xml:space="preserve">
+    <value>Erster Autor</value>
+  </data>
+  <data name="TemplateTag_FirstNarrator" xml:space="preserve">
+    <value>Erster Sprecher</value>
+  </data>
+  <data name="TemplateTag_FirstSeries" xml:space="preserve">
+    <value>Erste Serie</value>
+  </data>
+  <data name="TemplateTag_FirstTag" xml:space="preserve">
+    <value>Erstes Tag</value>
+  </data>
+  <data name="TemplateTag_Has" xml:space="preserve">
+    <value>Nur einfügen, wenn PROPERTY einen Wert hat (also nicht null oder leer ist)</value>
+  </data>
+  <data name="TemplateTag_Id" xml:space="preserve">
+    <value>Audible-ID</value>
+  </data>
+  <data name="TemplateTag_IfAbridged" xml:space="preserve">
+    <value>Nur einfügen, wenn gekürzt</value>
+  </data>
+  <data name="TemplateTag_IfBookseries" xml:space="preserve">
+    <value>Nur einfügen, wenn Teil einer Buchserie</value>
+  </data>
+  <data name="TemplateTag_IfPodcast" xml:space="preserve">
+    <value>Nur einfügen, wenn Teil eines Podcasts</value>
+  </data>
+  <data name="TemplateTag_IfPodcastParent" xml:space="preserve">
+    <value>Nur einfügen, wenn es der Haupteintrag einer Podcast-Serie ist</value>
+  </data>
+  <data name="TemplateTag_IfSeries" xml:space="preserve">
+    <value>Nur einfügen, wenn Teil einer Buchserie oder eines Podcasts</value>
+  </data>
+  <data name="TemplateTag_Is" xml:space="preserve">
+    <value>Nur einfügen, wenn der Wert von PROPERTY die Prüfung erfüllt (z. B. einen Textvergleich)</value>
+  </data>
+  <data name="TemplateTag_Language" xml:space="preserve">
+    <value>Sprache des Buchs</value>
+  </data>
+  <data name="TemplateTag_LanguageShort" xml:space="preserve">
+    <value>Abgekürzte Sprache des Buchs, z. B. ENG</value>
+  </data>
+  <data name="TemplateTag_LibationVersion" xml:space="preserve">
+    <value>Libation-Version beim letzten Download des Hörbuchs</value>
+  </data>
+  <data name="TemplateTag_Locale" xml:space="preserve">
+    <value>Region/Land</value>
+  </data>
+  <data name="TemplateTag_Minutes" xml:space="preserve">
+    <value>Länge in Minuten</value>
+  </data>
+  <data name="TemplateTag_Narrator" xml:space="preserve">
+    <value>Sprecher</value>
+  </data>
+  <data name="TemplateTag_OS" xml:space="preserve">
+    <value>Sprache des Betriebssystems</value>
+  </data>
+  <data name="TemplateTag_SampleRate" xml:space="preserve">
+    <value>Abtastrate (Hz) des zuletzt heruntergeladenen Hörbuchs</value>
+  </data>
+  <data name="TemplateTag_Series" xml:space="preserve">
+    <value>Alle Serien, zu denen das Buch gehört (falls vorhanden)</value>
+  </data>
+  <data name="TemplateTag_SeriesNumber" xml:space="preserve">
+    <value>Nummer innerhalb der Serie (Kurzform von &lt;first series[{#}]&gt;)</value>
+    <comment>The part in &lt;&gt; is a template tag. Keep it as it is.</comment>
+  </data>
+  <data name="TemplateTag_Tag" xml:space="preserve">
+    <value>Tag(s)</value>
+  </data>
+  <data name="TemplateTag_Title" xml:space="preserve">
+    <value>Vollständiger Titel mit Untertitel</value>
+  </data>
+  <data name="TemplateTag_TitleShort" xml:space="preserve">
+    <value>Titel bis zum ersten Doppelpunkt</value>
+  </data>
+  <data name="TemplateTag_UI" xml:space="preserve">
+    <value>Sprache der Oberfläche</value>
+  </data>
+  <data name="TemplateTag_YearPublished" xml:space="preserve">
+    <value>Erscheinungsjahr</value>
+  </data>
+  <data name="Templates_ChapterFileTemplate" xml:space="preserve">
+    <value>Kapiteldateivorlage</value>
+    <comment>Shown in the template editor's window title.</comment>
+  </data>
+  <data name="Templates_ChapterTitleTemplate" xml:space="preserve">
+    <value>Kapiteltitelvorlage</value>
+    <comment>Shown in the template editor's window title.</comment>
+  </data>
+  <data name="Templates_ErrorFullPath" xml:space="preserve">
+    <value>Doppelpunkte und vollständige Pfade sind nicht erlaubt. Die Vorlage darf z. B. nicht mit C:\ beginnen.</value>
+  </data>
+  <data name="Templates_FileTemplate" xml:space="preserve">
+    <value>Dateivorlage</value>
+    <comment>Shown in the template editor's window title.</comment>
+  </data>
+  <data name="Templates_FolderTemplate" xml:space="preserve">
+    <value>Ordnervorlage</value>
+    <comment>Shown in the template editor's window title.</comment>
+  </data>
+  <data name="Templates_WarningNoChapterNumber" xml:space="preserve">
+    <value>Die Vorlage für nach Kapiteln aufgeteilte Dateien sollte ein Tag für die Kapitelnummer enthalten: &lt;ch#&gt; oder &lt;ch# 0&gt;</value>
+    <comment>The part in &lt;&gt; is a template tag. Keep it as it is.</comment>
+  </data>
+  <data name="Templates_WarningNoId" xml:space="preserve">
+    <value>Die Ordner- oder die Dateivorlage sollte &lt;id&gt; (ASIN) enthalten, damit Libation deine Dateien später wiederfindet.</value>
+    <comment>The part in &lt;&gt; is a template tag. Keep it as it is.</comment>
+  </data>
+  <data name="ThingsToTry" xml:space="preserve">
+    <value>Das kannst du versuchen:</value>
+  </data>
+  <data name="UnknownMarketplace" xml:space="preserve">
+    <value>unbekannt</value>
+    <comment>Shown instead of the name of a marketplace, like us or germany.</comment>
+  </data>
+  <data name="Upload_AlreadyExists" xml:space="preserve">
+    <value>Das Buch ist schon auf Audiobookshelf, der Upload wird übersprungen</value>
+  </data>
+  <data name="Upload_Cancelled" xml:space="preserve">
+    <value>Upload zu Audiobookshelf abgebrochen</value>
+  </data>
+  <data name="Upload_CancelledOrTimedOut" xml:space="preserve">
+    <value>Upload zu Audiobookshelf abgebrochen oder Zeitüberschreitung: {0}. Einzelheiten stehen im Protokoll.</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="Upload_Completed" xml:space="preserve">
+    <value>Upload zu Audiobookshelf erfolgreich abgeschlossen</value>
+  </data>
+  <data name="Upload_Failed" xml:space="preserve">
+    <value>Upload zu Audiobookshelf fehlgeschlagen, das Buch bleibt auf der Festplatte erhalten</value>
+  </data>
+  <data name="Upload_FailedSeeLog" xml:space="preserve">
+    <value>Upload zu Audiobookshelf fehlgeschlagen, das Buch bleibt auf der Festplatte erhalten. Einzelheiten stehen im Protokoll.</value>
+  </data>
+  <data name="Upload_Failure" xml:space="preserve">
+    <value>Fehler beim Upload zu Audiobookshelf: {0}. Einzelheiten stehen im Protokoll.</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="Upload_NetworkFailure" xml:space="preserve">
+    <value>Netzwerkfehler beim Upload zu Audiobookshelf: {0}. Einzelheiten stehen im Protokoll.</value>
+    <comment>{0} = error message</comment>
+  </data>
+  <data name="Upload_NoApiToken" xml:space="preserve">
+    <value>Das API-Token ist nicht festgelegt.</value>
+  </data>
+  <data name="Upload_NoAudioFiles" xml:space="preserve">
+    <value>Keine Audiodateien zum Hochladen gefunden</value>
+  </data>
+  <data name="Upload_NoFolder" xml:space="preserve">
+    <value>Es ist kein Ordner ausgewählt.</value>
+  </data>
+  <data name="Upload_NoLibrary" xml:space="preserve">
+    <value>Es ist keine Bibliothek ausgewählt.</value>
+  </data>
+  <data name="Upload_NoServerUrl" xml:space="preserve">
+    <value>Die Server-URL ist nicht festgelegt.</value>
+  </data>
+  <data name="Upload_TurnedOff" xml:space="preserve">
+    <value>Der Upload zu Audiobookshelf ist ausgeschaltet.</value>
+  </data>
+  <data name="Upload_UploadingFiles" xml:space="preserve">
+    <value>{0} Dateien werden zu Audiobookshelf hochgeladen...</value>
+    <comment>{0} = number of files</comment>
+  </data>
+  <data name="Upload_UploadingOneFile" xml:space="preserve">
+    <value>{0} Datei wird zu Audiobookshelf hochgeladen...</value>
+    <comment>{0} = 1</comment>
+  </data>
+  <data name="WidevinePrompt_Message" xml:space="preserve">
+    <value>Für Widevine-Inhalte muss sich Libation mit einer neuen Geräteregistrierung noch einmal bei deinen Konten anmelden.
+
+Soll Libation deine Konten so markieren, dass du vor dem nächsten Download zur Anmeldung aufgefordert wirst?
+
+(Alle Kontoeinstellungen und Marktplätze bleiben erhalten.)</value>
+  </data>
+  <data name="WidevinePrompt_Title" xml:space="preserve">
+    <value>Neue Registrierung für Widevine nötig</value>
+  </data>
+  <data name="WidevineRecommendation_Summary" xml:space="preserve">
+    <value>{0}: Es gibt keine Standardlizenz (ADRM). Libation hat Widevine-DRM eingeschaltet und das Konto für eine neue Registrierung markiert. Melde dich an, um die Einrichtung abzuschließen.</value>
+    <comment>{0} = book title</comment>
+  </data>
+  <data name="WidevineRecommendation_SummaryAccount" xml:space="preserve">
+    <value>{0}: Es gibt keine Standardlizenz (ADRM). Libation hat Widevine-DRM eingeschaltet und das Konto „{1}“ für eine neue Registrierung markiert. Melde dich an, um die Einrichtung abzuschließen.</value>
+    <comment>{0} = book title, {1} = account</comment>
+  </data>
+</root>
