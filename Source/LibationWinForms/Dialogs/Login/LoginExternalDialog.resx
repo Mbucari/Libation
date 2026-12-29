@@ -58,7 +58,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="instructionsLbl.Text" xml:space="preserve">
-    <value>Login with your Amazon/Audible credentials.
+    <value>Log in with your Amazon/Audible credentials.
 After login is complete, your browser will show you an error page similar to:
      Looking for Something?
      We're sorry. The Web address you entered is not a functioning page on our site

@@ -154,7 +154,7 @@ library scan?</value>
     <value>Save</value>
   </data>
   <data name="AccountsDialog_SaveSoverImage" xml:space="preserve">
-    <value>Save Sover Image</value>
+    <value>Export Account</value>
   </data>
   <data name="AccountsDialog_SelectTheAudibleCliAccountJson" xml:space="preserve">
     <value>Select the audible-cli [account].json file</value>
@@ -190,7 +190,7 @@ library scan?</value>
     <value>Error loading library</value>
   </data>
   <data name="App_InitialSetUpCancelled" xml:space="preserve">
-    <value>Initial set up cancelled.</value>
+    <value>Initial setup cancelled.</value>
   </data>
   <data name="App_LibationCouldNotLoadYourLibrary" xml:space="preserve">
     <value>Libation could not load your library, so the library view will be empty for this session. Restarting Libation may resolve it. If this keeps happening, your library database or your computer&apos;s memory or disk may be corrupted.</value>
@@ -482,7 +482,7 @@ To not download: change to Downloaded</value>
     <value>End</value>
   </data>
   <data name="BookRecordsDialog_ErrorAttemptingToExportYourLibrary" xml:space="preserve">
-    <value>Error attempting to export your library.</value>
+    <value>Error attempting to export book records.</value>
   </data>
   <data name="BookRecordsDialog_ErrorExporting" xml:space="preserve">
     <value>Error exporting</value>
@@ -700,7 +700,7 @@ Please attach that file when reporting this issue.</value>
     <value>Click to change ratings</value>
   </data>
   <data name="DescriptionDisplayDialog_DescriptionDisplay" xml:space="preserve">
-    <value>DescriptionDisplay</value>
+    <value>Description</value>
   </data>
   <data name="DeviceRegistrationSettingsUi_ChangingThisDoesNotConvertExisting" xml:space="preserve">
     <value>Changing this does not convert existing accounts. Remove the account, save or close the Accounts dialog, then re-add the account (or run login-external) to register again.</value>
@@ -1166,7 +1166,7 @@ When done, click &apos;Mark X books as Download Pending&apos; to allow Libation 
 
 Marking books will automatically configure Widevine and xHE-AAC settings and prompt for a fresh account sign-in if needed, ensuring the upgraded audio streams are downloaded.
 
-Note: If you have a large library, downloading many higher-quality audiobooks in quick succession may trigger Audible&apos;s daily download limits. You can configure a daily download limit or download delay in Settings &gt; Network if needed.
+Note: If you have a large library, downloading many higher-quality audiobooks in quick succession may trigger Audible&apos;s daily download limits. You can configure a daily download limit in Settings &gt; Download/Decrypt if needed.
 
 Display this help message again in the future?</value>
   </data>
@@ -1395,7 +1395,7 @@ Are you sure you want to remove the following {0}?
     <value>Save Picture to File</value>
   </data>
   <data name="ImageDisplayDialog_SaveSoverImage" xml:space="preserve">
-    <value>Save Sover Image</value>
+    <value>Save Cover Image</value>
   </data>
   <data name="ImportantSettingsVM_DisabledWhenRunningAsAFlatpak" xml:space="preserve">
     <value>Disabled when running as a Flatpak (avoids login crash). Use external browser instead.</value>
@@ -1461,7 +1461,7 @@ Libation v{3}</value>
     <comment>{0} = LastDownloaded.Value.ToShortDateString(), {1} = LastDownloaded.Value</comment>
   </data>
   <data name="LibationFilesDialog_BookDetails" xml:space="preserve">
-    <value>Book Details</value>
+    <value>Libation Files location</value>
   </data>
   <data name="LibationFilesDialog_FlatpakDoesNotKeepFilesInThisFolder" xml:space="preserve">
     <value>Flatpak does not keep files in this folder. Libation's settings and library would be deleted when Libation closes:
@@ -1500,7 +1500,7 @@ Choose a folder inside one of these:
     <value>Could not create the Libation Settings folder at:
 {0}
 
-Would you like to create a new install settings in this folder?
+Would you like to create new install settings in this folder?
 {1}</value>
     <comment>{0} = Files.Location.Path, {1} = LibationFiles.DefaultLibationFilesDirectory</comment>
   </data>
@@ -1508,7 +1508,7 @@ Would you like to create a new install settings in this folder?
     <value>Could not create the Libation Settings file at:
 {0}
 
-Would you like to create a new install settings in this folder?
+Would you like to create new install settings in this folder?
 {1}</value>
     <comment>{0} = Files.SettingsFilePath, {1} = LibationFiles.DefaultLibationFilesDirectory</comment>
   </data>
@@ -1520,7 +1520,7 @@ Would you like to create a new install settings in this folder?
   </data>
   <data name="LibationSetup_NoValidSettingsWereFoundAt" xml:space="preserve">
     <value>No valid settings were found at this location.				
-Would you like to create a new install settings in this folder?
+Would you like to create new install settings in this folder?
 
 {0}</value>
     <comment>{0} = chooseFolderResult.SelectedDirectory</comment>
@@ -1631,7 +1631,7 @@ To not download: change to Downloaded</value>
     <value>Locale: </value>
   </data>
   <data name="LoginExternalDialog_LoginWithYourAmazonAudibleCredentials" xml:space="preserve">
-    <value>Login with your Amazon/Audible credentials. 
+    <value>Log in with your Amazon/Audible credentials. 
 After login is complete, your browser will show you an error page similar to: 
      Looking for Something? 
      We&apos;re sorry. The Web address you entered is not a functioning page on our site 
@@ -1939,9 +1939,9 @@ New: {1}</value>
     <value>Launch _Hangover</value>
   </data>
   <data name="MainWindow_LibationCouldNotLoadYourAccount" xml:space="preserve">
-    <value>Libation could not load your account settings, so it had created a new, empty account settings file.
+    <value>Libation could not load your account settings, so it has created a new, empty account settings file.
 
-You will need to re-add you Audible account(s) before scanning or downloading.
+You will need to re-add your Audible account(s) before scanning or downloading.
 
 The old account settings file has been archived at &apos;{0}&apos;
 
@@ -2141,7 +2141,7 @@ Check the ones to include in library scans.</value>
     <comment>{0} = found.Count, {1} = list</comment>
   </data>
   <data name="MarketplacesUi_MarketplaceCouldNotBeChecked" xml:space="preserve">
-    <value>{0} marketplace could not be checked, so what they hold is unknown.</value>
+    <value>{0} marketplace could not be checked, so what it holds is unknown.</value>
     <comment>{0} = 1</comment>
   </data>
   <data name="MarketplacesUi_Marketplaces" xml:space="preserve">
@@ -2677,7 +2677,7 @@ Find books published from 2020-1-1 to
   </data>
   <data name="SearchSyntaxDialog_FullLuceneQuerySyntaxIsSupported" xml:space="preserve">
     <value>Full Lucene query syntax is supported
-Fields with similar names are synomyns (eg: Author, Authors, AuthorNames)</value>
+Fields with similar names are synonyms (eg: Author, Authors, AuthorNames)</value>
   </data>
   <data name="SearchSyntaxDialog_IDFIELDS" xml:space="preserve">
     <value>ID FIELDS</value>
@@ -3126,7 +3126,7 @@ Please fill in a few settings. You can also change these settings later.
 After you make your selections, get started by importing your library. 
 Go to Import &gt; Scan Library 
  
-Download your entire library from the &quot;Liberate&quot; tab or 
+Download your entire library from the &quot;Liberate&quot; menu or 
 liberate your books one at a time by clicking the stoplight.</value>
   </data>
   <data name="SetupDialog_WelcomeToLibation" xml:space="preserve">
@@ -3210,7 +3210,7 @@ liberate your books one at a time by clicking the stoplight.</value>
     <value>Theme Item</value>
   </data>
   <data name="ThemePickerDialog_WhereToExportLibrary" xml:space="preserve">
-    <value>Where to export Library</value>
+    <value>Where to export theme</value>
   </data>
   <data name="ThemePreviewControl_ThisIsACheckBox" xml:space="preserve">
     <value>This is a check box</value>

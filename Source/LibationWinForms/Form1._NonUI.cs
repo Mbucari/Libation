@@ -88,9 +88,9 @@ public partial class Form1
 			var body = AccountSettingsDecryptFailure.TryFindInTree(ex, out _)
 				? AccountSettingsDecryptFailure.GetRecoveredDialogBody(ex, backupFile.PathWithoutPrefix)
 				: $"""
-					Libation could not load your account settings, so it had created a new, empty account settings file.
+					Libation could not load your account settings, so it has created a new, empty account settings file.
 
-					You will need to re-add you Audible account(s) before scanning or downloading.
+					You will need to re-add your Audible account(s) before scanning or downloading.
 
 					The old account settings file has been archived at '{backupFile.PathWithoutPrefix}'
 
