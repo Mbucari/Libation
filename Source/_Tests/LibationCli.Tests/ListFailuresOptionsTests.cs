@@ -34,6 +34,7 @@ public class ListFailuresOptionsTests
 		Directory.CreateDirectory(tempLibationFiles);
 
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 		Environment.ExitCode = 0;
 
@@ -227,7 +228,7 @@ public class ListFailuresOptionsTests
 	public async Task A_listing_that_cannot_read_the_database_fails_instead_of_claiming_there_are_no_failures()
 	{
 		Configuration.Instance.PostgresqlConnectionString
-			= "Host=127.0.0.1;Port=1;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
+			= "Host=/no-such-socket;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
 
 		await new TestableListFailuresOptions().RunAsync();
 

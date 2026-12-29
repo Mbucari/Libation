@@ -43,8 +43,8 @@ public class DirectoryCreatorTests
 
 		Assert.ThrowsExactly<TimeoutException>(() => DirectoryCreator.Create(path, Timeout, Stalled));
 
-		Assert.IsTrue(DirectoryCreator.IsNotResponding(path));
-		Assert.IsTrue(DirectoryCreator.IsNotResponding(Path.Combine(path, "book", "book.m4b")));
+		Assert.IsTrue(DirectoryCreator.IsNotResponding(path, Timeout));
+		Assert.IsTrue(DirectoryCreator.IsNotResponding(Path.Combine(path, "book", "book.m4b"), Timeout));
 		Assert.IsFalse(DirectoryCreator.IsNotResponding(path + "2"));
 
 		Thread.Sleep(Timeout);

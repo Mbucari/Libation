@@ -26,6 +26,7 @@ public class UserDefinedItemOverwriteTests
 		Directory.CreateDirectory(directory);
 		previousDirectory = Environment.GetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR);
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, directory);
+		MigratedDatabase.CreateIn(directory);
 		Configuration.CreateMockInstance();
 		using var context = DbContexts.GetContext();
 		var book = new Book(new AudibleProductId(Asin), "Title", "", "", 600,

@@ -33,7 +33,7 @@ Each one tests the source project of the same name:
 | `LibationSearchEngine.Tests` | Lucene indexing and search syntax |
 | `LibationUiBase.Tests` | Shared grid view models and status icons |
 
-`AssertionHelper` is a shared helper library, not a test project.
+`AssertionHelper` is a shared helper library, not a test project. `Shared/MigratedDatabase.cs` gives a test an empty library database without running every migration again.
 
 ## Developer scripts
 

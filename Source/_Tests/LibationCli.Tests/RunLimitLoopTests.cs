@@ -33,6 +33,7 @@ public class RunLimitLoopTests
 
 		// A fresh Configuration resolves LibationFiles from this variable, so the database lands in the temp dir.
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 
 		originalOut = Console.Out;

@@ -26,6 +26,7 @@ public class DownloadHistoryStoreTests
 
 		// A fresh Configuration resolves LibationFiles from this variable, so the database lands in the temp dir.
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 	}
 
@@ -117,7 +118,7 @@ public class DownloadHistoryStoreTests
 	{
 		// Recording runs after a download has already succeeded, so a database problem must not throw.
 		Configuration.Instance.PostgresqlConnectionString
-			= "Host=127.0.0.1;Port=1;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
+			= "Host=/no-such-socket;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
 
 		DownloadHistoryStore.Record("ASIN1", isAudiblePlus: true, bytes: 1);
 

@@ -63,6 +63,7 @@ BxlXqPnQ4mG66oqSFQgDEmFdMhRb2of6xL1gYYL62C80G2T7QtmPfSab
 		tempDir = Path.Combine(Path.GetTempPath(), $"libation-vm-test-{Guid.NewGuid():N}");
 		Directory.CreateDirectory(tempDir);
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempDir);
+		MigratedDatabase.CreateIn(tempDir);
 		Configuration.CreateMockInstance();
 	}
 

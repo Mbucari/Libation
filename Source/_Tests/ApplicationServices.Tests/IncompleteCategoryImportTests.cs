@@ -22,8 +22,7 @@ public class IncompleteCategoryImportTests
 	public void CreateDatabase()
 	{
 		dbPath = Path.Combine(Path.GetTempPath(), $"IncompleteCategoryImportTests-{Guid.NewGuid():N}.db");
-		using var context = OpenDatabase();
-		LibationContextFactory.ApplyMigrations(context, dbPath);
+		MigratedDatabase.CreateAt(dbPath);
 	}
 
 	[TestCleanup]

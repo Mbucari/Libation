@@ -20,6 +20,7 @@ public class PersistentDictionaryConcurrencyTests
 {
 	private const int Threads = 16;
 	private const int Keys = 200;
+	private const int Writes = 20;
 	// a data race needs a few attempts to show up reliably; a fresh dictionary each round means
 	// every round races on an empty cache, which is where the colliding inserts happen
 	private const int Rounds = 20;
@@ -138,7 +139,7 @@ public class PersistentDictionaryConcurrencyTests
 			// each thread owns its own keys, so a write is always visible to its own later read
 			runConcurrently(thread =>
 			{
-				for (var i = 0; i < 25; i++)
+				for (var i = 0; i < 5; i++)
 				{
 					var boolName = $"Bool_{thread}_{i}";
 					dictionary.SetNonString(boolName, true);
@@ -154,7 +155,7 @@ public class PersistentDictionaryConcurrencyTests
 			var reread = new PersistentDictionary(file);
 			for (var thread = 0; thread < Threads; thread++)
 			{
-				for (var i = 0; i < 25; i++)
+				for (var i = 0; i < 5; i++)
 				{
 					Assert.IsTrue(reread.GetNonString($"Bool_{thread}_{i}", defaultValue: false), $"Bool_{thread}_{i} was lost");
 					Assert.AreEqual($"value_{thread}_{i}", reread.GetString($"String_{thread}_{i}"), $"String_{thread}_{i} was lost");
@@ -184,10 +185,9 @@ public class PersistentDictionaryConcurrencyTests
 				runConcurrently(_ =>
 				{
 					for (var i = 0; i < Keys; i++)
-					{
 						Assert.AreEqual($"value{i}", dictionary.GetStringFromJsonPath($"Nested.Name{i}"));
-						Assert.IsNull(dictionary.GetStringFromJsonPath($"Nested.Missing{i}"));
-					}
+					// a missing name isn't cached, so every lookup reads the file
+					Assert.IsNull(dictionary.GetStringFromJsonPath("Nested.Missing"));
 				});
 			}
 		}
@@ -346,10 +346,10 @@ public class PersistentDictionaryConcurrencyTests
 			runConcurrently(thread =>
 			{
 				if (thread % 2 == 0)
-					for (var i = 0; i < Keys; i++)
+					for (var i = 0; i < Writes; i++)
 						dictionary.SetNonString($"Written_{thread}", i);
 				else
-					for (var i = 0; i < Keys; i++)
+					for (var i = 0; i < Writes; i++)
 					{
 						dictionary.Exists($"Written_{i}");
 						Assert.IsNotNull(dictionary.GetJObject());

@@ -29,8 +29,7 @@ public class PartialScanTests
 	public void CreateDatabase()
 	{
 		dbPath = Path.Combine(Path.GetTempPath(), $"PartialScanTests-{Guid.NewGuid():N}.db");
-		using var context = OpenDatabase();
-		LibationContextFactory.ApplyMigrations(context, dbPath);
+		MigratedDatabase.CreateAt(dbPath);
 	}
 
 	[TestCleanup]

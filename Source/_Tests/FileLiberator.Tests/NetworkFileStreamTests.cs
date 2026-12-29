@@ -2,6 +2,7 @@ using AaxDecrypter;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -40,7 +41,7 @@ public class NetworkFileStreamTests
 
 		Assert.IsNull(nfs.DownloadException);
 		Assert.AreEqual(totalBytes, nfs.WritePosition);
-		CollectionAssert.AreEqual(server.Payload, await File.ReadAllBytesAsync(savePath));
+		Assert.IsTrue(server.Payload.SequenceEqual(File.ReadAllBytes(savePath)));
 	}
 
 	[TestMethod]
@@ -83,7 +84,7 @@ public class NetworkFileStreamTests
 		Assert.IsNull(nfs.DownloadException);
 		Assert.AreEqual(totalBytes, nfs.WritePosition);
 		Assert.AreEqual(8, handler.RequestCount);
-		CollectionAssert.AreEqual(payload, await File.ReadAllBytesAsync(savePath));
+		Assert.IsTrue(payload.SequenceEqual(File.ReadAllBytes(savePath)));
 	}
 
 	[TestMethod]
@@ -134,7 +135,7 @@ public class NetworkFileStreamTests
 		Assert.IsNull(nfs.DownloadException);
 		Assert.AreEqual(totalBytes, nfs.WritePosition);
 		Assert.AreEqual(8, handler.RequestCount);
-		CollectionAssert.AreEqual(payload, await File.ReadAllBytesAsync(savePath));
+		Assert.IsTrue(payload.SequenceEqual(File.ReadAllBytes(savePath)));
 	}
 
 	[TestMethod]

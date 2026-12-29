@@ -29,6 +29,7 @@ public class DownloadAttemptFailureStoreTests
 
 		// A fresh Configuration resolves LibationFiles from this variable, so the database lands in the temp dir.
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 	}
 
@@ -166,7 +167,7 @@ public class DownloadAttemptFailureStoreTests
 	public void GetAll_reports_an_unreadable_database_instead_of_claiming_there_are_no_failures()
 	{
 		Configuration.Instance.PostgresqlConnectionString
-			= "Host=127.0.0.1;Port=1;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
+			= "Host=/no-such-socket;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
 
 		Exception? thrown = null;
 		try
@@ -282,7 +283,7 @@ public class DownloadAttemptFailureStoreTests
 	{
 		// This is bookkeeping to make downloading quieter. It must never be the reason a download stops.
 		Configuration.Instance.PostgresqlConnectionString
-			= "Host=127.0.0.1;Port=1;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
+			= "Host=/no-such-socket;Database=nope;Username=nobody;Password=nothing;Timeout=1;Command Timeout=1";
 
 		var book = Book();
 

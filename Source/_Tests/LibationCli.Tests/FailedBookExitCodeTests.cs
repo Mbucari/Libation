@@ -28,6 +28,7 @@ public class FailedBookExitCodeTests
 		tempLibationFiles = Path.Combine(Path.GetTempPath(), $"libation-exit-code-tests-{Guid.NewGuid():N}");
 		Directory.CreateDirectory(tempLibationFiles);
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, tempLibationFiles);
+		MigratedDatabase.CreateIn(tempLibationFiles);
 		Configuration.CreateMockInstance();
 		SeedLibrary(BadBook, GoodBook);
 

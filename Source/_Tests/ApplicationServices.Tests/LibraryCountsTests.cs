@@ -22,6 +22,7 @@ public class LibraryCountsTests
 		Directory.CreateDirectory(directory);
 		previousDirectory = Environment.GetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR);
 		Environment.SetEnvironmentVariable(LibationFiles.LIBATION_FILES_DIR, directory);
+		MigratedDatabase.CreateIn(directory);
 		Configuration.CreateMockInstance();
 	}
 

@@ -17,4 +17,8 @@
     <ProjectReference Include="..\..\LibationUiBase\LibationUiBase.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\Shared\MigratedDatabase.cs" Link="MigratedDatabase.cs" />
+  </ItemGroup>
+
 </Project>
