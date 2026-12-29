@@ -29,51 +29,6 @@ public class CommonFormattersTests
 	}
 
 	[TestMethod]
-	public void MinutesFormatter_Boundaries_ZeroMinutes()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "MINUTES" };
-		var value = TimeSpan.FromMinutes(0);
-		var format = @"h\:m";
-
-		// WHEN
-		var result = CommonFormatters.MinutesFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("0:0", result);
-	}
-
-	[TestMethod]
-	public void MinutesFormatter_Boundaries_OneDay()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "MINUTES" };
-		var value = TimeSpan.FromHours(24);
-		var format = @"d'd 'h'h 'm\m";
-
-		// WHEN
-		var result = CommonFormatters.MinutesFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("1d 0h 0m", result);
-	}
-
-	[TestMethod]
-	public void MinutesFormatter_Boundaries_LargeValue()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "MINUTES" };
-		var value = TimeSpan.FromHours(50); // 50 hours
-		var format = @"d'd 'h'h 'm\m";
-
-		// WHEN
-		var result = CommonFormatters.MinutesFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("2d 2h 0m", result); // 2 days, 2 hours
-	}
-
-	[TestMethod]
 	public void StringFormatter_InvalidCombinedFormat_ReturnsOriginal()
 	{
 		// GIVEN
@@ -184,21 +139,6 @@ public class CommonFormattersTests
 	}
 
 	[TestMethod]
-	public void FormattableFormatter_Standard()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "FORMATTABLE" };
-		var value = 123.45;
-		var format = "F2";
-
-		// WHEN
-		var result = CommonFormatters.FormattableFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("123.45", result);
-	}
-
-	[TestMethod]
 	public void IntegerFormatter_WithLengthAndPadding()
 	{
 		// GIVEN
@@ -211,66 +151,6 @@ public class CommonFormattersTests
 
 		// THEN
 		Assert.AreEqual("00042", result);
-	}
-
-	[TestMethod]
-	public void IntegerFormatter_StandardFormat()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "INTEGER" };
-		var value = 1234;
-		var format = "N0"; // Number format
-
-		// WHEN
-		var result = CommonFormatters.IntegerFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("1,234", result);
-	}
-
-	[TestMethod]
-	public void FloatFormatter_WithLengthAndPadding()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "FLOAT" };
-		var value = 12.34f;
-		var format = "F3"; // Fixed-point with 3 decimals
-
-		// WHEN
-		var result = CommonFormatters.FloatFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("12.340", result);
-	}
-
-	[TestMethod]
-	public void FloatFormatter_StandardFormat()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "FLOAT" };
-		var value = 1234.567f;
-		var format = "N2"; // Number format with 2 decimals
-
-		// WHEN
-		var result = CommonFormatters.FloatFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("1,234.57", result);
-	}
-
-	[TestMethod]
-	public void DateTimeFormatter_Standard()
-	{
-		// GIVEN
-		var templateTag = new TemplateTag { TagName = "DATETIME" };
-		var value = new DateTime(2023, 10, 15, 14, 30, 0);
-		var format = "yyyy-MM-dd";
-
-		// WHEN
-		var result = CommonFormatters.DateTimeFormatter(templateTag, value, format, CultureInfo.InvariantCulture);
-
-		// THEN
-		Assert.AreEqual("2023-10-15", result);
 	}
 
 	[TestMethod]

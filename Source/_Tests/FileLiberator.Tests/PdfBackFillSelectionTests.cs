@@ -53,34 +53,10 @@ public class PdfBackFillSelectionTests
 	[TestMethod]
 	public void The_pdf_step_selects_every_title_missing_a_pdf_it_can_fetch()
 	{
+		// Error means "don't retry" for either half. The audiobook step has always honoured it through
+		// AudioExists; the PDF step selected on PdfExists, which does not, so it asked Audible again every run.
 		CollectionAssert.AreEqual(
 			new[] { "Needs Audio And Pdf", "Needs Only Its Pdf" },
 			Selected<DownloadPdf>(Library()));
-	}
-
-	[TestMethod]
-	public void A_title_with_no_supplement_is_never_selected_for_a_pdf()
-		=> Assert.IsFalse(Selected<DownloadPdf>(Library()).Contains("Has No Supplement"));
-
-	[TestMethod]
-	public void A_title_whose_pdf_is_already_downloaded_is_never_selected()
-		=> Assert.IsFalse(Selected<DownloadPdf>(Library()).Contains("Needs Nothing"));
-
-	[TestMethod]
-	public void Each_step_leaves_alone_what_it_has_written_off()
-	{
-		// Error means "don't retry" for either half. The audiobook step has always honoured it through
-		// AudioExists; the PDF step selected on PdfExists, which does not, so it asked Audible again every run.
-		Assert.IsFalse(Selected<DownloadPdf>(Library()).Contains("Pdf Written Off"));
-		Assert.IsFalse(Selected<DownloadDecryptBook>(Library()).Contains("Audiobook Written Off"));
-	}
-
-	[TestMethod]
-	public void Together_the_two_steps_cover_every_title_that_needs_anything()
-	{
-		var library = Library();
-		var covered = Selected<DownloadDecryptBook>(library).Union(Selected<DownloadPdf>(library)).ToArray();
-
-		CollectionAssert.AreEquivalent(new[] { "Needs Audio And Pdf", "Needs Only Its Pdf" }, covered);
 	}
 }

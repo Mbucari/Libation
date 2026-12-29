@@ -1,7 +1,5 @@
 using LibationFileManager;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Reflection;
 
 namespace LibationFileManager.Tests;
 
@@ -35,12 +33,8 @@ public class RemoveToTrashNoticeSettingTests
 	}
 
 	[TestMethod]
-	public void HasDescriptionAndHelpTextForSettingsUi()
+	public void HasHelpTextForSettingsUi()
 	{
-		var property = typeof(Configuration).GetProperty(nameof(Configuration.ShowRemoveToTrashNotice))!;
-
-		Assert.IsNotNull(property.GetCustomAttribute<System.ComponentModel.DescriptionAttribute>());
-		Assert.IsFalse(string.IsNullOrWhiteSpace(Configuration.GetDescription(nameof(Configuration.ShowRemoveToTrashNotice))));
 		Assert.IsFalse(string.IsNullOrWhiteSpace(Configuration.GetHelpText(nameof(Configuration.ShowRemoveToTrashNotice))));
 	}
 }

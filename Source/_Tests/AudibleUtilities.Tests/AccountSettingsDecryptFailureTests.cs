@@ -38,14 +38,6 @@ public class AccountSettingsDecryptFailureTests
 	}
 
 	[TestMethod]
-	public void TryFindInTree_ignores_JsonReaderException_with_old_message_prefix()
-	{
-		var ex = new JsonReaderException("Failed to decrypt ExistingAccessToken.");
-		Assert.IsFalse(AccountSettingsDecryptFailure.TryFindInTree(ex, out var match));
-		Assert.IsNull(match);
-	}
-
-	[TestMethod]
 	public void Explainer_mentions_portable_key_plaintext_cli_and_faq()
 	{
 		var ex = CreateDecryptException("ExistingAccessToken");

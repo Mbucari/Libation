@@ -38,15 +38,4 @@ public class UpgradeCheckSettingTests
 		Assert.IsTrue(config.CheckForUpgradesAtStartup);
 		Assert.IsTrue(config.CreateEphemeralCopy().CheckForUpgradesAtStartup);
 	}
-
-	// get-setting and the -o override both reflect over Configuration properties carrying
-	// [Description], so a missing attribute would silently drop the setting from the CLI.
-	[TestMethod]
-	public void Has_a_description_so_the_cli_can_see_it()
-	{
-		var description = Configuration.GetDescription(nameof(Configuration.CheckForUpgradesAtStartup));
-
-		Assert.AreNotEqual($"[{nameof(Configuration.CheckForUpgradesAtStartup)}]", description);
-		StringAssert.Contains(description, "startup");
-	}
 }

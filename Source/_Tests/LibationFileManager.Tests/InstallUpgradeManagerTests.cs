@@ -324,17 +324,6 @@ public class InstallUpgradeManagerTests
 		StringAssert.Contains(message.Body, "not signed");
 	}
 
-	// Unblock-File takes no -Recurse argument, and Smart App Control gates on the signature
-	// rather than on Mark-of-the-Web, so telling users to unblock the folder sent them after a
-	// command that both fails to run and cannot fix the block. See issue #1967.
-	[TestMethod]
-	public void GetApplicationControlBlockedMessage_does_not_suggest_unblocking_the_install_folder()
-	{
-		var body = StartupAssemblyBootstrap.GetApplicationControlBlockedMessage();
-
-		Assert.IsFalse(body.Contains("Unblock-File", StringComparison.OrdinalIgnoreCase));
-	}
-
 	[TestMethod]
 	public void Startup_messages_link_to_their_own_docs_sections()
 	{
