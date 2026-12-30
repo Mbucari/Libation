@@ -78,7 +78,7 @@ static class Program
 				// Prevent a second instance from racing on the same database, search index, and log file.
 				// Hold the lock for the whole process; skip all database access when we are not the first
 				// instance so the running copy's state is never touched. See issue #1931.
-				SingleInstanceLock = SingleInstance.TryAcquire(config.LibationFiles.Location);
+				SingleInstanceLock = AcquireInstanceLock(config);
 				App.IsAnotherInstanceRunning = !SingleInstanceLock.IsFirstInstance;
 
 				if (SingleInstanceLock.IsFirstInstance && config.LibationFiles.SettingsAreValid)
@@ -93,10 +93,14 @@ static class Program
 
 			BuildAvaloniaApp()?.StartWithClassicDesktopLifetime([], ShutdownMode.OnExplicitShutdown);
 
-			// After the lifetime ends, so the new process starts into a folder this one has finished with
-			// and does not race it for the single-instance lock.
+			// After the lifetime ends, so the new process starts into a folder this one has finished with.
 			if (App.RestartRequested)
-				InstallRelauncher.TryRelaunch();
+			{
+				if (App.StartupRecoveryNotice is null)
+					Restart();
+				else
+					InstallRelauncher.TryRelaunch();
+			}
 		}
 		catch (Exception ex)
 		{
@@ -118,6 +122,19 @@ static class Program
 	/// </summary>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	private static void ApplyUiLanguage(Configuration config) => LibationUiBase.UiLanguage.Apply(config.UiLanguage);
+
+	/// <summary>
+	/// A restarted Libation starts while the old one is still closing, so it waits for the lock instead of
+	/// reporting that Libation is already running. Kept out of <see cref="Main"/> for the same reason as
+	/// <see cref="ApplyUiLanguage"/>.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static SingleInstance AcquireInstanceLock(Configuration config)
+		=> SingleInstance.TryAcquire(config.LibationFiles.Location, InstallRelauncher.PreviousInstanceTimeout);
+
+	/// <summary>Kept out of <see cref="Main"/> for the same reason as <see cref="ApplyUiLanguage"/>.</summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void Restart() => InstallRelauncher.TryRestart();
 
 	public static AppBuilder? BuildAvaloniaApp()
 	{

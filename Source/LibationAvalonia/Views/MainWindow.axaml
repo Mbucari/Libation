@@ -268,6 +268,8 @@
 							FontSize="16"
 							HorizontalAlignment="Center"
 							Foreground="{DynamicResource SystemBaseMediumColor}"
+							TextAlignment="Center"
+							TextWrapping="Wrap"
 							Text="{Binding NoMatchesText}" />
 						<StackPanel
 							IsVisible="{Binding NoMatchesTrashHintVisible}"
@@ -301,6 +303,8 @@
 							FontSize="14"
 							HorizontalAlignment="Center"
 							Foreground="{DynamicResource SystemBaseMediumColor}"
+							TextAlignment="Center"
+							TextWrapping="Wrap"
 							Text="{Binding GettingStartedDetail}" />
 						<StackPanel
 							Orientation="Horizontal"

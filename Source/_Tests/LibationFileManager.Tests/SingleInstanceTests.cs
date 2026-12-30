@@ -45,6 +45,18 @@ public class SingleInstanceTests
 	}
 
 	[TestMethod]
+	public void a_restarted_instance_waits_for_the_previous_one_to_exit()
+	{
+		var location = UniqueLocation();
+		var (_, release) = HoldOnBackgroundThread(location);
+		using var exit = new Timer(_ => release(), null, dueTime: 300, Timeout.Infinite);
+
+		using var restarted = SingleInstance.TryAcquire(location, TimeSpan.FromSeconds(30));
+
+		Assert.IsTrue(restarted.IsFirstInstance);
+	}
+
+	[TestMethod]
 	public void second_acquire_same_location_is_not_first_instance()
 	{
 		var location = UniqueLocation();

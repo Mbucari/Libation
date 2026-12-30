@@ -1,28 +1,29 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 
 namespace LibationFileManager.Tests;
 
 /// <summary>
-/// The restart offered after a rollback. A process that restarts itself is worth being careful with, so the
+/// The restart offered after a rollback or a change of language. A process that restarts itself is worth being careful with, so the
 /// decision is tested here and only the Process.Start call itself goes untested.
 /// </summary>
 [TestClass]
 [DoNotParallelize]
 public class InstallRelauncherTests
 {
-	private readonly List<string> started = [];
-	private Func<string, bool> originalStarter = null!;
+	private readonly List<ProcessStartInfo> started = [];
+	private Func<ProcessStartInfo, bool> originalStarter = null!;
 
 	[TestInitialize]
 	public void Initialize()
 	{
 		originalStarter = InstallRelauncher.StartProcess;
-		InstallRelauncher.StartProcess = executable =>
+		InstallRelauncher.StartProcess = startInfo =>
 		{
-			started.Add(executable);
+			started.Add(startInfo);
 			return true;
 		};
 	}
@@ -32,6 +33,7 @@ public class InstallRelauncherTests
 	{
 		InstallRelauncher.StartProcess = originalStarter;
 		Environment.SetEnvironmentVariable(InstallRelauncher.RelaunchedEnvironmentVariable, null);
+		Environment.SetEnvironmentVariable(InstallRelauncher.RestartedEnvironmentVariable, null);
 		StartupLog.ResetForTests();
 	}
 
@@ -41,7 +43,8 @@ public class InstallRelauncherTests
 		Assert.IsTrue(InstallRelauncher.TryRelaunch());
 
 		Assert.AreEqual(1, started.Count);
-		Assert.AreEqual(Environment.ProcessPath, started[0]);
+		Assert.AreEqual(Environment.ProcessPath, started[0].FileName);
+		Assert.AreEqual("1", started[0].Environment[InstallRelauncher.RelaunchedEnvironmentVariable]);
 	}
 
 	[TestMethod]
@@ -71,6 +74,30 @@ public class InstallRelauncherTests
 		Environment.SetEnvironmentVariable(InstallRelauncher.RelaunchedEnvironmentVariable, "1");
 
 		Assert.IsTrue(InstallRelauncher.WasRelaunched);
+	}
+
+	// Without the wait, the new process finds the old one still closing and says Libation is already running.
+	[TestMethod]
+	public void Only_a_process_started_by_a_restart_waits_for_the_previous_one()
+	{
+		Assert.AreEqual(TimeSpan.Zero, InstallRelauncher.PreviousInstanceTimeout);
+
+		Environment.SetEnvironmentVariable(InstallRelauncher.RestartedEnvironmentVariable, "1");
+
+		Assert.IsGreaterThan(TimeSpan.Zero, InstallRelauncher.PreviousInstanceTimeout);
+	}
+
+	// Each marker describes how this one process was started, so it must not leak into the next one: a leaked
+	// rollback marker would withhold the restart from a later rollback.
+	[TestMethod]
+	public void A_restart_does_not_pass_on_the_rollback_marker()
+	{
+		Environment.SetEnvironmentVariable(InstallRelauncher.RelaunchedEnvironmentVariable, "1");
+
+		Assert.IsTrue(InstallRelauncher.TryRestart());
+
+		Assert.IsFalse(started[0].Environment.ContainsKey(InstallRelauncher.RelaunchedEnvironmentVariable));
+		Assert.AreEqual("1", started[0].Environment[InstallRelauncher.RestartedEnvironmentVariable]);
 	}
 
 	[TestMethod]

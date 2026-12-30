@@ -40,6 +40,14 @@ public class App : Application
 
 	/// <summary>Set when the user accepted the offer to start Libation again. Read by <see cref="Program"/> after shutdown.</summary>
 	public static bool RestartRequested { get; private set; }
+
+	/// <summary>Closes the main window, which shuts the app down, and starts Libation again.</summary>
+	public static void Restart()
+	{
+		RestartRequested = true;
+		MainWindow?.Close();
+	}
+
 	public static ChardonnayTheme? DefaultThemeColors { get; private set; }
 	public static MainWindow? MainWindow { get; private set; }
 	public static Uri AssetUriBase { get; } = new("avares://Libation/Assets/");

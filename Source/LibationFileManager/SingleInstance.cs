@@ -32,7 +32,12 @@ public sealed class SingleInstance : IDisposable
 	/// <summary>
 	/// Attempts to acquire the single-instance lock for <paramref name="libationFilesLocation"/>.
 	/// </summary>
-	public static SingleInstance TryAcquire(string libationFilesLocation)
+	public static SingleInstance TryAcquire(string libationFilesLocation) => TryAcquire(libationFilesLocation, TimeSpan.Zero);
+
+	/// <summary>
+	/// Same, but gives another instance up to <paramref name="timeout"/> to exit first.
+	/// </summary>
+	public static SingleInstance TryAcquire(string libationFilesLocation, TimeSpan timeout)
 	{
 		Mutex? mutex = null;
 		try
@@ -42,7 +47,7 @@ public sealed class SingleInstance : IDisposable
 			bool hasHandle;
 			try
 			{
-				hasHandle = mutex.WaitOne(TimeSpan.Zero, exitContext: false);
+				hasHandle = mutex.WaitOne(timeout, exitContext: false);
 			}
 			catch (AbandonedMutexException)
 			{

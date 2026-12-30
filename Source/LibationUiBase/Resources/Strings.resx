@@ -3453,8 +3453,20 @@ from Libation</value>
   <data name="TrashBinUi_TrashBin2" xml:space="preserve">
     <value>Trash Bin</value>
   </data>
-  <data name="UiLanguage_SystemDefault" xml:space="preserve">
-    <value>System default</value>
+  <data name="UiLanguage_RestartCaption" xml:space="preserve">
+    <value>Language changed</value>
+  </data>
+  <data name="UiLanguage_RestartLater" xml:space="preserve">
+    <value>Libation will switch to {0} the next time you start it. It can't restart now because the queue is still running.</value>
+    <comment>{0} = the language's own name, such as Deutsch</comment>
+  </data>
+  <data name="UiLanguage_RestartNow" xml:space="preserve">
+    <value>Libation needs to restart to switch to {0}. Restart now?</value>
+    <comment>{0} = the language's own name, such as Deutsch</comment>
+  </data>
+  <data name="UiLanguage_SystemDefaultWithLanguage" xml:space="preserve">
+    <value>System default ({0})</value>
+    <comment>{0} = the own name of the language that the system setting leads to, such as English</comment>
   </data>
   <data name="UpgradeNotificationDialog_DonTRemindMeAboutThis" xml:space="preserve">
     <value>Don&apos;t remind me
